@@ -111,7 +111,7 @@ export default async function OnlineArticlePage({
             {more.length > 0 && (
               <section className="mt-14">
                 <div className="mb-6 flex items-center gap-3">
-                  <h2 className="font-display text-2xl font-bold text-navy">Shu muallifning boshqa maqolalari</h2>
+                  <h2 className="font-display text-2xl font-bold text-navy">Şu muallifning boşqa maqolalari</h2>
                   <span aria-hidden className="h-px flex-1 bg-border-soft" />
                 </div>
                 <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">

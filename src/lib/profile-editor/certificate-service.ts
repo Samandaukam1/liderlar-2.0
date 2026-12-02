@@ -78,7 +78,7 @@ export async function loadOwnCertificates(candidateId: string): Promise<Certific
    */
   if (error) {
     console.error("[sertifikat] o'qilmadi:", error.message);
-    throw new Error("Sertifikatlarni o'qib bo'lmadi.");
+    throw new Error("Sertifikatlarni öqib bölmadi.");
   }
 
   const rows = data ?? [];
@@ -96,7 +96,7 @@ export async function loadOwnCertificates(candidateId: string): Promise<Certific
 
     if (evidenceError) {
       console.error("[sertifikat] dalillar o'qilmadi:", evidenceError.message);
-      throw new Error("Sertifikat dalillarini o'qib bo'lmadi.");
+      throw new Error("Sertifikat dalillarini öqib bölmadi.");
     }
 
     for (const file of files ?? []) {
@@ -153,12 +153,12 @@ export async function createCertificate(
 
   if (countError) {
     console.error("[sertifikat] sanoq o'qilmadi:", countError.message);
-    return { ok: false, error: "Hozir saqlab bo'lmadi. Keyinroq urinib ko'ring." };
+    return { ok: false, error: "Hozir saqlab bölmadi. Keyinroq urinib köring." };
   }
   if ((count ?? 0) >= CERT_LIMITS.maxCount) {
     return {
       ok: false,
-      error: `Sertifikat soni chegarasi (${CERT_LIMITS.maxCount}) to'ldi.`,
+      error: `Sertifikat soni çegarasi (${CERT_LIMITS.maxCount}) töldi.`,
     };
   }
 
@@ -189,7 +189,7 @@ export async function createCertificate(
 
   if (error || !data) {
     console.error("[sertifikat] qo'shilmadi:", error?.message);
-    return { ok: false, error: "Sertifikatni saqlab bo'lmadi." };
+    return { ok: false, error: "Sertifikatni saqlab bölmadi." };
   }
 
   const id = data.id as string;
@@ -250,7 +250,7 @@ export async function updateCertificate(
 
   if (previousError) {
     console.error("[sertifikat] o'qilmadi:", previousError.message);
-    return { ok: false, error: "O'zgarishni saqlab bo'lmadi." };
+    return { ok: false, error: "Özgarişni saqlab bölmadi." };
   }
   if (!previous) return { ok: false, error: "Sertifikat topilmadi." };
 
@@ -277,7 +277,7 @@ export async function updateCertificate(
 
   if (error) {
     console.error("[sertifikat] o'zgartirilmadi:", error.message);
-    return { ok: false, error: "O'zgarishni saqlab bo'lmadi." };
+    return { ok: false, error: "Özgarişni saqlab bölmadi." };
   }
   /*
    * Topilmadi: yoki yo'q, yoki BOSHQA nomzodga tegishli. Ikkisini
@@ -326,7 +326,7 @@ export async function deleteCertificate(
    * o'chiramiz.
    */
   const evidence = await evidencePathFor(certificateId, resolved.owned.candidateId);
-  if (!evidence.ok) return { ok: false, error: "Sertifikatni o'chirib bo'lmadi." };
+  if (!evidence.ok) return { ok: false, error: "Sertifikatni öçirib bölmadi." };
 
   const admin = createAdminClient();
   const { data, error } = await admin
@@ -339,7 +339,7 @@ export async function deleteCertificate(
 
   if (error) {
     console.error("[sertifikat] o'chirilmadi:", error.message);
-    return { ok: false, error: "Sertifikatni o'chirib bo'lmadi." };
+    return { ok: false, error: "Sertifikatni öçirib bölmadi." };
   }
   if (!data) return { ok: false, error: "Sertifikat topilmadi." };
 

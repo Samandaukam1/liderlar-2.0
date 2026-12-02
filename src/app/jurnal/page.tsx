@@ -18,17 +18,17 @@ export default async function JournalListPage() {
       <Breadcrumbs items={[{ label: "Liderlar Online" }]} />
       <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Liderlar Online jurnali</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        Yosh liderlar hayoti, yutuqlari va tashabbuslariga bag&apos;ishlangan rasmiy raqamli jurnalimiz arxivi.
+        Yoş liderlar hayoti, yutuqlari va taşabbuslariga bağişlangan rasmiy raqamli jurnalimiz arxivi.
       </p>
 
       {journals.length === 0 ? (
-        <EmptyState className="mt-10" title="Hozircha nashr etilgan son yo'q" />
+        <EmptyState className="mt-10" title="Hozirça naşr etilgan son yöq" />
       ) : (
         <div className="mt-10 space-y-10">
           {featured && (
             <div className="max-w-xl">
               <span className="mb-3 inline-block font-display text-xs font-semibold uppercase tracking-wide text-liderlar-blue">
-                So&apos;nggi son
+                Sönggi son
               </span>
               <JournalCard journal={featured} featured />
             </div>

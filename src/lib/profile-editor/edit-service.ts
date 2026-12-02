@@ -57,12 +57,12 @@ export async function resolveOwnCandidate(): Promise<
 
   if (error) {
     console.error("[profil] nomzod topilmadi:", error.message);
-    return { ok: false, error: "Profilni o'qib bo'lmadi." };
+    return { ok: false, error: "Profilni öqib bölmadi." };
   }
   if (!data) {
     return {
       ok: false,
-      error: "Sizda ensiklopediya profili yo'q. Tahririyatga murojaat qiling.",
+      error: "Sizda ensiklopediya profili yöq. Tahririyatga murojaat qiling.",
     };
   }
 
@@ -134,7 +134,7 @@ export async function saveProfileFields(
 
   if (readError || !current) {
     console.error("[profil] hozirgi qiymatlar o'qilmadi:", readError?.message);
-    return { ok: false, message: "Profilni o'qib bo'lmadi.", rejected: [], invalid: [] };
+    return { ok: false, message: "Profilni öqib bölmadi.", rejected: [], invalid: [] };
   }
 
   const result = filterCandidateChanges(patch, current as Record<string, unknown>);
@@ -185,7 +185,7 @@ export async function saveProfileFields(
     return {
       ok: false,
       message:
-        "Bir qism o'zgarish saqlandi, lekin tekshiruvga yuborishda xatolik bo'ldi. Qaytadan urinib ko'ring.",
+        "Bir qism özgariş saqlandi, lekin tekşiruvga yuborişda xatolik böldi. Qaytadan urinib köring.",
       rejected: result.rejected,
       invalid: [],
     };
@@ -238,7 +238,7 @@ async function writeDirect(
 
   if (error) {
     console.error("[profil] o'zgarish yozilmadi:", error.message);
-    return { ok: false, error: "O'zgarishni saqlab bo'lmadi." };
+    return { ok: false, error: "Özgarişni saqlab bölmadi." };
   }
 
   /*
@@ -291,7 +291,7 @@ async function queueForReview(
       .from("candidate_profile_edits")
       .update({
         state: "rejected",
-        review_note: "Foydalanuvchi yangi o'zgarish yubordi.",
+        review_note: "Foydalanuvçi yangi özgariş yubordi.",
       })
       .eq("candidate_id", candidateId)
       .eq("field", change.field)

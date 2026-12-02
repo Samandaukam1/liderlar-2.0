@@ -55,7 +55,7 @@ export async function attributeApplication(input: {
   ) {
     return {
       ok: false,
-      error: "O'zingizning promo kodingizni ishlatib bo'lmaydi.",
+      error: "Özingizning promo kodingizni işlatib bölmaydi.",
       field: "promoCode",
     };
   }
@@ -90,7 +90,7 @@ export async function attributeApplication(input: {
 
       if (existingError) {
         console.error("[referral] mavjud atributsiya o'qilmadi:", existingError.message);
-        return { ok: false, error: "Promo kodni biriktirib bo'lmadi." };
+        return { ok: false, error: "Promo kodni biriktirib bölmadi." };
       }
 
       if (existing) {
@@ -103,7 +103,7 @@ export async function attributeApplication(input: {
     }
 
     console.error("[referral] atributsiya yozilmadi:", error.message);
-    return { ok: false, error: "Promo kodni biriktirib bo'lmadi." };
+    return { ok: false, error: "Promo kodni biriktirib bölmadi." };
   }
 
   /*
@@ -175,7 +175,7 @@ export async function advanceAttribution(input: {
     return {
       ok: false,
       advanced: false,
-      error: "O'ziga o'zi tavsiya: atributsiya siljitilmadi.",
+      error: "Öziga özi tavsiya: atributsiya siljitilmadi.",
     };
   }
 
@@ -210,7 +210,7 @@ export async function advanceAttribution(input: {
 
   if (error) {
     console.error("[referral] bosqich siljitilmadi:", error.message);
-    return { ok: false, advanced: false, error: "Bosqichni saqlab bo'lmadi." };
+    return { ok: false, advanced: false, error: "Bosqiçni saqlab bölmadi." };
   }
 
   /*

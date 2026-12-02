@@ -47,18 +47,18 @@ export type ActivationFailure =
  * u allaqachon hisob ochgan bo'lishi mumkin.
  */
 export const ACTIVATION_FAILURE_TEXT: Readonly<Record<ActivationFailure, string>> = {
-  not_found: "Havola tanilmadi. Administratordan yangi havola so'rang.",
+  not_found: "Havola tanilmadi. Administratordan yangi havola sörang.",
   consumed:
-    "Bu havola allaqachon ishlatilgan. Agar hisobingiz yaratilgan bo'lsa, oddiy tarzda kiring.",
-  revoked: "Bu havola bekor qilingan. Administratordan yangi havola so'rang.",
-  expired: "Havolaning muddati tugagan. Administratordan yangi havola so'rang.",
-  already_linked: "Bu profil allaqachon boshqa hisobga bog'langan.",
+    "Bu havola allaqaçon işlatilgan. Agar hisobingiz yaratilgan bölsa, oddiy tarzda kiring.",
+  revoked: "Bu havola bekor qilingan. Administratordan yangi havola sörang.",
+  expired: "Havolaning muddati tugagan. Administratordan yangi havola sörang.",
+  already_linked: "Bu profil allaqaçon boşqa hisobga boğlangan.",
   user_already_linked:
-    "Sizning hisobingiz allaqachon boshqa profilga bog'langan. Administratorga murojaat qiling.",
+    "Sizning hisobingiz allaqaçon boşqa profilga boğlangan. Administratorga murojaat qiling.",
   email_taken:
-    "Bu email allaqachon ro'yxatdan o'tgan. Avval kiring, keyin havolani qaytadan oching.",
+    "Bu email allaqaçon röyxatdan ötgan. Avval kiring, keyin havolani qaytadan oçing.",
   needs_reconcile:
-    "Hisob yaratildi, lekin profilga bog'lanmadi. Administratorga murojaat qiling — ma'lumotlaringiz saqlangan.",
-  disabled: "Faollashtirish hozircha yopiq. Keyinroq urinib ko'ring.",
-  error: "Kutilmagan xatolik. Qaytadan urinib ko'ring.",
+    "Hisob yaratildi, lekin profilga boğlanmadi. Administratorga murojaat qiling — ma'lumotlaringiz saqlangan.",
+  disabled: "Faollaştiriş hozirça yopiq. Keyinroq urinib köring.",
+  error: "Kutilmagan xatolik. Qaytadan urinib köring.",
 };

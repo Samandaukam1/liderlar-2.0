@@ -79,20 +79,20 @@ export function PublicRegionMap({ regions }: { regions: PublicRegionSummary[] })
           states={states}
           selectedSlug={selected}
           onSelect={select}
-          ariaLabel="O‘zbekiston hududlari — hududiy vakillik xaritasi"
+          ariaLabel="Özbekiston hududlari — hududiy vakillik xaritasi"
         />
       </div>
 
       <div className="rounded-2xl border border-brand-soft bg-paper p-5">
         {!selected ? (
           <p className="text-sm text-ink-soft">
-            Hududni tanlang — hududiy vakil va o‘sha hududdan chiqqan liderlar
-            shu yerda ko‘rinadi.
+            Hududni tanlang — hududiy vakil va öşa hududdan çiqqan liderlar
+            şu yerda körinadi.
           </p>
         ) : loading ? (
           <p className="text-sm text-ink-soft">Yuklanmoqda…</p>
         ) : !detail ? (
-          <p className="text-sm text-ink-soft">Bu hudud bo‘yicha ma’lumot topilmadi.</p>
+          <p className="text-sm text-ink-soft">Bu hudud böyiça ma’lumot topilmadi.</p>
         ) : (
           <div>
             <h2 className="font-display text-xl font-bold uppercase text-navy">{detail.name}</h2>
@@ -103,7 +103,7 @@ export function PublicRegionMap({ regions }: { regions: PublicRegionSummary[] })
               </p>
               {detail.coordinators.length === 0 ? (
                 <p className="mt-1 text-sm text-ink-soft">
-                  Bu hudud uchun koordinator hali biriktirilmagan.
+                  Bu hudud uçun koordinator hali biriktirilmagan.
                 </p>
               ) : (
                 <ul className="mt-2 space-y-3">
@@ -139,7 +139,7 @@ export function PublicRegionMap({ regions }: { regions: PublicRegionSummary[] })
               </p>
               {detail.leaders.length === 0 ? (
                 <p className="mt-1 text-sm text-ink-soft">
-                  Bu hududdan hali lider chop etilmagan.
+                  Bu hududdan hali lider çop etilmagan.
                 </p>
               ) : (
                 <>
@@ -175,7 +175,7 @@ export function PublicRegionMap({ regions }: { regions: PublicRegionSummary[] })
                       href={`/nomzodlar?region=${detail.slug}`}
                       className="mt-3 inline-block text-sm font-semibold text-brand"
                     >
-                      Barchasini ko‘rish ({detail.totalLeaders})
+                      Barçasini köriş ({detail.totalLeaders})
                     </Link>
                   ) : null}
                 </>

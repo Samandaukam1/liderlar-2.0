@@ -11,7 +11,7 @@ export function getApplicationCooldown(error: DatabaseError | null) {
 
   const retryAfter = Number(error.details);
   if (!Number.isInteger(retryAfter) || retryAfter < 1) {
-    return { error: "Bu raqamdan ariza yuborilgan. Yangi arizani biroz keyinroq yuborishingiz mumkin." };
+    return { error: "Bu raqamdan ariza yuborilgan. Yangi arizani biroz keyinroq yuborişingiz mumkin." };
   }
 
   const totalMinutes = Math.ceil(retryAfter / 60);
@@ -22,7 +22,7 @@ export function getApplicationCooldown(error: DatabaseError | null) {
     .join(" ");
 
   return {
-    error: `Bu raqamdan ariza yuborilgan. Yangi arizani ${wait}dan keyin yuborishingiz mumkin.`,
+    error: `Bu raqamdan ariza yuborilgan. Yangi arizani ${wait}dan keyin yuborişingiz mumkin.`,
     retryAfter,
   };
 }

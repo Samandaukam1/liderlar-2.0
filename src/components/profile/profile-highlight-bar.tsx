@@ -424,7 +424,7 @@ function HighlightBar({
                 rel="noopener noreferrer sponsored"
                 role="button"
                 className="phb-x"
-                aria-label="Reklamani ochish; yopish uchun yana bosing"
+                aria-label="Reklamani oçiş; yopiş uçun yana bosing"
                 onClick={onX}
               >
                 <X className="h-4 w-4" aria-hidden />
@@ -434,17 +434,17 @@ function HighlightBar({
                 type="button"
                 className="phb-x"
                 data-armed={isArmed ? "true" : undefined}
-                aria-label="Reklamani yopish"
+                aria-label="Reklamani yopiş"
                 onClick={onX}
               >
                 <X className="h-4 w-4" aria-hidden />
-                {isArmed ? <span>Yopish</span> : null}
+                {isArmed ? <span>Yopiş</span> : null}
               </button>
             )}
           </div>
           {hint ? (
             <span className="phb-hint" role="status">
-              Yopish uchun yana bosing
+              Yopiş uçun yana bosing
             </span>
           ) : null}
         </div>

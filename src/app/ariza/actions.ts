@@ -62,7 +62,7 @@ export async function submitApplication(input: unknown): Promise<SubmitResult> {
     if (cooldown) return { ok: false, error: cooldown.error };
 
     console.error("Application submit error:", error);
-    return { ok: false, error: "Arizani yuborishda xatolik yuz berdi. Birozdan so'ng qayta urinib ko'ring." };
+    return { ok: false, error: "Arizani yuborişda xatolik yuz berdi. Birozdan söng qayta urinib köring." };
   }
 
   await recordApplicationReferral({

@@ -60,7 +60,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
       <Breadcrumbs items={[{ label: "Reytinglar" }]} />
       <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Reytinglar</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        Liderlar.uz reytingi platformadagi tasdiqlangan faoliyat va natijalar asosida shakllanadi.
+        Liderlar.uz reytingi platformadagi tasdiqlangan faoliyat va natijalar asosida şakllanadi.
       </p>
 
       <div className="mt-6">
@@ -92,7 +92,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
               defaultValue={validRegion ?? ""}
               className="h-10 min-w-0 flex-1 rounded-full border border-brand-soft bg-white px-4 text-sm text-navy sm:flex-none"
             >
-              <option value="">Barcha hududlar</option>
+              <option value="">Barça hududlar</option>
               {regions.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.name}
@@ -103,19 +103,19 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
               type="submit"
               className="h-10 rounded-full bg-liderlar-blue px-4 text-sm font-semibold text-white transition hover:bg-electric-blue"
             >
-              Ko‘rsatish
+              Körsatiş
             </button>
           </form>
         )}
         {validRegion && (
-          <p className="mt-2 text-xs text-ink-soft">O‘rinlar — umumiy reytingdagi o‘rni (hudud bo‘yicha alohida hisob yo‘q).</p>
+          <p className="mt-2 text-xs text-ink-soft">Örinlar — umumiy reytingdagi örni (hudud böyiça alohida hisob yöq).</p>
         )}
 
         {rows.length === 0 ? (
           <EmptyState
             className="mt-8"
-            title="Reyting hali shakllanmagan"
-            description="Bu tanlov bo‘yicha natija yo‘q. Reyting har soatda qayta hisoblanadi."
+            title="Reyting hali şakllanmagan"
+            description="Bu tanlov böyiça natija yöq. Reyting har soatda qayta hisoblanadi."
           />
         ) : (
           <>

@@ -38,7 +38,7 @@ async function loadReserved(): Promise<Set<string>> {
      * ishlatiladi; u ham bo'lmasa, xato yuqoriga qaytadi.
      */
     if (reservedCache) return reservedCache.names;
-    throw new Error(`reserved_usernames o‘qilmadi: ${error.message}`);
+    throw new Error(`reserved_usernames öqilmadi: ${error.message}`);
   }
 
   const names = new Set((data ?? []).map((row) => normalizeUsername(row.username as string)));
@@ -76,7 +76,7 @@ export async function checkUsernameAvailable(
 
   if (error) {
     console.error("[username] bandlik tekshiruvi:", error.message);
-    return { ok: false, error: "Hozir tekshirib bo‘lmadi. Birozdan so‘ng urinib ko‘ring." };
+    return { ok: false, error: "Hozir tekşirib bölmadi. Birozdan söng urinib köring." };
   }
 
   /*

@@ -20,12 +20,12 @@ export function HeroSearch() {
       <SearchInput
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Ism, hudud yoki yo'nalish bo'yicha qidiring..."
+        placeholder="Ism, hudud yoki yönaliş böyiça qidiring..."
         containerClassName="flex-1"
-        aria-label="Liderlar bo'yicha qidiruv"
+        aria-label="Liderlar böyiça qidiruv"
       />
       <Button type="submit" size="md" className="shrink-0">
-        Qidirish
+        Qidiriş
       </Button>
     </form>
   );

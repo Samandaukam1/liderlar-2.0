@@ -109,14 +109,14 @@ export async function uploadProfileImage(
   const dimensionCheck = checkDimensions(kind, bitmap.width, bitmap.height);
   if (!dimensionCheck.ok) {
     bitmap.close();
-    return { ok: false, error: dimensionCheck.error ?? "Rasm o'lchami mos emas." };
+    return { ok: false, error: dimensionCheck.error ?? "Rasm ölçami mos emas." };
   }
 
   onProgress?.({ stage: "resizing" });
   const resized = await resizeToWebp(bitmap, kind);
   bitmap.close();
 
-  if (!resized) return { ok: false, error: "Rasmni tayyorlab bo'lmadi." };
+  if (!resized) return { ok: false, error: "Rasmni tayyorlab bölmadi." };
 
   /*
    * KICHRAYTIRILGANDAN KEYIN HAJM QAYTA TEKSHIRILADI.
@@ -126,7 +126,7 @@ export async function uploadProfileImage(
    * tezroq va tushunarliroq.
    */
   if (resized.blob.size > IMAGE_RULES[kind].maxBytes) {
-    return { ok: false, error: "Rasm juda katta. Kichikroq rasm tanlang." };
+    return { ok: false, error: "Rasm juda katta. Kiçikroq rasm tanlang." };
   }
 
   const signResponse = await fetch("/api/profile/upload", {
@@ -145,7 +145,7 @@ export async function uploadProfileImage(
     | null;
 
   if (!signResponse.ok || !signBody?.token || !signBody.path || !signBody.bucket) {
-    return { ok: false, error: signBody?.error ?? "Yuklashni boshlab bo'lmadi." };
+    return { ok: false, error: signBody?.error ?? "Yuklaşni boşlab bölmadi." };
   }
 
   onProgress?.({ stage: "uploading" });
@@ -166,7 +166,7 @@ export async function uploadProfileImage(
     });
 
   if (uploadError) {
-    return { ok: false, error: "Yuklash uzildi. Qaytadan urinib ko'ring." };
+    return { ok: false, error: "Yuklaş uzildi. Qaytadan urinib köring." };
   }
 
   onProgress?.({ stage: "saving" });
@@ -182,14 +182,14 @@ export async function uploadProfileImage(
     | null;
 
   if (!commitResponse.ok || !commitBody?.url) {
-    return { ok: false, error: commitBody?.error ?? "Rasmni saqlab bo'lmadi." };
+    return { ok: false, error: commitBody?.error ?? "Rasmni saqlab bölmadi." };
   }
 
   return { ok: true, url: commitBody.url };
 }
 
 export const PROGRESS_TEXT: Record<UploadProgress["stage"], string> = {
-  reading: "Rasm o'qilmoqda…",
+  reading: "Rasm öqilmoqda…",
   resizing: "Tayyorlanmoqda…",
   uploading: "Yuklanmoqda…",
   saving: "Saqlanmoqda…",

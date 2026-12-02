@@ -24,7 +24,7 @@ export async function resetPasswordWithRecovery(
   input: z.input<typeof schema>,
 ): Promise<RecoveryResult> {
   const parsed = schema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "Ma'lumot noto'g'ri." };
+  if (!parsed.success) return { ok: false, error: "Ma'lumot notöğri." };
 
   // Parol shakli — havolaga tegishdan OLDIN: qisqa parol havolani sarflamasin.
   const problem = checkNewPassword(parsed.data.password, parsed.data.confirm);

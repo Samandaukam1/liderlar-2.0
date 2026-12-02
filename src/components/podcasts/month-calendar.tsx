@@ -13,7 +13,7 @@ import {
 import type { PodcastCardData } from "@/lib/types";
 import { gradientFor } from "@/lib/utils";
 
-const WEEKDAYS_UZ = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];
+const WEEKDAYS_UZ = ["Du", "Se", "Ç", "Pa", "Ju", "Ş", "Ya"];
 
 export function MonthCalendar({ monthDate, podcasts }: { monthDate: Date; podcasts: PodcastCardData[] }) {
   const start = startOfWeek(startOfMonth(monthDate), { weekStartsOn: 1 });
@@ -70,7 +70,7 @@ export function MonthCalendar({ monthDate, podcasts }: { monthDate: Date; podcas
                 ))}
                 {events.length > 2 && (
                   <span className="block text-[0.65rem] font-semibold text-liderlar-blue">
-                    +{events.length - 2} ko&apos;proq
+                    +{events.length - 2} köproq
                   </span>
                 )}
               </div>

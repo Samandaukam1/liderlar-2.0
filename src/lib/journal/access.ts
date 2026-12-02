@@ -52,9 +52,9 @@ export function canDownload(access: JournalAccess): boolean {
  * ========================================================================= */
 
 export const ACCESS_TEXT: Record<JournalAccess, string> = {
-  open: "PDF'ni yuklab olish",
-  granted: "PDF'ni yuklab olish",
-  locked: "Liderlar VIP obunasi bilan ochiladi",
+  open: "PDF'ni yuklab oliş",
+  granted: "PDF'ni yuklab oliş",
+  locked: "Liderlar VIP obunasi bilan oçiladi",
 };
 
 /**
@@ -66,6 +66,6 @@ export const ACCESS_TEXT: Record<JournalAccess, string> = {
  */
 export function subscriptionStatusText(hasEntitlement: boolean): string {
   return hasEntitlement
-    ? "Jurnal sonlarini raqamli ko'rinishda yuklab olishingiz mumkin."
-    : "Jurnalning raqamli nusxasi Liderlar VIP obunasi bilan ochiladi.";
+    ? "Jurnal sonlarini raqamli körinişda yuklab olişingiz mumkin."
+    : "Jurnalning raqamli nusxasi Liderlar VIP obunasi bilan oçiladi.";
 }

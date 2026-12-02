@@ -45,7 +45,7 @@ export function LeaderCard({ candidate, rank }: { candidate: CandidateCardData; 
         </div>
       </div>
       <div className="flex items-center justify-between px-4 py-3">
-        <span className="text-xs font-medium text-ink-soft">{candidate.region?.name ?? "Hudud ko'rsatilmagan"}</span>
+        <span className="text-xs font-medium text-ink-soft">{candidate.region?.name ?? "Hudud körsatilmagan"}</span>
         <span className="inline-flex items-center gap-1 text-xs font-bold text-liderlar-blue">
           <Star className="h-3.5 w-3.5 fill-current" aria-hidden />
           {candidate.total_score.toFixed(0)}

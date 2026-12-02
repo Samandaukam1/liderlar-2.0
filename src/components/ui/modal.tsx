@@ -65,7 +65,7 @@ export function Modal({
           >
             <div className="mb-4 flex items-center justify-between">
               {title && <h3 className="font-display text-lg font-semibold text-navy">{title}</h3>}
-              <IconButton aria-label="Yopish" variant="ghost" onClick={onClose} className="ml-auto">
+              <IconButton aria-label="Yopiş" variant="ghost" onClick={onClose} className="ml-auto">
                 <X className="h-4 w-4" aria-hidden />
               </IconButton>
             </div>
@@ -84,8 +84,8 @@ export function AlertDialog({
   onConfirm,
   title,
   description,
-  confirmLabel = "Tasdiqlash",
-  cancelLabel = "Bekor qilish",
+  confirmLabel = "Tasdiqlaş",
+  cancelLabel = "Bekor qiliş",
   danger = false,
 }: {
   open: boolean;

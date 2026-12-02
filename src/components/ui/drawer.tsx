@@ -70,7 +70,7 @@ export function Drawer({
           >
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-brand-soft bg-paper/95 p-5 backdrop-blur">
               {title && <h3 className="font-display text-lg font-semibold text-navy">{title}</h3>}
-              <IconButton aria-label="Yopish" variant="ghost" onClick={onClose} className="ml-auto">
+              <IconButton aria-label="Yopiş" variant="ghost" onClick={onClose} className="ml-auto">
                 <X className="h-4 w-4" aria-hidden />
               </IconButton>
             </div>

@@ -139,7 +139,7 @@ export async function signProfileUpload(input: {
   if (kind === "avatar") {
     const recent = await recentAvatarChanges(resolved.owned.candidateId);
     if (recent === null) {
-      return { ok: false, error: "Hozir tekshirib bo'lmadi. Birozdan keyin qayta urinib ko'ring." };
+      return { ok: false, error: "Hozir tekşirib bölmadi. Birozdan keyin qayta urinib köring." };
     }
     if (recent >= AVATAR_CHANGES_PER_DAY) return { ok: false, error: AVATAR_LIMIT_TEXT };
   } else {
@@ -162,7 +162,7 @@ export async function signProfileUpload(input: {
 
   if (error || !data) {
     console.error("[rasm] imzo berilmadi:", error?.message);
-    return { ok: false, error: "Yuklashni boshlab bo'lmadi. Keyinroq urinib ko'ring." };
+    return { ok: false, error: "Yuklaşni boşlab bölmadi. Keyinroq urinib köring." };
   }
 
   return { ok: true, upload: { bucket, path, token: data.token } };
@@ -208,7 +208,7 @@ export async function commitProfileUpload(input: {
    */
   if (!path.startsWith(expectedPrefix) || path.includes("..")) {
     console.warn("[rasm] begona manzil rad etildi:", { candidateId, path });
-    return { ok: false, error: "Fayl manzili noto'g'ri." };
+    return { ok: false, error: "Fayl manzili notöğri." };
   }
 
   const bucket = IMAGE_RULES[kind].bucket;
@@ -223,7 +223,7 @@ export async function commitProfileUpload(input: {
 
   if (listError) {
     console.error("[rasm] fayl tekshirilmadi:", listError.message);
-    return { ok: false, error: "Faylni tekshirib bo'lmadi." };
+    return { ok: false, error: "Faylni tekşirib bölmadi." };
   }
 
   const object = listed?.find((o) => o.name === name);
@@ -283,7 +283,7 @@ export async function commitProfileUpload(input: {
     if (removeError) {
       console.error("[rasm] egasiz fayl o'chirilmadi:", { path, message: removeError.message });
     }
-    return { ok: false, error: "Rasmni saqlab bo'lmadi." };
+    return { ok: false, error: "Rasmni saqlab bölmadi." };
   }
 
   if (kind === "avatar") {
@@ -302,7 +302,7 @@ export async function commitProfileUpload(input: {
 
     if (avatarError) {
       console.error("[rasm] avatar yozilmadi:", avatarError.message);
-      return { ok: false, error: "Profil rasmini o'rnatib bo'lmadi." };
+      return { ok: false, error: "Profil rasmini örnatib bölmadi." };
     }
   }
 
@@ -354,7 +354,7 @@ export async function loadGallery(candidateId: string): Promise<GalleryImage[]> 
    */
   if (error) {
     console.error("[rasm] galereya o'qilmadi:", error.message);
-    throw new Error("Galereyani o'qib bo'lmadi.");
+    throw new Error("Galereyani öqib bölmadi.");
   }
 
   return (data ?? []).map((row) => {
@@ -405,7 +405,7 @@ export async function removeGalleryImage(
 
   if (error) {
     console.error("[rasm] o'chirilmadi:", error.message);
-    return { ok: false, error: "Rasmni o'chirib bo'lmadi." };
+    return { ok: false, error: "Rasmni öçirib bölmadi." };
   }
   if (!data) return { ok: false, error: "Rasm topilmadi." };
 
@@ -439,7 +439,7 @@ export async function updateGalleryAltText(
   // Yaroqsiz id bazaga yuborilmaydi: u "rasm topilmadi" emas, uuid xatosi bo'lib qaytardi.
   if (!isMediaId(mediaId)) return { ok: false, error: "Rasm topilmadi." };
   if (altText !== null && altText !== undefined && typeof altText !== "string") {
-    return { ok: false, error: "Tavsif noto'g'ri." };
+    return { ok: false, error: "Tavsif notöğri." };
   }
 
   const alt = cleanAltText(altText);
@@ -456,7 +456,7 @@ export async function updateGalleryAltText(
 
   if (readError) {
     console.error("[rasm] tavsif o'qilmadi:", readError.message);
-    return { ok: false, error: "Tavsifni saqlab bo'lmadi." };
+    return { ok: false, error: "Tavsifni saqlab bölmadi." };
   }
   if (!previous) return { ok: false, error: "Rasm topilmadi." };
 
@@ -472,7 +472,7 @@ export async function updateGalleryAltText(
 
   if (error) {
     console.error("[rasm] tavsif yozilmadi:", error.message);
-    return { ok: false, error: "Tavsifni saqlab bo'lmadi." };
+    return { ok: false, error: "Tavsifni saqlab bölmadi." };
   }
 
   await recordAudit("profile.media.alt_updated", {

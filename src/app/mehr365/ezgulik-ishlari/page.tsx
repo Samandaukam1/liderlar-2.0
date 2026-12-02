@@ -10,8 +10,8 @@ import { MehrEmpty } from "@/components/mehr/mehr-empty";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Ezgulik ishlari — MEHR 365+",
-  description: "Tekshiruvdan o'tgan va tasdiqlangan ezgulik ishlari arxivi.",
+  title: "Ezgulik işlari — MEHR 365+",
+  description: "Tekşiruvdan ötgan va tasdiqlangan ezgulik işlari arxivi.",
   alternates: { canonical: "/mehr365/ezgulik-ishlari" },
 };
 
@@ -45,17 +45,17 @@ export default async function ActivitiesPage({
         className="font-display text-3xl font-bold tracking-tight sm:text-4xl"
         style={{ color: MEHR_COLORS.ink }}
       >
-        Ezgulik ishlari
+        Ezgulik işlari
       </h1>
       <p className="mt-2 max-w-xl text-sm sm:text-base" style={{ color: MEHR_COLORS.inkSoft }}>
-        Bu yerda faqat tekshiruvdan o&apos;tgan ishlar ko&apos;rinadi.
+        Bu yerda faqat tekşiruvdan ötgan işlar körinadi.
         {total > 0 ? ` Jami ${total.toLocaleString("uz-UZ")} ta.` : ""}
       </p>
 
       {items.length === 0 ? (
         <MehrEmpty
-          title="Hozircha tasdiqlangan ezgulik ishi yo'q"
-          text="Birinchi ishlar tekshiruvdan o'tgach shu yerda paydo bo'ladi."
+          title="Hozirça tasdiqlangan ezgulik işi yöq"
+          text="Birinçi işlar tekşiruvdan ötgaç şu yerda paydo böladi."
         />
       ) : (
         <>

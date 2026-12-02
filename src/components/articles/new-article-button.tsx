@@ -28,7 +28,7 @@ export function NewArticleButton() {
         className="inline-flex items-center gap-1.5 rounded-md bg-liderlar-blue px-4 py-2 text-sm font-semibold text-white transition"
       >
         <Plus className="h-4 w-4" aria-hidden />
-        Maqola yozish
+        Maqola yoziş
       </button>
     );
   }
@@ -45,11 +45,11 @@ export function NewArticleButton() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           className="w-full rounded-md border border-brand-soft bg-white px-3 py-2 text-sm text-ink focus:border-liderlar-blue focus:outline-none"
-          placeholder="Masalan: Yoshlar tashabbusi nimadan boshlanadi"
+          placeholder="Masalan: Yoşlar taşabbusi nimadan boşlanadi"
         />
       </label>
       <p className="mt-1 text-[11px] text-ink-soft">
-        Keyin o&apos;zgartirishingiz mumkin.
+        Keyin özgartirişingiz mumkin.
       </p>
 
       {error && <p className="mt-2 text-xs font-semibold text-rose-600">{error}</p>}
@@ -63,7 +63,7 @@ export function NewArticleButton() {
               setError(null);
               const result = await newArticle(title);
               if (!result.ok || !result.id) {
-                setError(result.error ?? "Yaratib bo'lmadi.");
+                setError(result.error ?? "Yaratib bölmadi.");
                 return;
               }
               router.push(`/kabinet/maqolalar/${result.id}`);
@@ -71,7 +71,7 @@ export function NewArticleButton() {
           }
           className="rounded-md bg-liderlar-blue px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40"
         >
-          {pending ? "Yaratilmoqda…" : "Davom etish"}
+          {pending ? "Yaratilmoqda…" : "Davom etiş"}
         </button>
         <button
           type="button"
@@ -82,7 +82,7 @@ export function NewArticleButton() {
           }}
           className="rounded-md border border-brand-soft px-3 py-1.5 text-xs font-semibold text-ink-soft"
         >
-          Bekor qilish
+          Bekor qiliş
         </button>
       </div>
     </div>

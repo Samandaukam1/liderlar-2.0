@@ -26,7 +26,7 @@
  */
 
 /** Nomzodga ko'rsatiladigan matn. */
-export const EXPIRED_PROMO_MESSAGE = "Bu promo kod amal qilish muddati tugagan.";
+export const EXPIRED_PROMO_MESSAGE = "Bu promo kod amal qiliş muddati tugagan.";
 
 /**
  * KIRILLDAN LOTINGA.

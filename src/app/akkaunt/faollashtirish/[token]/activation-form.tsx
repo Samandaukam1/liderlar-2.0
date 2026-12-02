@@ -100,8 +100,8 @@ export function ActivationForm({
     return (
       <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-5 text-center">
         <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-600" aria-hidden />
-        <p className="mt-2 font-semibold text-emerald-800">Akkaunt faollashtirildi</p>
-        <p className="mt-1 text-sm text-emerald-700">Shaxsiy kabinetingizga yo&apos;naltirilmoqda…</p>
+        <p className="mt-2 font-semibold text-emerald-800">Akkaunt faollaştirildi</p>
+        <p className="mt-1 text-sm text-emerald-700">Şaxsiy kabinetingizga yönaltirilmoqda…</p>
       </div>
     );
   }
@@ -114,7 +114,7 @@ export function ActivationForm({
             Siz{signedInEmail ? ` ${signedInEmail}` : ""} hisobi bilan tizimdasiz.
           </p>
           <p className="mt-1 text-xs text-ink-soft">
-            Shu hisob ensiklopediyadagi profilingizga bog&apos;lanadi. Yangi hisob
+            Şu hisob ensiklopediyadagi profilingizga boğlanadi. Yangi hisob
             yaratilmaydi.
           </p>
         </div>
@@ -129,7 +129,7 @@ export function ActivationForm({
           }
           className="mt-4 w-full rounded-md bg-liderlar-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-blue disabled:opacity-50"
         >
-          {pending ? "Bog'lanmoqda…" : "Shu hisobni profilimga bog'lash"}
+          {pending ? "Boğlanmoqda…" : "Şu hisobni profilimga boğlaş"}
         </button>
       </div>
     );
@@ -167,10 +167,10 @@ export function ActivationForm({
       </Field>
 
       <p className="-mt-2 mb-3 text-xs text-ink-soft">
-        Liderlar.uz tizimiga kirish uchun o&apos;zingizga maxsus login tanlang.
-        {availability.state === "checking" && " Tekshirilmoqda…"}
+        Liderlar.uz tizimiga kiriş uçun özingizga maxsus login tanlang.
+        {availability.state === "checking" && " Tekşirilmoqda…"}
         {availability.state === "free" && (
-          <span className="font-semibold text-emerald-600"> ✓ Login bo&apos;sh</span>
+          <span className="font-semibold text-emerald-600"> ✓ Login böş</span>
         )}
         {availability.state === "taken" && (
           <span className="font-semibold text-rose-600"> ✕ {availability.error}</span>
@@ -212,15 +212,15 @@ export function ActivationForm({
         disabled={!canSubmit}
         className="w-full rounded-md bg-liderlar-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-blue disabled:opacity-50"
       >
-        {pending ? "Faollashtirilmoqda…" : "Akkauntni faollashtirish"}
+        {pending ? "Faollaştirilmoqda…" : "Akkauntni faollaştiriş"}
       </button>
 
       <p className="mt-3 text-center text-xs text-ink-soft">
-        Hisobingiz allaqachon bormi?{" "}
+        Hisobingiz allaqaçon bormi?{" "}
         <a href="/kirish" className="font-semibold text-liderlar-blue">
           Avval kiring
         </a>
-        , so&apos;ng bu havolani qaytadan oching.
+        , söng bu havolani qaytadan oçing.
       </p>
     </form>
   );

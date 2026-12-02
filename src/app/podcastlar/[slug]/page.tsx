@@ -72,7 +72,7 @@ export default async function PodcastDetailPage({ params }: { params: Promise<{ 
           <div className="flex items-start gap-3">
             <Users className="mt-0.5 h-5 w-5 text-liderlar-blue" aria-hidden />
             <div>
-              <p className="text-sm font-semibold text-navy">Boshlovchi</p>
+              <p className="text-sm font-semibold text-navy">Boşlovçi</p>
               <p className="text-sm text-ink-soft">{podcast.host_name}</p>
             </div>
           </div>
@@ -81,8 +81,8 @@ export default async function PodcastDetailPage({ params }: { params: Promise<{ 
           <div className="flex items-start gap-3">
             <Users className="mt-0.5 h-5 w-5 text-liderlar-blue" aria-hidden />
             <div>
-              <p className="text-sm font-semibold text-navy">Sig&apos;im</p>
-              <p className="text-sm text-ink-soft">{podcast.registration_limit} ishtirokchigacha</p>
+              <p className="text-sm font-semibold text-navy">Siğim</p>
+              <p className="text-sm text-ink-soft">{podcast.registration_limit} iştirokçigaça</p>
             </div>
           </div>
         )}
@@ -116,13 +116,13 @@ export default async function PodcastDetailPage({ params }: { params: Promise<{ 
       <div className="mt-10 flex flex-wrap gap-3">
         {canJoin && (
           <LinkButton href={podcast.online_url!} target="_blank" rel="noopener noreferrer" size="lg">
-            Onlayn qatnashish
+            Onlayn qatnaşiş
           </LinkButton>
         )}
         {isDone && podcast.media_url && (
           <LinkButton href={podcast.media_url} target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">
             <Video className="h-4 w-4" aria-hidden />
-            Yozuvni ko&apos;rish
+            Yozuvni köriş
           </LinkButton>
         )}
       </div>

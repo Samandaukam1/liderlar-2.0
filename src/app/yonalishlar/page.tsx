@@ -7,8 +7,8 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { gradientFor, formatNumber } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Faoliyat yo'nalishlari",
-  description: "Liderlar.uz platformasidagi yosh liderlarning faoliyat yo'nalishlari bo'yicha bo'limlar.",
+  title: "Faoliyat yönalişlari",
+  description: "Liderlar.uz platformasidagi yoş liderlarning faoliyat yönalişlari böyiça bölimlar.",
 };
 
 export default async function DirectionsPage() {
@@ -16,15 +16,15 @@ export default async function DirectionsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ label: "Yo'nalishlar" }]} />
-      <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Faoliyat yo&apos;nalishlari</h1>
+      <Breadcrumbs items={[{ label: "Yönalişlar" }]} />
+      <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Faoliyat yönalişlari</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        Yosh liderlar faoliyat ko&apos;rsatayotgan sohalar bo&apos;yicha bo&apos;limlar. Har bir yo&apos;nalishni tanlab, o&apos;sha
-        sohadagi barcha tasdiqlangan liderlarni ko&apos;rishingiz mumkin.
+        Yoş liderlar faoliyat körsatayotgan sohalar böyiça bölimlar. Har bir yönalişni tanlab, öşa
+        sohadagi barça tasdiqlangan liderlarni körişingiz mumkin.
       </p>
 
       {directions.length === 0 ? (
-        <EmptyState className="mt-10" title="Hozircha yo'nalishlar qo'shilmagan" />
+        <EmptyState className="mt-10" title="Hozirça yönalişlar qöşilmagan" />
       ) : (
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {directions.map((d) => (

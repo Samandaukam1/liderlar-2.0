@@ -7,6 +7,7 @@ import { PUBLIC_LIST_REVALIDATE_SECONDS } from "@/lib/data/public-cache";
 import { orderByRanking, pageRange, totalPagesFor, type CatalogOrderRow } from "@/lib/data/catalog-order";
 import { fetchAllRows } from "@/lib/data/paged-rows";
 import { getCandidateAdabiyotXItems } from "@/lib/data/candidate-adabiyotx";
+import { toNewUzbekAlphabet } from "@/lib/uzbek-alphabet";
 import {
   EMPTY_CANDIDATE_RANKING,
   getAllOverallRankingRows,
@@ -53,6 +54,12 @@ export function normalizeCandidateRow(row: any): CandidateCardData {
   const overall = scores.find((score: { category?: string; is_current?: boolean }) =>
     score.category === "overall" && score.is_current !== false
   );
+  const rawRegion = one(row.region);
+  const region =
+    rawRegion && typeof rawRegion.name === "string"
+      ? { ...rawRegion, name: toNewUzbekAlphabet(rawRegion.name) }
+      : rawRegion;
+
   return {
     id: row.id,
     slug: row.slug,
@@ -65,7 +72,7 @@ export function normalizeCandidateRow(row: any): CandidateCardData {
     previous_position: row.previous_position ?? overall?.previous_position ?? null,
     is_top100: Boolean(row.is_top100),
     top100_position: row.top100_position ?? null,
-    region: one(row.region),
+    region,
     category: one(row.category),
   };
 }

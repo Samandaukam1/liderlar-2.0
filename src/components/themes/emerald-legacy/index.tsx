@@ -270,7 +270,7 @@ function Hero({
 function HeroIndex({ sections }: { sections: Section[] }) {
   if (sections.length < 2) return null;
   return (
-    <nav className="el-index" aria-label="Bo‘limlar">
+    <nav className="el-index" aria-label="Bölimlar">
       <ol>
         {sections.map((section, index) => (
           <li key={section.id}>
@@ -296,7 +296,7 @@ function Counts({ profile }: { profile: ThemeProfile }) {
   const counts = [
     { k: "Yutuq", v: (profile.achievements ?? []).length },
     { k: "Sertifikat", v: (profile.certificates ?? []).length },
-    { k: "Bo‘lim", v: profile.sections.length },
+    { k: "Bölim", v: profile.sections.length },
     { k: "Surat", v: withoutPortrait(profile.media ?? [], profile.avatar_url).length },
   ].filter((item) => item.v > 0);
   if (counts.length === 0) return null;
@@ -339,7 +339,7 @@ function Modules({ profile }: { profile: ThemeProfile }) {
           {ranking.kind === "position" ? (
             <>
               {ranking.value}
-              <i>-o‘rin</i>
+              <i>-örin</i>
               {delta !== 0 && <i>{delta > 0 ? `↑${delta}` : `↓${Math.abs(delta)}`}</i>}
             </>
           ) : (
@@ -368,7 +368,7 @@ function Modules({ profile }: { profile: ThemeProfile }) {
             <path d="M1 8s2.6-4.5 7-4.5S15 8 15 8s-2.6 4.5-7 4.5S1 8 1 8z" />
             <circle cx="8" cy="8" r="1.9" />
           </svg>
-          Ko‘rishlar
+          Körişlar
         </p>
         <p className="el-mod__v">{formatNumber(profile.view_count)}</p>
       </div>
@@ -382,10 +382,10 @@ function Modules({ profile }: { profile: ThemeProfile }) {
 
 function Dossier({ profile }: { profile: ThemeProfile }) {
   const cells = [
-    { label: "Tug‘ilgan yili", value: profile.birth_year_display },
-    { label: "Tug‘ilgan joyi", value: profile.birth_place },
+    { label: "Tuğilgan yili", value: profile.birth_year_display },
+    { label: "Tuğilgan joyi", value: profile.birth_place },
     { label: "Hudud", value: profile.current_location },
-    { label: "Yo‘nalish", value: profile.category?.name ?? null },
+    { label: "Yönaliş", value: profile.category?.name ?? null },
     { label: "Ta’lim", value: profile.education_summary },
     { label: "Faoliyat sohasi", value: profile.activity_field },
     { label: "Tillar", value: (profile.languages ?? []).join(" · ") || null },
@@ -484,8 +484,8 @@ function biography(profile: ThemeProfile): Section | null {
 
   return {
     id: "biografiya",
-    title: "Hayot yo‘li",
-    kicker: `${minutes} daqiqa o‘qish`,
+    title: "Hayot yöli",
+    kicker: `${minutes} daqiqa öqiş`,
     body: (
       <>
         {lead && <p className="el-lead">{lead}</p>}
@@ -530,10 +530,10 @@ function timeline(profile: ThemeProfile): Section | null {
   return {
     id: "talim-faoliyat",
     title: "Ta’lim va faoliyat",
-    kicker: "Vaqt o‘qi",
+    kicker: "Vaqt öqi",
     alt: true,
     body: (
-      <ElRail label="Vaqt o‘qi">
+      <ElRail label="Vaqt öqi">
         <ol className="el-time">
           {ordered.map(({ item, tag }) => (
             <li key={item.id} className="el-time__node">
@@ -721,12 +721,12 @@ function books(profile: ThemeProfile): Section | null {
     alt: true,
     body: (
       <div className="grid gap-10">
-        {own.length > 0 && <Shelf label="Ijodiy ishlari" items={own} />}
-        {read.length > 0 && <Shelf label="O‘qigan kitoblari" items={read} />}
+        {own.length > 0 && <Shelf label="Ijodiy işlari" items={own} />}
+        {read.length > 0 && <Shelf label="Öqigan kitoblari" items={read} />}
         {manual.length > 0 && (
           <div>
             <p className="el-kicker" style={{ marginBottom: ".9rem" }}>
-              {read.length > 0 ? "Boshqa o‘qigan kitoblari" : "O‘qigan kitoblari"}
+              {read.length > 0 ? "Boşqa öqigan kitoblari" : "Öqigan kitoblari"}
             </p>
             <ul className="el-list">
               {manual.map((book) => (
@@ -825,7 +825,7 @@ function quotesSection(quotes: { id: string; text: string }[]): Section | null {
   if (quotes.length === 0) return null;
   return {
     id: "iqtiboslar",
-    title: "So‘zlar",
+    title: "Sözlar",
     alt: true,
     body: (
       <ul className="el-certs">

@@ -1,10 +1,14 @@
 import { createClient as createServerSupabase } from "@/lib/supabase/server";
+import { toNewUzbekAlphabet } from "@/lib/uzbek-alphabet";
 
 export async function getRegions() {
   const supabase = await createServerSupabase();
   const { data, error } = await supabase.from("regions").select("*").order("sort_order");
   if (error) throw error;
-  return data ?? [];
+  return (data ?? []).map((region) => ({
+    ...region,
+    name: typeof region.name === "string" ? toNewUzbekAlphabet(region.name) : region.name,
+  }));
 }
 
 export async function getDirections() {

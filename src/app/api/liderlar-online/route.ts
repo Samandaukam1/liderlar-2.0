@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
 
   const raw = request.nextUrl.searchParams.get("keyin");
   if (raw && !parseCursor(raw)) {
-    return NextResponse.json({ error: "Kursor noto'g'ri." }, { status: 400 });
+    return NextResponse.json({ error: "Kursor notöğri." }, { status: 400 });
   }
 
   const feed = await getOnlineFeed(PAGE, raw);

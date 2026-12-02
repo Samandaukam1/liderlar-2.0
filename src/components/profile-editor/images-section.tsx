@@ -44,8 +44,8 @@ export function ImagesSection({
           <span className="mt-0.5 block text-xs text-ink-soft">
             Profil rasmi
             {gallery.length > 0
-              ? ` va ${gallery.length} ta qo'shimcha rasm`
-              : " va qo'shimcha rasmlar"}
+              ? ` va ${gallery.length} ta qöşimça rasm`
+              : " va qöşimça rasmlar"}
           </span>
         </span>
         <ChevronDown
@@ -60,8 +60,8 @@ export function ImagesSection({
           <GalleryBlock gallery={gallery} />
 
           <p className="mt-3 text-[11px] leading-relaxed text-ink-soft">
-            Rasm yuklashdan oldin brauzeringizda kichraytiriladi — bu
-            yuklashni tezlashtiradi va sayt tezligini saqlaydi. JPG, PNG yoki
+            Rasm yuklaşdan oldin brauzeringizda kiçraytiriladi — bu
+            yuklaşni tezlaştiradi va sayt tezligini saqlaydi. JPG, PNG yoki
             WebP qabul qilinadi.
           </p>
         </div>
@@ -161,7 +161,7 @@ function AvatarBlock({ avatarUrl }: { avatarUrl: string | null }) {
             onClick={() => inputRef.current?.click()}
             className="rounded-md border border-brand-soft px-3 py-2 text-xs font-semibold text-liderlar-blue transition hover:bg-ice/50 disabled:opacity-50"
           >
-            {progress ? PROGRESS_TEXT[progress.stage] : avatarUrl ? "Almashtirish" : "Yuklash"}
+            {progress ? PROGRESS_TEXT[progress.stage] : avatarUrl ? "Almaştiriş" : "Yuklaş"}
           </button>
           <span className="mt-1 block text-[11px] text-ink-soft">
             Kamida {IMAGE_RULES.avatar.minDimension}×{IMAGE_RULES.avatar.minDimension} piksel
@@ -225,14 +225,14 @@ function GalleryBlock({ gallery }: { gallery: GalleryImage[] }) {
   return (
     <div className="border-t border-brand-soft pt-3">
       <p className="mb-2 text-xs font-semibold text-navy">
-        Qo&apos;shimcha rasmlar{" "}
+        Qöşimça rasmlar{" "}
         <span className="font-normal text-ink-soft">
           ({gallery.length}/{IMAGE_RULES.gallery.maxCount})
         </span>
       </p>
 
       {gallery.length === 0 ? (
-        <p className="mb-2 text-xs text-ink-soft">Hali rasm qo&apos;shmagansiz.</p>
+        <p className="mb-2 text-xs text-ink-soft">Hali rasm qöşmagansiz.</p>
       ) : (
         <ul className="mb-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {gallery.map((image) => (
@@ -260,12 +260,12 @@ function GalleryBlock({ gallery }: { gallery: GalleryImage[] }) {
               <button
                 type="button"
                 disabled={removing}
-                aria-label="Rasmni o'chirish"
+                aria-label="Rasmni öçiriş"
                 onClick={() =>
                   startTransition(async () => {
                     setError(null);
                     const result = await deleteGalleryImage(image.id);
-                    if (!result.ok) setError(result.error ?? "O'chirib bo'lmadi.");
+                    if (!result.ok) setError(result.error ?? "Öçirib bölmadi.");
                     else router.refresh();
                   })
                 }
@@ -303,12 +303,12 @@ function GalleryBlock({ gallery }: { gallery: GalleryImage[] }) {
                 onChange={(event) => setAltText(event.target.value)}
                 maxLength={ALT_MAX_LENGTH}
                 disabled={progress !== null}
-                placeholder="Masalan: Toshkentdagi forumda ma'ruza qilmoqda"
+                placeholder="Masalan: Toşkentdagi forumda ma'ruza qilmoqda"
                 className="mt-1 block w-full rounded-md border border-brand-soft bg-white px-2 py-1.5 text-sm text-ink placeholder:text-ink-soft/60 focus:border-liderlar-blue focus:outline-none"
               />
               <span className="mt-1 block text-[11px] leading-snug text-ink-soft">
-                Ko&apos;zi ojiz foydalanuvchilarga rasm mazmunini aytib beradi.
-                &quot;Rasm&quot;, &quot;foto&quot; deb yozish shart emas.
+                Közi ojiz foydalanuvçilarga rasm mazmunini aytib beradi.
+                &quot;Rasm&quot;, &quot;foto&quot; deb yoziş şart emas.
               </span>
             </label>
           </div>
@@ -319,7 +319,7 @@ function GalleryBlock({ gallery }: { gallery: GalleryImage[] }) {
               onClick={() => void upload()}
               className="rounded-md bg-liderlar-blue px-3 py-1.5 text-xs font-semibold text-white transition disabled:opacity-50"
             >
-              {progress ? PROGRESS_TEXT[progress.stage] : "Yuklash"}
+              {progress ? PROGRESS_TEXT[progress.stage] : "Yuklaş"}
             </button>
             <button
               type="button"
@@ -327,7 +327,7 @@ function GalleryBlock({ gallery }: { gallery: GalleryImage[] }) {
               onClick={clearSelection}
               className="rounded-md border border-brand-soft px-3 py-1.5 text-xs font-semibold text-ink-soft"
             >
-              Bekor qilish
+              Bekor qiliş
             </button>
           </div>
         </div>
@@ -353,13 +353,13 @@ function GalleryBlock({ gallery }: { gallery: GalleryImage[] }) {
           className="inline-flex items-center gap-1.5 rounded-md border border-brand-soft px-3 py-2 text-xs font-semibold text-liderlar-blue transition hover:bg-ice/50 disabled:opacity-50"
         >
           <ImagePlus className="h-4 w-4" aria-hidden />
-          Rasm qo&apos;shish
+          Rasm qöşiş
         </button>
       )}
 
       {full && (
         <p className="mt-1 text-[11px] text-ink-soft">
-          O&apos;rin tugadi. Yangisini qo&apos;shish uchun birini o&apos;chiring.
+          Örin tugadi. Yangisini qöşiş uçun birini öçiring.
         </p>
       )}
 
@@ -392,7 +392,7 @@ function AltEditor({ image }: { image: GalleryImage }) {
       >
         <Pencil className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
         <span className="line-clamp-2">
-          {image.altText ?? "Tavsif qo'shish"}
+          {image.altText ?? "Tavsif qöşiş"}
         </span>
       </button>
     );
@@ -414,13 +414,13 @@ function AltEditor({ image }: { image: GalleryImage }) {
         <button
           type="button"
           disabled={saving}
-          aria-label="Tavsifni saqlash"
+          aria-label="Tavsifni saqlaş"
           onClick={() =>
             startSaving(async () => {
               setError(null);
               const result = await saveGalleryAltText(image.id, value);
               if (!result.ok) {
-                setError(result.error ?? "Saqlab bo'lmadi.");
+                setError(result.error ?? "Saqlab bölmadi.");
                 return;
               }
               setEditing(false);
@@ -434,7 +434,7 @@ function AltEditor({ image }: { image: GalleryImage }) {
         <button
           type="button"
           disabled={saving}
-          aria-label="Bekor qilish"
+          aria-label="Bekor qiliş"
           onClick={() => setEditing(false)}
           className="rounded border border-brand-soft p-1 text-ink-soft"
         >

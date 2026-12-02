@@ -6,12 +6,12 @@ import { getAiAssistantSettings } from "@/lib/data/ai-assistant-settings";
 export const metadata: Metadata = {
   title: "Jaxongir AI",
   description:
-    "Jaxongir AI — Liderlar.uz platformasining sun'iy intellekt yordamchisi. Nomzodlar, reyting, podcastlar va ariza jarayoni haqida savol bering.",
+    "Jaxongir AI — Liderlar.uz platformasining sun'iy intellekt yordamçisi. Nomzodlar, reyting, podcastlar va ariza jarayoni haqida savol bering.",
 };
 
 const CAPABILITIES = [
-  { icon: Sparkles, text: "Nomzodlarni ism, hudud yoki yo'nalish bo'yicha topadi" },
-  { icon: Trophy, text: "Reyting va uning hisoblanish tartibini tushuntiradi" },
+  { icon: Sparkles, text: "Nomzodlarni ism, hudud yoki yönaliş böyiça topadi" },
+  { icon: Trophy, text: "Reyting va uning hisoblaniş tartibini tuşuntiradi" },
   { icon: Radio, text: "Podcast va Liderlar Online jurnali haqida ma'lumot beradi" },
   { icon: ShieldCheck, text: "Faqat bazadagi tasdiqlangan ma'lumotlarga tayanadi" },
 ];
@@ -27,8 +27,8 @@ export default async function AIPage() {
           </span>
           <h1 className="font-display text-3xl font-bold text-navy sm:text-4xl">{settings.assistantName}</h1>
           <p className="mt-3 text-ink-soft">
-            Platformadagi nomzodlar, reyting va media kontenti bo&apos;yicha savollaringizga tasdiqlangan
-            ma&apos;lumotlar asosida javob beruvchi yordamchi.
+            Platformadagi nomzodlar, reyting va media kontenti böyiça savollaringizga tasdiqlangan
+            ma&apos;lumotlar asosida javob beruvçi yordamçi.
           </p>
         </div>
         <ul className="space-y-3">

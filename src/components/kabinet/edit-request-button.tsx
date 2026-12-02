@@ -23,7 +23,7 @@ export function EditRequestButton() {
     const result = await requestEdit(note.trim());
     setSubmitting(false);
     if (result.ok) {
-      push({ title: "So'rov yuborildi", description: "Tahririyat tez orada ko'rib chiqadi.", variant: "success" });
+      push({ title: "Sörov yuborildi", description: "Tahririyat tez orada körib çiqadi.", variant: "success" });
       setOpen(false);
       setNote("");
     } else {
@@ -35,16 +35,16 @@ export function EditRequestButton() {
     <>
       <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
         <Pencil className="h-3.5 w-3.5" aria-hidden />
-        Tahrir so&apos;rovi yuborish
+        Tahrir sörovi yuboriş
       </Button>
-      <Modal open={open} onClose={() => setOpen(false)} title="Tahrir so'rovi">
+      <Modal open={open} onClose={() => setOpen(false)} title="Tahrir sörovi">
         <p className="mb-3 text-sm text-ink-soft">
-          Tasdiqlangan biografiyangizni to&apos;g&apos;ridan-to&apos;g&apos;ri o&apos;zgartira olmaysiz — nimani
-          o&apos;zgartirishni xohlaganingizni yozing, tahririyat ko&apos;rib chiqadi.
+          Tasdiqlangan biografiyangizni töğridan-töğri özgartira olmaysiz — nimani
+          özgartirişni xohlaganingizni yozing, tahririyat körib çiqadi.
         </p>
-        <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={5} placeholder="Masalan: hudud noto'g'ri ko'rsatilgan, ..." />
+        <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={5} placeholder="Masalan: hudud notöğri körsatilgan, ..." />
         <Button className="mt-4 w-full" onClick={onSubmit} disabled={submitting}>
-          {submitting ? "Yuborilmoqda..." : "Yuborish"}
+          {submitting ? "Yuborilmoqda..." : "Yuboriş"}
         </Button>
       </Modal>
     </>

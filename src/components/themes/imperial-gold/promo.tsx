@@ -34,7 +34,7 @@ export function IgPromoCode({ code, name }: { code: string; name: string }) {
           type="button"
           onClick={copy}
           className="ig-promo__copy"
-          aria-label={copied ? "Nusxalandi" : "Promo kodni nusxalash"}
+          aria-label={copied ? "Nusxalandi" : "Promo kodni nusxalaş"}
         >
           {copied ? (
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
@@ -48,9 +48,9 @@ export function IgPromoCode({ code, name }: { code: string; name: string }) {
           )}
         </button>
       </div>
-      <p className="ig-promo__text">{name} taklifi bilan ariza topshiring.</p>
+      <p className="ig-promo__text">{name} taklifi bilan ariza topşiring.</p>
       <Link href={`/ariza?ref=${encodeURIComponent(code)}`} className="ig-textlink ig-promo__cta">
-        <span className="ig-link">Shu kod bilan ariza</span>
+        <span className="ig-link">Şu kod bilan ariza</span>
         <span aria-hidden>→</span>
       </Link>
     </div>

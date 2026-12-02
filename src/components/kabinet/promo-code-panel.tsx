@@ -44,7 +44,7 @@ export function PromoCodePanel({
       try {
         await navigator.share({
           title: "Liderlar.uz",
-          text: `O‘zbekiston Lider Yoshlari Ensiklopediyasiga ariza topshiring. Promo-kod: ${summary.code}`,
+          text: `Özbekiston Lider Yoşlari Ensiklopediyasiga ariza topşiring. Promo-kod: ${summary.code}`,
           url: applyUrl,
         });
         return;
@@ -68,7 +68,7 @@ export function PromoCodePanel({
 
       {!summary.code ? (
         <p className="mt-3 text-sm text-ink-soft">
-          {summary.codeError ?? "Promo kodingiz hali tayyor emas."} Birozdan so&apos;ng sahifani yangilang.
+          {summary.codeError ?? "Promo kodingiz hali tayyor emas."} Birozdan söng sahifani yangilang.
         </p>
       ) : (
         <>
@@ -81,7 +81,7 @@ export function PromoCodePanel({
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-brand-soft bg-white px-4 text-sm font-semibold text-navy transition hover:border-liderlar-blue"
             >
               {copied === "code" ? <Check className="h-4 w-4 text-emerald-600" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
-              {copied === "code" ? "Nusxalandi" : "Nusxalash"}
+              {copied === "code" ? "Nusxalandi" : "Nusxalaş"}
             </button>
             <button
               type="button"
@@ -89,15 +89,15 @@ export function PromoCodePanel({
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-liderlar-blue px-4 text-sm font-semibold text-white transition hover:bg-electric-blue"
             >
               {copied === "link" ? <Check className="h-4 w-4" aria-hidden /> : <Share2 className="h-4 w-4" aria-hidden />}
-              {copied === "link" ? "Havola nusxalandi" : "Ulashish"}
+              {copied === "link" ? "Havola nusxalandi" : "Ulaşiş"}
             </button>
           </div>
-          <p className="mt-2 text-xs text-ink-soft">Havola orqali kelgan odamning ariza formasida kodingiz o‘zi yoziladi.</p>
+          <p className="mt-2 text-xs text-ink-soft">Havola orqali kelgan odamning ariza formasida kodingiz özi yoziladi.</p>
         </>
       )}
 
       <div className="mt-5 rounded-2xl bg-white p-4">
-        <p className="text-sm font-semibold text-navy">Taklif orqali maqolasi chop etilganlar</p>
+        <p className="text-sm font-semibold text-navy">Taklif orqali maqolasi çop etilganlar</p>
         <div className="mt-2 flex items-center gap-2" aria-label={`${filled} / ${steps}`}>
           {Array.from({ length: steps }, (_, i) => (
             <span
@@ -114,8 +114,8 @@ export function PromoCodePanel({
           VIP mukofoti: <strong>{summary.vipDays} / {REFERRAL_VIP_CAP_DAYS} kun</strong>
         </p>
         <p className="mt-1 text-xs text-ink-soft">
-          Kodingiz bilan ariza topshirgan odamning maqolasi chop etilganda VIP obunangizga +{REFERRAL_VIP_STEP_DAYS} kun
-          qo‘shiladi (ko‘pi bilan {REFERRAL_VIP_CAP_DAYS} kun).
+          Kodingiz bilan ariza topşirgan odamning maqolasi çop etilganda VIP obunangizga +{REFERRAL_VIP_STEP_DAYS} kun
+          qöşiladi (köpi bilan {REFERRAL_VIP_CAP_DAYS} kun).
         </p>
         {summary.points > 0 && <p className="mt-1 text-xs text-ink-soft">Tavsiya balli: {summary.points}</p>}
       </div>

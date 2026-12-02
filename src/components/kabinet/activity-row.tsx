@@ -43,7 +43,7 @@ export function ActivityRow({ activity }: { activity: MehrActivitySummary }) {
               className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-liderlar-blue/50 px-3 text-xs font-bold text-liderlar-blue transition hover:bg-liderlar-blue/10"
             >
               <FilePlus2 className="h-3.5 w-3.5" aria-hidden />
-              Dalil yuborish
+              Dalil yuboriş
             </button>
           )}
         </span>
@@ -57,7 +57,7 @@ export function ActivityRow({ activity }: { activity: MehrActivitySummary }) {
       */}
       {activity.status === "changes_requested" && (
         <p className="mt-1.5 text-xs text-amber-700">
-          Admin tuzatish so&apos;ragan — dalilni to&apos;ldirib qayta yuboring.
+          Admin tuzatiş söragan — dalilni töldirib qayta yuboring.
         </p>
       )}
 

@@ -16,10 +16,10 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
       </span>
       <h1 className="mt-4 font-display text-3xl font-bold text-navy">Nimadir xato ketdi</h1>
       <p className="mt-2 text-ink-soft">
-        Sahifani yuklashda kutilmagan xatolik yuz berdi. Qayta urinib ko&apos;ring.
+        Sahifani yuklaşda kutilmagan xatolik yuz berdi. Qayta urinib köring.
       </p>
       <Button className="mt-6" onClick={reset}>
-        Qayta urinish
+        Qayta uriniş
       </Button>
     </div>
   );

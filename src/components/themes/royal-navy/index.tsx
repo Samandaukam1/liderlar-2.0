@@ -314,7 +314,7 @@ function Portrait({
           <figcaption className="rn-cap rn-glass rn-lens">
             {facts.length > 0 && (
               <div className="rn-cap__main">
-                <p className="rn-label">Yo‘nalish</p>
+                <p className="rn-label">Yönaliş</p>
                 <p className="rn-cap__v">{facts.join(" · ")}</p>
               </div>
             )}
@@ -323,9 +323,9 @@ function Portrait({
             ) : (
               storyMinutes !== null && (
                 <a href="#biografiya" className="rn-cap__side rn-cap__link">
-                  <span className="rn-label">Hayot yo‘li</span>
+                  <span className="rn-label">Hayot yöli</span>
                   <span className="rn-cap__v">
-                    {storyMinutes} daqiqa o‘qish
+                    {storyMinutes} daqiqa öqiş
                     <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                       <path d="M7 1.5v11M2.5 8L7 12.5 11.5 8" />
                     </svg>
@@ -363,12 +363,12 @@ function RankTile({ profile }: { profile: ThemeProfile }) {
             {ranking.value}
           </>
         ) : (
-          <u>{ranking.kind === "pending" ? "Hisoblanmoqda" : "Shakllanmoqda"}</u>
+          <u>{ranking.kind === "pending" ? "Hisoblanmoqda" : "Şakllanmoqda"}</u>
         )}
       </p>
       {delta !== 0 && (
         <p className={`rn-delta ${delta > 0 ? "rn-delta--up" : "rn-delta--down"}`}>
-          {delta > 0 ? `▲ ${delta}` : `▼ ${Math.abs(delta)}`} o‘rin
+          {delta > 0 ? `▲ ${delta}` : `▼ ${Math.abs(delta)}`} örin
         </p>
       )}
     </div>
@@ -401,7 +401,7 @@ function ViewsTile({ views }: { views: number }) {
     <div className="rn-tile rn-tile--metric rn-glass rn-lens" style={{ "--i": 4 } as Vars}>
       <p className="rn-label">
         <MetricIcon d="M1 8s2.6-4.5 7-4.5S15 8 15 8s-2.6 4.5-7 4.5S1 8 1 8zM8 6.1a1.9 1.9 0 100 3.8 1.9 1.9 0 000-3.8z" />
-        Ko‘rishlar
+        Körişlar
       </p>
       <p className="rn-metric">{formatNumber(views)}</p>
     </div>
@@ -422,8 +422,8 @@ function MetricIcon({ d }: { d: string }) {
 
 function Dossier({ profile }: { profile: ThemeProfile }) {
   const cells = [
-    { label: "Tug‘ilgan yili", value: profile.birth_year_display },
-    { label: "Tug‘ilgan joyi", value: profile.birth_place },
+    { label: "Tuğilgan yili", value: profile.birth_year_display },
+    { label: "Tuğilgan joyi", value: profile.birth_place },
     { label: "Hudud", value: profile.current_location ?? profile.region?.name ?? null },
     { label: "Ta’lim", value: profile.education_summary },
     { label: "Faoliyat sohasi", value: profile.activity_field },
@@ -431,7 +431,7 @@ function Dossier({ profile }: { profile: ThemeProfile }) {
   ].filter((cell): cell is { label: string; value: string } => Boolean(cell.value?.trim()));
 
   const counts = [
-    { k: "Bo‘lim", v: (profile.sections ?? []).length },
+    { k: "Bölim", v: (profile.sections ?? []).length },
     { k: "Yutuq", v: (profile.achievements ?? []).length },
     { k: "Sertifikat", v: (profile.certificates ?? []).length },
     { k: "Surat", v: withoutPortrait(profile.media ?? [], profile.avatar_url).length },
@@ -546,9 +546,9 @@ function biography(profile: ThemeProfile): Section | null {
 
   return {
     id: "biografiya",
-    title: "Hayot yo‘li",
+    title: "Hayot yöli",
     short: "Biografiya",
-    kicker: `${minutes} daqiqa o‘qish`,
+    kicker: `${minutes} daqiqa öqiş`,
     body: (
       <div className={`rn-read${titled.length > 1 ? "" : " rn-read--solo"}`}>
         {titled.length > 1 && (
@@ -603,7 +603,7 @@ function service(profile: ThemeProfile): Section | null {
 
   return {
     id: "xizmat-yoli",
-    title: "Xizmat yo‘li",
+    title: "Xizmat yöli",
     short: "Xizmat",
     kicker: `${ordered.length} ta yozuv`,
     body: (
@@ -800,11 +800,11 @@ function books(profile: ThemeProfile): Section | null {
     short: "Kitoblar",
     body: (
       <div className="rn-library">
-        {own.length > 0 && <Shelf label="Ijodiy ishlari" items={own} />}
-        {read.length > 0 && <Shelf label="O‘qigan kitoblari" items={read} />}
+        {own.length > 0 && <Shelf label="Ijodiy işlari" items={own} />}
+        {read.length > 0 && <Shelf label="Öqigan kitoblari" items={read} />}
         {manual.length > 0 && (
           <div>
-            <p className="rn-label rn-shelf__k">{read.length > 0 ? "Boshqa o‘qigan kitoblari" : "O‘qigan kitoblari"}</p>
+            <p className="rn-label rn-shelf__k">{read.length > 0 ? "Boşqa öqigan kitoblari" : "Öqigan kitoblari"}</p>
             <ul className="rn-list">
               {manual.map((book) => (
                 <li key={String(book.id)} className="rn-glass">
@@ -900,7 +900,7 @@ function quotesSection(quotes: { id: string; text: string }[]): Section | null {
   if (quotes.length === 0) return null;
   return {
     id: "iqtiboslar",
-    title: "So‘zlar",
+    title: "Sözlar",
     body: (
       <ul className="rn-sayings">
         {quotes.map((quote) => (
@@ -960,7 +960,7 @@ function Outro({ profile }: { profile: ThemeProfile }) {
               </ul>
             )}
             <Link href="/liderlar" className="rn-btn rn-btn--solid">
-              Barcha liderlar
+              Barça liderlar
               <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                 <path d="M2 7h10M8 3l4 4-4 4" />
               </svg>

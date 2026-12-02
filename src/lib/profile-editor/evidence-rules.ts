@@ -28,7 +28,7 @@ export const EVIDENCE_TYPES: Readonly<Record<string, "pdf" | "jpg" | "png" | "we
 
 export const EVIDENCE_ACCEPT = Object.keys(EVIDENCE_TYPES).join(",");
 
-export const EVIDENCE_TYPE_ERROR = "PDF, JPG, PNG yoki WebP fayl tanlang (10 MB gacha).";
+export const EVIDENCE_TYPE_ERROR = "PDF, JPG, PNG yoki WebP fayl tanlang (10 MB gaça).";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

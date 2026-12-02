@@ -245,8 +245,8 @@ export function denialText(reason: DenialReason): string {
       return "Bu imkoniyat hozir mavjud emas.";
     case "no_subscription":
     case "not_in_plan":
-      return "Bu imkoniyat Liderlar VIP obunasi bilan ochiladi.";
+      return "Bu imkoniyat Liderlar VIP obunasi bilan oçiladi.";
     case "subscription_inactive":
-      return "VIP obunangiz muddati tugagan. Yangilash orqali davom eting.";
+      return "VIP obunangiz muddati tugagan. Yangilaş orqali davom eting.";
   }
 }

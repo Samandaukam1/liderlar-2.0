@@ -30,7 +30,7 @@ export async function GET(
 
   const issueNumber = Number(issue);
   if (!Number.isInteger(issueNumber) || issueNumber <= 0) {
-    return NextResponse.json({ error: "Son noto'g'ri." }, { status: 400 });
+    return NextResponse.json({ error: "Son notöğri." }, { status: 400 });
   }
 
   const [gatingEnabled, hasEntitlement] = await Promise.all([
@@ -48,7 +48,7 @@ export async function GET(
      * turgan joyda sahifaga yo'naltirish chalkash bo'lardi.
      */
     return NextResponse.json(
-      { error: "Bu son Liderlar VIP obunasi bilan ochiladi." },
+      { error: "Bu son Liderlar VIP obunasi bilan oçiladi." },
       { status: 403 },
     );
   }
@@ -64,12 +64,12 @@ export async function GET(
 
   if (error) {
     console.error("[jurnal] son o'qilmadi:", error.message);
-    return NextResponse.json({ error: "Hozir ochib bo'lmadi." }, { status: 500 });
+    return NextResponse.json({ error: "Hozir oçib bölmadi." }, { status: 500 });
   }
 
   const pdfUrl = journal?.pdf_url as string | null | undefined;
   if (!pdfUrl) {
-    return NextResponse.json({ error: "Bu sonda PDF yo'q." }, { status: 404 });
+    return NextResponse.json({ error: "Bu sonda PDF yöq." }, { status: 404 });
   }
 
   /*
@@ -89,7 +89,7 @@ export async function GET(
 
   if (signError || !signed?.signedUrl) {
     console.error("[jurnal] havola yasalmadi:", signError?.message);
-    return NextResponse.json({ error: "Hozir ochib bo'lmadi." }, { status: 500 });
+    return NextResponse.json({ error: "Hozir oçib bölmadi." }, { status: 500 });
   }
 
   return NextResponse.redirect(signed.signedUrl);

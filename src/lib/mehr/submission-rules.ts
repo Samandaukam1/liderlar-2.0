@@ -84,7 +84,7 @@ export function checkEvidenceFile(file: { name: string; size: number; type: stri
   if (file.size > MAX_EVIDENCE_FILE_BYTES) {
     return {
       ok: false,
-      error: `"${file.name}" juda katta — eng ko'pi ${Math.round(MAX_EVIDENCE_FILE_BYTES / 1024 / 1024)} MB.`,
+      error: `"${file.name}" juda katta — eng köpi ${Math.round(MAX_EVIDENCE_FILE_BYTES / 1024 / 1024)} MB.`,
     };
   }
 

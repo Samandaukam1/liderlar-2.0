@@ -92,7 +92,7 @@ export function BasicsSection({
         <span>
           <span className="block font-semibold text-navy">Asosiy ma&apos;lumotlar</span>
           <span className="mt-0.5 block text-xs text-ink-soft">
-            Ism, qisqa ma&apos;lumot, soha, tillar, aloqa va tug&apos;ilgan ma&apos;lumotlar
+            Ism, qisqa ma&apos;lumot, soha, tillar, aloqa va tuğilgan ma&apos;lumotlar
           </span>
         </span>
         <ChevronDown
@@ -113,33 +113,33 @@ export function BasicsSection({
              */
             <div className="mb-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2">
               <p className="text-xs font-semibold text-amber-900">
-                Tekshiruvda turgan o&apos;zgarishlar
+                Tekşiruvda turgan özgarişlar
               </p>
               <ul className="mt-1 space-y-0.5">
                 {pendingEdits.map((item) => (
                   <li key={item.label} className="text-xs text-amber-900">
-                    {item.label}: {item.afterValue ?? "o'chirish"}
+                    {item.label}: {item.afterValue ?? "öçiriş"}
                   </li>
                 ))}
               </ul>
               <p className="mt-1 text-[11px] text-amber-800">
-                Tasdiqlangandan keyin profilingizda ko&apos;rinadi.
+                Tasdiqlangandan keyin profilingizda körinadi.
               </p>
             </div>
           )}
 
           {!editing ? (
             <>
-              <Row label="To'liq ism" value={initial.fullName} />
+              <Row label="Töliq ism" value={initial.fullName} />
               <Row label="Qisqa ma'lumot" value={initial.shortBio} />
               <Row label="Kim sifatida tanilgan (teglar)" value={initial.descriptionItems} />
               <Row label="Faoliyat sohasi" value={initial.activityField} />
               <Row label="Hozirgi manzil" value={initial.currentLocation} />
               <Row label="Tillar" value={initial.languages} />
-              <Row label="Ta'lim (qisqacha)" value={initial.educationSummary} />
-              <Row label="Tug'ilgan sana" value={initial.birthDate} />
-              <Row label="Tug'ilgan yil" value={initial.birthYear} />
-              <Row label="Tug'ilgan joy" value={initial.birthPlace} />
+              <Row label="Ta'lim (qisqaça)" value={initial.educationSummary} />
+              <Row label="Tuğilgan sana" value={initial.birthDate} />
+              <Row label="Tuğilgan yil" value={initial.birthYear} />
+              <Row label="Tuğilgan joy" value={initial.birthPlace} />
               <Row label="Telefon" value={initial.phone} />
               <Row label="Email" value={initial.email} />
 
@@ -151,12 +151,12 @@ export function BasicsSection({
                 }}
                 className="mt-3 rounded-md border border-brand-soft px-3 py-2 text-xs font-semibold text-liderlar-blue transition hover:bg-ice/50"
               >
-                Tahrirlash
+                Tahrirlaş
               </button>
             </>
           ) : (
             <>
-              <Field label="To'liq ism" hint="Tahririyat tekshiruvidan o'tadi">
+              <Field label="Töliq ism" hint="Tahririyat tekşiruvidan ötadi">
                 <input
                   value={values.fullName}
                   onChange={(e) => set("fullName")(e.target.value)}
@@ -172,20 +172,20 @@ export function BasicsSection({
                   rows={4}
                   maxLength={600}
                   className={inputClass}
-                  placeholder="O'zingiz haqida qisqacha"
+                  placeholder="Özingiz haqida qisqaça"
                 />
                 <span className="mt-1 block text-right text-[11px] text-ink-soft">
                   {shortBio.length}/600
                 </span>
               </Field>
 
-              <Field label="Kim sifatida tanilgan" hint="Darhol · har birini yangi qatordan, ko'pi bilan 8 ta">
+              <Field label="Kim sifatida tanilgan" hint="Darhol · har birini yangi qatordan, köpi bilan 8 ta">
                 <textarea
                   value={values.descriptionItems}
                   onChange={(e) => set("descriptionItems")(e.target.value)}
                   rows={3}
                   className={inputClass}
-                  placeholder={"Jurnalistika talabasi\nTadbirkorlik tashabbuskori"}
+                  placeholder={"Jurnalistika talabasi\nTadbirkorlik taşabbuskori"}
                 />
               </Field>
 
@@ -205,7 +205,7 @@ export function BasicsSection({
                   onChange={(e) => set("currentLocation")(e.target.value)}
                   maxLength={200}
                   className={inputClass}
-                  placeholder="Toshkent shahri"
+                  placeholder="Toşkent şahri"
                 />
               </Field>
 
@@ -215,11 +215,11 @@ export function BasicsSection({
                   onChange={(e) => set("languages")(e.target.value)}
                   rows={2}
                   className={inputClass}
-                  placeholder={"O'zbek\nIngliz"}
+                  placeholder={"Özbek\nIngliz"}
                 />
               </Field>
 
-              <Field label="Ta'lim (qisqacha)" hint="Tahririyat tekshiruvidan o'tadi">
+              <Field label="Ta'lim (qisqaça)" hint="Tahririyat tekşiruvidan ötadi">
                 <textarea
                   value={values.educationSummary}
                   onChange={(e) => set("educationSummary")(e.target.value)}
@@ -229,7 +229,7 @@ export function BasicsSection({
                 />
               </Field>
 
-              <Field label="Tug'ilgan yil" hint="Tahririyat tekshiruvidan o'tadi">
+              <Field label="Tuğilgan yil" hint="Tahririyat tekşiruvidan ötadi">
                 <input
                   value={values.birthYear}
                   onChange={(e) => set("birthYear")(e.target.value)}
@@ -240,13 +240,13 @@ export function BasicsSection({
                 />
               </Field>
 
-              <Field label="Tug'ilgan joy" hint="Tahririyat tekshiruvidan o'tadi">
+              <Field label="Tuğilgan joy" hint="Tahririyat tekşiruvidan ötadi">
                 <input
                   value={values.birthPlace}
                   onChange={(e) => set("birthPlace")(e.target.value)}
                   maxLength={200}
                   className={inputClass}
-                  placeholder="Samarqand viloyati, Paxtachi tumani"
+                  placeholder="Samarqand viloyati, Paxtaçi tumani"
                 />
               </Field>
 
@@ -270,7 +270,7 @@ export function BasicsSection({
                 />
               </Field>
 
-              <Field label="Tug'ilgan sana" hint="Tahririyat tekshiruvidan o'tadi">
+              <Field label="Tuğilgan sana" hint="Tahririyat tekşiruvidan ötadi">
                 <input
                   type="date"
                   value={birthDate}
@@ -294,7 +294,7 @@ export function BasicsSection({
                   onClick={submit}
                   className="rounded-md bg-liderlar-blue px-3 py-2 text-xs font-semibold text-white transition disabled:opacity-50"
                 >
-                  {saving ? "Saqlanmoqda…" : "Saqlash"}
+                  {saving ? "Saqlanmoqda…" : "Saqlaş"}
                 </button>
                 <button
                   type="button"
@@ -307,7 +307,7 @@ export function BasicsSection({
                   }}
                   className="rounded-md border border-brand-soft px-3 py-2 text-xs font-semibold text-ink-soft"
                 >
-                  Bekor qilish
+                  Bekor qiliş
                 </button>
               </div>
             </>
@@ -332,7 +332,7 @@ function Row({ label, value }: { label: string; value: string }) {
       <p className="text-xs text-ink-soft">{label}</p>
       <p className="mt-0.5 whitespace-pre-wrap break-words text-sm text-ink">
         {value.trim() === "" ? (
-          <span className="italic text-ink-soft">to&apos;ldirilmagan</span>
+          <span className="italic text-ink-soft">töldirilmagan</span>
         ) : (
           value
         )}

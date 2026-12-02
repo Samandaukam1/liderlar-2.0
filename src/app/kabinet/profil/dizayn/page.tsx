@@ -51,7 +51,7 @@ export default async function ThemeSelectionPage() {
   if (!candidate) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <p className="text-sm text-ink-soft">Profilni o&apos;qib bo&apos;lmadi.</p>
+        <p className="text-sm text-ink-soft">Profilni öqib bölmadi.</p>
       </div>
     );
   }
@@ -63,15 +63,15 @@ export default async function ThemeSelectionPage() {
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-liderlar-blue"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
-        Profilni tahrirlash
+        Profilni tahrirlaş
       </Link>
 
       <h1 className="mt-3 font-display text-2xl font-bold text-navy sm:text-3xl">
         Premium dizaynlar
       </h1>
       <p className="mt-2 text-sm text-ink-soft">
-        Dizayn faqat <b>ko&apos;rinishni</b> o&apos;zgartiradi — ma&apos;lumotlaringiz
-        va profil havolangiz o&apos;zgarmaydi.
+        Dizayn faqat <b>körinişni</b> özgartiradi — ma&apos;lumotlaringiz
+        va profil havolangiz özgarmaydi.
       </p>
 
       <div className="mt-6">

@@ -51,7 +51,7 @@ export function CertificatesSection({
           <span className="block font-semibold text-navy">Sertifikatlar</span>
           <span className="mt-0.5 block text-xs text-ink-soft">
             {certificates.length === 0
-              ? "Hali sertifikat qo'shmagansiz"
+              ? "Hali sertifikat qöşmagansiz"
               : `${certificates.length} ta`}
             {verified > 0 && ` · ${verified} tasdiqlangan`}
             {pending > 0 && ` · ${pending} tekshiruvda`}
@@ -66,10 +66,10 @@ export function CertificatesSection({
       {open && (
         <div className="border-t border-brand-soft px-4 py-3">
           <p className="mb-3 text-xs leading-relaxed text-ink-soft">
-            Sertifikat raqami va tekshirish havolasini yozsangiz, tahririyat
-            da&apos;voni <b>mustaqil tekshirib</b> tasdiqlashi mumkin.
-            Tasdiqlanmagan sertifikat ham profilda ko&apos;rinishi mumkin, lekin
-            yonida <b>«Foydalanuvchi kiritgan»</b> deb yoziladi.
+            Sertifikat raqami va tekşiriş havolasini yozsangiz, tahririyat
+            da&apos;voni <b>mustaqil tekşirib</b> tasdiqlaşi mumkin.
+            Tasdiqlanmagan sertifikat ham profilda körinişi mumkin, lekin
+            yonida <b>«Foydalanuvçi kiritgan»</b> deb yoziladi.
           </p>
 
           <ul className="space-y-2">
@@ -107,7 +107,7 @@ export function CertificatesSection({
               className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-brand-soft px-3 py-2 text-xs font-semibold text-liderlar-blue transition hover:bg-ice/50"
             >
               <Plus className="h-4 w-4" aria-hidden />
-              Sertifikat qo&apos;shish
+              Sertifikat qöşiş
             </button>
           )}
         </div>
@@ -171,7 +171,7 @@ function CertificateCard({
             */}
             {expired && (
               <span className="inline-block rounded-full bg-surface px-2 py-0.5 text-[11px] text-ink-soft">
-                Muddati o&apos;tgan
+                Muddati ötgan
               </span>
             )}
           </span>
@@ -190,7 +190,7 @@ function CertificateCard({
           <button
             type="button"
             onClick={onEdit}
-            aria-label="Tahrirlash"
+            aria-label="Tahrirlaş"
             className="rounded p-1.5 text-ink-soft transition hover:bg-white hover:text-ink"
           >
             <Pencil className="h-4 w-4" aria-hidden />
@@ -198,7 +198,7 @@ function CertificateCard({
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            aria-label="O'chirish"
+            aria-label="Öçiriş"
             className="rounded p-1.5 text-ink-soft transition hover:bg-white hover:text-rose-600"
           >
             <Trash2 className="h-4 w-4" aria-hidden />
@@ -209,7 +209,7 @@ function CertificateCard({
       {confirming && (
         <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 px-2 py-2">
           <p className="text-xs text-rose-900">
-            Sertifikat o&apos;chiriladi. Qaytarib bo&apos;lmaydi.
+            Sertifikat öçiriladi. Qaytarib bölmaydi.
           </p>
           <div className="mt-2 flex gap-2">
             <button
@@ -218,13 +218,13 @@ function CertificateCard({
               onClick={() =>
                 startTransition(async () => {
                   const result = await removeCertificate(certificate.id);
-                  if (!result.ok) setError(result.error ?? "O'chirib bo'lmadi.");
+                  if (!result.ok) setError(result.error ?? "Öçirib bölmadi.");
                   else router.refresh();
                 })
               }
               className="rounded bg-rose-700 px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50"
             >
-              {pending ? "O'chirilmoqda…" : "O'chirish"}
+              {pending ? "Öçirilmoqda…" : "Öçiriş"}
             </button>
             <button
               type="button"
@@ -232,7 +232,7 @@ function CertificateCard({
               onClick={() => setConfirming(false)}
               className="rounded border border-rose-200 px-2.5 py-1 text-xs font-semibold text-rose-900"
             >
-              Bekor qilish
+              Bekor qiliş
             </button>
           </div>
         </div>
@@ -268,7 +268,7 @@ function EvidenceBlock({ certificate }: { certificate: CertificateRow }) {
       await uploadEvidence(file, certificate.id, setStage);
       router.refresh();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Yuklab bo'lmadi.");
+      setError(cause instanceof Error ? cause.message : "Yuklab bölmadi.");
     } finally {
       setStage(null);
     }
@@ -279,7 +279,7 @@ function EvidenceBlock({ certificate }: { certificate: CertificateRow }) {
       setError(null);
       const result = await removeEvidence(certificate.id);
       if (!result.ok) {
-        setError(result.error ?? "O'chirib bo'lmadi.");
+        setError(result.error ?? "Öçirib bölmadi.");
         return;
       }
       setConfirmRemove(false);
@@ -298,7 +298,7 @@ function EvidenceBlock({ certificate }: { certificate: CertificateRow }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-0.5 font-semibold text-liderlar-blue underline"
           >
-            Ochish
+            Oçiş
             <ExternalLink className="h-3 w-3" aria-hidden />
           </a>
           <button
@@ -307,7 +307,7 @@ function EvidenceBlock({ certificate }: { certificate: CertificateRow }) {
             onClick={() => setConfirmRemove(true)}
             className="font-semibold text-rose-700 underline disabled:opacity-50"
           >
-            O&apos;chirish
+            Öçiriş
           </button>
         </p>
       ) : (
@@ -335,7 +335,7 @@ function EvidenceBlock({ certificate }: { certificate: CertificateRow }) {
       {confirmRemove && (
         <div className="mb-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-1.5">
           <p className="text-[11px] text-rose-900">
-            Dalil fayli o&apos;chiriladi va sertifikat qayta tekshiruvga yuboriladi.
+            Dalil fayli öçiriladi va sertifikat qayta tekşiruvga yuboriladi.
           </p>
           <div className="mt-1.5 flex gap-2">
             <button
@@ -344,7 +344,7 @@ function EvidenceBlock({ certificate }: { certificate: CertificateRow }) {
               onClick={onRemove}
               className="rounded bg-rose-700 px-2 py-0.5 text-[11px] font-semibold text-white disabled:opacity-50"
             >
-              {removing ? "O'chirilmoqda…" : "O'chirish"}
+              {removing ? "Öçirilmoqda…" : "Öçiriş"}
             </button>
             <button
               type="button"
@@ -352,7 +352,7 @@ function EvidenceBlock({ certificate }: { certificate: CertificateRow }) {
               onClick={() => setConfirmRemove(false)}
               className="rounded border border-rose-200 px-2 py-0.5 text-[11px] font-semibold text-rose-900"
             >
-              Bekor qilish
+              Bekor qiliş
             </button>
           </div>
         </div>
@@ -380,13 +380,13 @@ function EvidenceBlock({ certificate }: { certificate: CertificateRow }) {
         {stage
           ? EVIDENCE_STAGE_TEXT[stage]
           : hasEvidence || certificate.evidenceUrl
-            ? "Dalilni almashtirish"
-            : "Dalil yuklash (PDF yoki rasm)"}
+            ? "Dalilni almaştiriş"
+            : "Dalil yuklaş (PDF yoki rasm)"}
       </button>
 
       <p className="mt-1 text-[11px] leading-snug text-ink-soft">
-        10 MB gacha. Faylni faqat siz va tahririyat ko&apos;radi. Dalil
-        almashtirilsa, sertifikat qayta tekshiriladi.
+        10 MB gaça. Faylni faqat siz va tahririyat köradi. Dalil
+        almaştirilsa, sertifikat qayta tekşiriladi.
       </p>
       {error && <p className="mt-1 text-[11px] font-semibold text-rose-600">{error}</p>}
     </div>
@@ -438,7 +438,7 @@ function CertificateForm({
         : await addCertificate(input);
 
       if (!result.ok) {
-        setError(result.error ?? "Saqlab bo'lmadi.");
+        setError(result.error ?? "Saqlab bölmadi.");
         return;
       }
       router.refresh();
@@ -450,7 +450,7 @@ function CertificateForm({
     <div className="rounded-md border border-liderlar-blue/30 bg-ice/30 px-3 py-3">
       <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-navy">
         <Award className="h-4 w-4" aria-hidden />
-        {initial ? "Sertifikatni tahrirlash" : "Yangi sertifikat"}
+        {initial ? "Sertifikatni tahrirlaş" : "Yangi sertifikat"}
       </p>
 
       <Field label="Sertifikat nomi">
@@ -459,11 +459,11 @@ function CertificateForm({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           className={inputClass}
-          placeholder="Masalan: Loyiha boshqaruvi bo'yicha sertifikat"
+          placeholder="Masalan: Loyiha boşqaruvi böyiça sertifikat"
         />
       </Field>
 
-      <Field label="Beruvchi tashkilot (ixtiyoriy)">
+      <Field label="Beruvçi taşkilot (ixtiyoriy)">
         <input
           type="text"
           value={issuer}
@@ -482,7 +482,7 @@ function CertificateForm({
             className={inputClass}
           />
         </Field>
-        <Field label="Amal qilish muddati">
+        <Field label="Amal qiliş muddati">
           <input
             type="date"
             value={expiresOn}
@@ -493,7 +493,7 @@ function CertificateForm({
       </div>
 
       <p className="mb-2 text-[11px] text-ink-soft">
-        Muddatsiz sertifikat bo&apos;lsa, muddat maydonini bo&apos;sh qoldiring.
+        Muddatsiz sertifikat bölsa, muddat maydonini böş qoldiring.
       </p>
 
       <Field label="Sertifikat raqami (ixtiyoriy)">
@@ -506,7 +506,7 @@ function CertificateForm({
         />
       </Field>
 
-      <Field label="Tekshirish havolasi (ixtiyoriy)">
+      <Field label="Tekşiriş havolasi (ixtiyoriy)">
         <input
           type="url"
           value={credentialUrl}
@@ -522,13 +522,13 @@ function CertificateForm({
           onChange={(e) => setDescription(e.target.value)}
           rows={2}
           className={inputClass}
-          placeholder="Qisqacha tushuntirish"
+          placeholder="Qisqaça tuşuntiriş"
         />
       </Field>
 
       <p className="mb-2 rounded-md border border-brand-soft bg-white px-2 py-1.5 text-[11px] leading-relaxed text-ink-soft">
-        Saqlagandan keyin sertifikat <b>tekshiruvga</b> yuboriladi. Ishonch
-        belgisini tahririyat qo&apos;yadi.
+        Saqlagandan keyin sertifikat <b>tekşiruvga</b> yuboriladi. Işonç
+        belgisini tahririyat qöyadi.
       </p>
 
       {error && <p className="mb-2 text-xs font-semibold text-rose-600">{error}</p>}
@@ -540,7 +540,7 @@ function CertificateForm({
           onClick={submit}
           className="rounded-md bg-liderlar-blue px-3 py-1.5 text-xs font-semibold text-white transition disabled:opacity-50"
         >
-          {pending ? "Saqlanmoqda…" : "Saqlash"}
+          {pending ? "Saqlanmoqda…" : "Saqlaş"}
         </button>
         <button
           type="button"
@@ -548,7 +548,7 @@ function CertificateForm({
           onClick={onCancel}
           className="rounded-md border border-brand-soft px-3 py-1.5 text-xs font-semibold text-ink-soft"
         >
-          Bekor qilish
+          Bekor qiliş
         </button>
       </div>
     </div>

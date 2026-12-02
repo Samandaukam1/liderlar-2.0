@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { createClient as createServerSupabase } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { toNewUzbekAlphabet } from "@/lib/uzbek-alphabet";
 import { CANDIDATE_CARD_SELECT, normalizeCandidateRow } from "@/lib/data/candidates";
 import { PUBLIC_LIST_REVALIDATE_SECONDS } from "@/lib/data/public-cache";
 import type { RankingRow } from "@/lib/types";
@@ -153,5 +154,8 @@ export async function getRankingRules(): Promise<RankingRules> {
 export async function getRankingRegions(): Promise<{ id: string; name: string }[]> {
   const supabase = createAdminClient();
   const { data } = await supabase.from("regions").select("id, name").order("name", { ascending: true });
-  return (data ?? []) as { id: string; name: string }[];
+  return ((data ?? []) as { id: string; name: string }[]).map((region) => ({
+    ...region,
+    name: toNewUzbekAlphabet(region.name),
+  }));
 }

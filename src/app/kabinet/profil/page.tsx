@@ -22,7 +22,7 @@ import { THEMES } from "@/lib/themes/registry";
 import { can } from "@/lib/vip/entitlement-service";
 
 export const metadata: Metadata = {
-  title: "Profilni tahrirlash",
+  title: "Profilni tahrirlaş",
   robots: { index: false, follow: false },
 };
 
@@ -61,27 +61,27 @@ const SECTION_COPY: Record<
   { description: string; example: string }
 > = {
   education: {
-    description: "Tamomlagan yoki o'qiyotgan ta'lim muassasalaringiz.",
-    example: "Toshkent davlat universiteti — Bakalavr, Jurnalistika, 2015–2019",
+    description: "Tamomlagan yoki öqiyotgan ta'lim muassasalaringiz.",
+    example: "Toşkent davlat universiteti — Bakalavr, Jurnalistika, 2015–2019",
   },
   work_experiences: {
-    description: "Ish joylaringiz va lavozimlaringiz.",
-    example: "«Yangi avlod» nashriyoti — Muharrir, 2020–hozirgacha",
+    description: "Iş joylaringiz va lavozimlaringiz.",
+    example: "«Yangi avlod» naşriyoti — Muharrir, 2020–hozirgaça",
   },
   achievements: {
-    description: "Mukofotlar, g'oliblik va rasmiy tan olinishlar.",
-    example: "«Yilning eng yaxshi yoshi» — Respublika tanlovi, 2024",
+    description: "Mukofotlar, ğoliblik va rasmiy tan olinişlar.",
+    example: "«Yilning eng yaxşi yoşi» — Respublika tanlovi, 2024",
   },
   events: {
-    description: "Siz tashkil qilgan yoki qatnashgan muhim tadbirlar.",
-    example: "«Yoshlar forumi» — ma'ruzachi, 2025",
+    description: "Siz taşkil qilgan yoki qatnaşgan muhim tadbirlar.",
+    example: "«Yoşlar forumi» — ma'ruzaçi, 2025",
   },
   books_read: {
-    description: "O'qigan va tavsiya qiladigan kitoblaringiz.",
-    example: "Abdulla Qodiriy — «O'tkan kunlar»",
+    description: "Öqigan va tavsiya qiladigan kitoblaringiz.",
+    example: "Abdulla Qodiriy — «Ötkan kunlar»",
   },
   social_links: {
-    description: "Ijtimoiy tarmoq va shaxsiy sayt havolalaringiz.",
+    description: "Ijtimoiy tarmoq va şaxsiy sayt havolalaringiz.",
     example: "Telegram kanal — https://t.me/kanal",
   },
 };
@@ -97,7 +97,7 @@ export default async function ProfileEditorPage() {
   if (!entitled.ok) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <h1 className="font-display text-2xl font-bold text-navy">Profilni tahrirlash</h1>
+        <h1 className="font-display text-2xl font-bold text-navy">Profilni tahrirlaş</h1>
         <p className="mt-3 rounded-lg border border-brand-soft bg-paper px-4 py-3 text-sm text-ink-soft">
           {entitled.error}
         </p>
@@ -106,7 +106,7 @@ export default async function ProfileEditorPage() {
           className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-liderlar-blue"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
-          Kabinetga qaytish
+          Kabinetga qaytiş
         </Link>
       </div>
     );
@@ -116,7 +116,7 @@ export default async function ProfileEditorPage() {
   if (!resolved.ok) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <h1 className="font-display text-2xl font-bold text-navy">Profilni tahrirlash</h1>
+        <h1 className="font-display text-2xl font-bold text-navy">Profilni tahrirlaş</h1>
         <p className="mt-3 rounded-lg border border-brand-soft bg-paper px-4 py-3 text-sm text-ink-soft">
           {resolved.error}
         </p>
@@ -153,7 +153,7 @@ export default async function ProfileEditorPage() {
   if (!candidate) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="text-sm text-ink-soft">Profilni o&apos;qib bo&apos;lmadi.</p>
+        <p className="text-sm text-ink-soft">Profilni öqib bölmadi.</p>
       </div>
     );
   }
@@ -171,7 +171,7 @@ export default async function ProfileEditorPage() {
       </Link>
 
       <h1 className="mt-3 font-display text-2xl font-bold text-navy sm:text-3xl">
-        Profilni tahrirlash
+        Profilni tahrirlaş
       </h1>
       <p className="mt-1 text-sm text-ink-soft">{candidate.full_name}</p>
 
@@ -180,7 +180,7 @@ export default async function ProfileEditorPage() {
           href={`/liderlar/${candidate.slug}`}
           className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-liderlar-blue"
         >
-          Ommaviy profilni ko&apos;rish
+          Ommaviy profilni köriş
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </Link>
       )}
@@ -213,26 +213,26 @@ export default async function ProfileEditorPage() {
             </div>
 
             <p className="mt-2 text-xs leading-relaxed text-ink-soft">
-              Dizayn faqat ko&apos;rinishni o&apos;zgartiradi — ma&apos;lumotlaringiz
-              va profil havolangiz o&apos;zgarmaydi.
+              Dizayn faqat körinişni özgartiradi — ma&apos;lumotlaringiz
+              va profil havolangiz özgarmaydi.
             </p>
 
             <Link
               href="/kabinet/profil/dizayn"
               className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-liderlar-blue px-3 py-2 text-xs font-semibold text-white transition hover:opacity-90"
             >
-              {hasPremium ? "Dizaynni tanlash" : "Dizaynlarni ko'rish"}
+              {hasPremium ? "Dizaynni tanlaş" : "Dizaynlarni köriş"}
             </Link>
           </section>
 
           <div className="pt-1">
             <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-ink-soft">
-              Qo&apos;shimcha ma&apos;lumot
+              Qöşimça ma&apos;lumot
             </p>
             <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-              Kerakli kartani bosib oching. Mukofot, ta&apos;lim va sertifikat
+              Kerakli kartani bosib oçing. Mukofot, ta&apos;lim va sertifikat
               kabi <b>tasdiqlanadigan</b> ma&apos;lumotlar tahririyat
-              tekshiruvidan o&apos;tadi.
+              tekşiruvidan ötadi.
             </p>
           </div>
 
@@ -287,9 +287,9 @@ export default async function ProfileEditorPage() {
             yoki havola) uchun odam tilidagi so'rov yagona yo'l.
           */}
           <section className="rounded-lg border border-brand-soft bg-white px-4 py-3">
-            <p className="font-semibold text-navy">Boshqa o&apos;zgarish kerak bo&apos;lsa</p>
+            <p className="font-semibold text-navy">Boşqa özgariş kerak bölsa</p>
             <p className="mt-0.5 text-xs text-ink-soft">
-              Muharrirda yo&apos;q narsani o&apos;zgartirish uchun tahririyatga yozing.
+              Muharrirda yöq narsani özgartiriş uçun tahririyatga yozing.
             </p>
             <div className="mt-2">
               <EditRequestButton />

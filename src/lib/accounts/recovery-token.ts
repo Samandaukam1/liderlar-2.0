@@ -124,10 +124,10 @@ export function checkRecoveryToken(
 }
 
 export const RECOVERY_FAILURE_TEXT: Readonly<Record<Exclude<RecoveryState, "active">, string>> = {
-  not_found: "Havola tanilmadi. Administratordan yangi havola so'rang.",
-  consumed: "Bu havola allaqachon ishlatilgan. Yangi parolingiz bilan kiring.",
-  revoked: "Bu havola bekor qilingan. Administratordan yangi havola so'rang.",
-  expired: "Havolaning muddati tugagan. Administratordan yangi havola so'rang.",
+  not_found: "Havola tanilmadi. Administratordan yangi havola sörang.",
+  consumed: "Bu havola allaqaçon işlatilgan. Yangi parolingiz bilan kiring.",
+  revoked: "Bu havola bekor qilingan. Administratordan yangi havola sörang.",
+  expired: "Havolaning muddati tugagan. Administratordan yangi havola sörang.",
 };
 
 /**
@@ -138,10 +138,10 @@ export const RECOVERY_FAILURE_TEXT: Readonly<Record<Exclude<RecoveryState, "acti
  */
 export function checkNewPassword(password: string, confirm: string): string | null {
   if (password.length < PASSWORD_MIN_LENGTH) {
-    return `Parol kamida ${PASSWORD_MIN_LENGTH} belgidan iborat bo'lsin.`;
+    return `Parol kamida ${PASSWORD_MIN_LENGTH} belgidan iborat bölsin.`;
   }
   if (password.length > PASSWORD_MAX_LENGTH) return "Parol juda uzun.";
-  if (password.trim().length === 0) return "Parol faqat bo'sh joydan iborat bo'lmasin.";
+  if (password.trim().length === 0) return "Parol faqat böş joydan iborat bölmasin.";
   if (password !== confirm) return "Parollar bir xil emas.";
   return null;
 }

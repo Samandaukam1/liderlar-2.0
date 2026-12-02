@@ -52,8 +52,8 @@ export function EntrySection({
         <span className="min-w-0">
           <span className="block font-semibold text-navy">{label}</span>
           <span className="mt-0.5 block text-xs text-ink-soft">
-            {entries.length === 0 ? "Hali to'ldirilmagan" : `${entries.length} ta yozuv`}
-            {pending > 0 && ` · ${pending} ta tekshiruvda`}
+            {entries.length === 0 ? "Hali töldirilmagan" : `${entries.length} ta yozuv`}
+            {pending > 0 && ` · ${pending} ta tekşiruvda`}
             {rejected > 0 && ` · ${rejected} ta qaytarilgan`}
           </span>
         </span>
@@ -70,8 +70,8 @@ export function EntrySection({
             {needsReview && (
               <>
                 {" "}
-                <b>Bu bo&apos;limdagi o&apos;zgarishlar tahririyat tekshiruvidan o&apos;tadi</b> —
-                tasdiqlangandan keyin profilingizda ko&apos;rinadi.
+                <b>Bu bölimdagi özgarişlar tahririyat tekşiruvidan ötadi</b> —
+                tasdiqlangandan keyin profilingizda körinadi.
               </>
             )}
           </p>
@@ -122,7 +122,7 @@ export function EntrySection({
               className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-brand-soft px-3 py-2 text-xs font-semibold text-liderlar-blue transition hover:bg-ice/50"
             >
               <Plus className="h-4 w-4" aria-hidden />
-              Qo&apos;shish
+              Qöşiş
             </button>
           )}
         </div>
@@ -159,7 +159,7 @@ function EntryCard({
           {(entry.dateFrom || entry.dateTo) && (
             <p className="mt-0.5 text-xs text-ink-soft">
               {formatYear(entry.dateFrom)}
-              {entry.dateTo ? ` – ${formatYear(entry.dateTo)}` : " – hozirgacha"}
+              {entry.dateTo ? ` – ${formatYear(entry.dateTo)}` : " – hozirgaça"}
             </p>
           )}
           {entry.description && (
@@ -173,7 +173,7 @@ function EntryCard({
           <button
             type="button"
             onClick={onEdit}
-            aria-label="Tahrirlash"
+            aria-label="Tahrirlaş"
             className="rounded p-1.5 text-ink-soft transition hover:bg-white hover:text-ink"
           >
             <Pencil className="h-4 w-4" aria-hidden />
@@ -181,7 +181,7 @@ function EntryCard({
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            aria-label="O'chirish"
+            aria-label="Öçiriş"
             className="rounded p-1.5 text-ink-soft transition hover:bg-white hover:text-rose-600"
           >
             <Trash2 className="h-4 w-4" aria-hidden />
@@ -198,7 +198,7 @@ function EntryCard({
          */
         <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 px-2 py-2">
           <p className="text-xs text-rose-900">
-            Bu yozuv o&apos;chiriladi. Qaytarib bo&apos;lmaydi.
+            Bu yozuv öçiriladi. Qaytarib bölmaydi.
           </p>
           <div className="mt-2 flex gap-2">
             <button
@@ -207,12 +207,12 @@ function EntryCard({
               onClick={() =>
                 startTransition(async () => {
                   const result = await removeEntry(kind, entry.id);
-                  if (!result.ok) setError(result.error ?? "O'chirib bo'lmadi.");
+                  if (!result.ok) setError(result.error ?? "Öçirib bölmadi.");
                 })
               }
               className="rounded bg-rose-700 px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50"
             >
-              {pending ? "O'chirilmoqda…" : "O'chirish"}
+              {pending ? "Öçirilmoqda…" : "Öçiriş"}
             </button>
             <button
               type="button"
@@ -220,7 +220,7 @@ function EntryCard({
               onClick={() => setConfirming(false)}
               className="rounded border border-rose-200 px-2.5 py-1 text-xs font-semibold text-rose-900"
             >
-              Bekor qilish
+              Bekor qiliş
             </button>
           </div>
         </div>
@@ -244,7 +244,7 @@ function ReviewBadge({ entry }: { entry: EntryRow }) {
   if (entry.reviewState === "pending_review") {
     return (
       <span className="mt-1.5 inline-block rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-        Tekshiruvda — profilda hali ko&apos;rinmaydi
+        Tekşiruvda — profilda hali körinmaydi
       </span>
     );
   }
@@ -307,7 +307,7 @@ function EntryForm({
         : await addEntry(kind, input);
 
       if (!result.ok) {
-        setError(result.error ?? "Saqlab bo'lmadi.");
+        setError(result.error ?? "Saqlab bölmadi.");
         return;
       }
       onDone();
@@ -322,11 +322,11 @@ function EntryForm({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           className={inputClass}
-          placeholder="Masalan: Toshkent davlat universiteti"
+          placeholder="Masalan: Toşkent davlat universiteti"
         />
       </Field>
 
-      <Field label="Qo'shimcha (ixtiyoriy)">
+      <Field label="Qöşimça (ixtiyoriy)">
         <input
           type="text"
           value={subtitle}
@@ -344,7 +344,7 @@ function EntryForm({
             yomonroq ishlardi: brauzer tanlagichi tizimga mos
             keladi va klaviatura bilan ham ishlaydi.
           */}
-          <Field label="Boshlanishi">
+          <Field label="Boşlanişi">
             <input
               type="date"
               value={dateFrom}
@@ -352,7 +352,7 @@ function EntryForm({
               className={inputClass}
             />
           </Field>
-          <Field label="Tugashi">
+          <Field label="Tugaşi">
             <input
               type="date"
               value={dateTo}
@@ -365,7 +365,7 @@ function EntryForm({
 
       {hasDates && (
         <p className="mb-2 text-[11px] text-ink-soft">
-          Hali davom etayotgan bo&apos;lsa, tugash sanasini bo&apos;sh qoldiring.
+          Hali davom etayotgan bölsa, tugaş sanasini böş qoldiring.
         </p>
       )}
 
@@ -385,7 +385,7 @@ function EntryForm({
           onChange={(e) => setDescription(e.target.value)}
           rows={3}
           className={inputClass}
-          placeholder="Qisqacha tushuntirish"
+          placeholder="Qisqaça tuşuntiriş"
         />
       </Field>
 
@@ -398,7 +398,7 @@ function EntryForm({
           onClick={submit}
           className="rounded-md bg-liderlar-blue px-3 py-1.5 text-xs font-semibold text-white transition disabled:opacity-50"
         >
-          {pending ? "Saqlanmoqda…" : "Saqlash"}
+          {pending ? "Saqlanmoqda…" : "Saqlaş"}
         </button>
         <button
           type="button"
@@ -406,7 +406,7 @@ function EntryForm({
           onClick={onCancel}
           className="rounded-md border border-brand-soft px-3 py-1.5 text-xs font-semibold text-ink-soft"
         >
-          Bekor qilish
+          Bekor qiliş
         </button>
       </div>
     </div>

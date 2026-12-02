@@ -21,7 +21,7 @@ const NO_STORE = { "Cache-Control": "no-store" };
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   if (body === null || typeof body !== "object" || Array.isArray(body)) {
-    return NextResponse.json({ ok: false, error: "So'rov formati noto'g'ri." }, { status: 400, headers: NO_STORE });
+    return NextResponse.json({ ok: false, error: "Sörov formati notöğri." }, { status: 400, headers: NO_STORE });
   }
 
   const input = body as Record<string, unknown>;

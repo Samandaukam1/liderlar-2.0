@@ -66,7 +66,7 @@ export function ProfileMemberArticles({ articles }: { articles: readonly Profile
                   </span>
                 )}
                 <span className="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-liderlar-blue">
-                  O&apos;qish
+                  Öqiş
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                 </span>
               </span>

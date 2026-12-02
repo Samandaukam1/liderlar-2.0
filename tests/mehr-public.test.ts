@@ -235,9 +235,9 @@ test("MEHR ranglari GLOBAL CSS ga yozilmaydi", () => {
 });
 
 test("atamalar bir xil ishlatiladi", () => {
-  assert.equal(MEHR_TERMS.participant, "Ishtirokchi");
-  assert.equal(MEHR_TERMS.coOrganizer, "Hamtashkilotchi");
-  assert.equal(MEHR_TERMS.organizer, "Tashkilotchi");
+  assert.equal(MEHR_TERMS.participant, "Iştirokçi");
+  assert.equal(MEHR_TERMS.coOrganizer, "Hamtaşkilotçi");
+  assert.equal(MEHR_TERMS.organizer, "Taşkilotçi");
 
   assert.equal(MEHR_ROLE_LABEL.participant, MEHR_TERMS.participant);
   assert.equal(MEHR_ROLE_LABEL.co_organizer, MEHR_TERMS.coOrganizer);

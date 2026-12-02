@@ -8,7 +8,7 @@ import { loadOwnArticle } from "@/lib/articles/author-service";
 import { ArticleEditor } from "@/components/articles/article-editor";
 
 export const metadata: Metadata = {
-  title: "Maqolani tahrirlash",
+  title: "Maqolani tahrirlaş",
   robots: { index: false, follow: false },
 };
 
@@ -55,7 +55,7 @@ export default async function ArticleEditorPage({
       </Link>
 
       <h1 className="mt-3 font-display text-xl font-bold text-navy sm:text-2xl">
-        Maqolani tahrirlash
+        Maqolani tahrirlaş
       </h1>
 
       <div className="mt-5">

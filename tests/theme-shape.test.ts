@@ -43,7 +43,7 @@ test("tugash sanasi yo'q bo'lsa 'hozirgacha'", () => {
    * Bo'sh qoldirish "tugagan, lekin qachonligi noma'lum" degan
    * boshqa ma'no berardi.
    */
-  assert.equal(range("2020-01-01", null), "2020 — hozirgacha");
+  assert.equal(range("2020-01-01", null), "2020 — hozirgaça");
   assert.equal(range("2015-01-01", "2019-01-01"), "2015 — 2019");
 });
 
@@ -78,9 +78,9 @@ test("ishonch belgisi UMUMIY modulda", () => {
    * edi (§8).
    */
   assert.equal(trustLabel("verified"), "Tasdiqlangan");
-  assert.equal(trustLabel("user_entered"), "Foydalanuvchi kiritgan");
-  assert.equal(trustLabel("pending_review"), "Foydalanuvchi kiritgan");
-  assert.equal(trustLabel(null), "Foydalanuvchi kiritgan");
+  assert.equal(trustLabel("user_entered"), "Foydalanuvçi kiritgan");
+  assert.equal(trustLabel("pending_review"), "Foydalanuvçi kiritgan");
+  assert.equal(trustLabel(null), "Foydalanuvçi kiritgan");
   assert.equal(isVerified("verified"), true);
   assert.equal(isVerified("user_entered"), false);
 });

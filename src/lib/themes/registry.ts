@@ -74,39 +74,39 @@ export const THEMES: Readonly<Record<ThemeKey, ThemeMeta>> = {
   classic: {
     key: "classic",
     label: "Klassik",
-    mood: "Liderlar.uz ning asosiy ko'rinishi",
+    mood: "Liderlar.uz ning asosiy körinişi",
     description:
-      "Ensiklopediyaning standart sahifasi. Barcha ma'lumotlar tartib bilan, qo'shimcha bezaksiz.",
+      "Ensiklopediyaning standart sahifasi. Barça ma'lumotlar tartib bilan, qöşimça bezaksiz.",
     premium: false,
     ready: true,
-    suitedFor: "Hamma uchun",
+    suitedFor: "Hamma uçun",
   },
   "imperial-gold": {
     key: "imperial-gold",
     label: "Imperial Gold",
-    mood: "Nufuz, yetakchilik, institutsional hashamat",
+    mood: "Nufuz, yetakçilik, institutsional haşamat",
     description:
-      "Iliq chuqur qora, fil suyagi matn va o'lchovli shampan tillasi. Fonsiz portret ingichka tilla ramkadan chiqib turadi, katta editorial serif ism, sokin va silliq animatsiyalar.",
+      "Iliq çuqur qora, fil suyagi matn va ölçovli şampan tillasi. Fonsiz portret ingiçka tilla ramkadan çiqib turadi, katta editorial serif ism, sokin va silliq animatsiyalar.",
     premium: true,
     ready: true,
-    suitedFor: "Rahbarlar, tashkilot asoschilari",
+    suitedFor: "Rahbarlar, taşkilot asosçilari",
   },
   "silver-executive": {
     key: "silver-executive",
     label: "Silver Executive",
     mood: "Zamonaviy korporativ premium",
     description:
-      "Oq va och kumush-moviy fon, to'q ko'k tipografiya, qirollik ko'k urg'u. Chapda fonga qo'shilib ketgan portret, shisha yuzalar va toza ko'rsatkichlar paneli.",
+      "Oq va oç kumuş-moviy fon, töq kök tipografiya, qirollik kök urğu. Çapda fonga qöşilib ketgan portret, şişa yuzalar va toza körsatkiçlar paneli.",
     premium: true,
     ready: true,
-    suitedFor: "Biznes va boshqaruv",
+    suitedFor: "Biznes va boşqaruv",
   },
   "emerald-legacy": {
     key: "emerald-legacy",
     label: "Emerald Legacy",
     mood: "Meros, bilim, intellektual nufuz",
     description:
-      "Chuqur zumrad-qora, nurli zumrad shisha va bosiq antiqa guruch. Assimetrik hero, me'moriy ism, suzuvchi ma'lumot modullari, gorizontal vaqt o'qi va kinematik media lentasi.",
+      "Çuqur zumrad-qora, nurli zumrad şişa va bosiq antiqa guruç. Assimetrik hero, me'moriy ism, suzuvçi ma'lumot modullari, gorizontal vaqt öqi va kinematik media lentasi.",
     premium: true,
     ready: true,
     suitedFor: "Olimlar, ustozlar",
@@ -116,7 +116,7 @@ export const THEMES: Readonly<Record<ThemeKey, ThemeMeta>> = {
     label: "Royal Navy",
     mood: "Davlat, diplomatiya, institut",
     description:
-      "Qora-ko'k fazo, sekin oquvchi kobalt yorug'lik va suyuq shisha (liquid glass) panellar. Bento hero, portret ustida qo'lyozma iqtibos va oltin imzo, kengaytirilgan zamonaviy tipografiya.",
+      "Qora-kök fazo, sekin oquvçi kobalt yoruğlik va suyuq şişa (liquid glass) panellar. Bento hero, portret ustida qölyozma iqtibos va oltin imzo, kengaytirilgan zamonaviy tipografiya.",
     premium: true,
     ready: true,
     suitedFor: "Davlat xizmati, diplomatiya",
@@ -124,9 +124,9 @@ export const THEMES: Readonly<Record<ThemeKey, ThemeMeta>> = {
   obsidian: {
     key: "obsidian",
     label: "Obsidian",
-    mood: "Minimal qorong'u hashamat",
+    mood: "Minimal qoronğu haşamat",
     description:
-      "Toza qora, oq tipografiya va ingichka kumush chiziqlar. Ortda ulkan ism (ism — oq, familiya — kontur), oldinda katta fonsiz portret; rang faqat ijtimoiy tarmoq belgilarida.",
+      "Toza qora, oq tipografiya va ingiçka kumuş çiziqlar. Ortda ulkan ism (ism — oq, familiya — kontur), oldinda katta fonsiz portret; rang faqat ijtimoiy tarmoq belgilarida.",
     premium: true,
     ready: true,
     suitedFor: "Ijodkorlar, me'morlar",
@@ -136,27 +136,27 @@ export const THEMES: Readonly<Record<ThemeKey, ThemeMeta>> = {
     label: "Ivory Editorial",
     mood: "Premium jurnal, biografiya",
     description:
-      "Suyak rangidagi qog'oz, chuqur ko'k va qora tipografiya. Jurnal muqovasi: chapda katta Didone ism, markazda portret, ortida ichi ko'k monoxrom suratli ulkan harflar va qiya kesiklar.",
+      "Suyak rangidagi qoğoz, çuqur kök va qora tipografiya. Jurnal muqovasi: çapda katta Didone ism, markazda portret, ortida içi kök monoxrom suratli ulkan harflar va qiya kesiklar.",
     premium: true,
     ready: true,
-    suitedFor: "Jurnalistlar, yozuvchilar, tadqiqotchilar",
+    suitedFor: "Jurnalistlar, yozuvçilar, tadqiqotçilar",
   },
   "aurora-glass": {
     key: "aurora-glass",
     label: "Aurora Glass",
-    mood: "Kelajak yetakchiligi, texnologiya",
+    mood: "Kelajak yetakçiligi, texnologiya",
     description:
-      "Toza oq-sadaf fon, yumshoq aurora (osmon ko'ki, lavanda, pushti, shaftoli) va suyuq shisha qatlamlar. Markazda portret, atrofida suzuvchi haqiqiy ma'lumot kartalari.",
+      "Toza oq-sadaf fon, yumşoq aurora (osmon köki, lavanda, puşti, şaftoli) va suyuq şişa qatlamlar. Markazda portret, atrofida suzuvçi haqiqiy ma'lumot kartalari.",
     premium: true,
     ready: true,
     suitedFor: "Texnologiya, startap",
   },
   zarafshon: {
     key: "zarafshon",
-    label: "Zarafshon",
-    mood: "Zamonaviy o'zbek o'zligi",
+    label: "Zarafşon",
+    mood: "Zamonaviy özbek özligi",
     description:
-      "Iliq qum, chuqur turkuaz, to'q dengiz ko'ki va o'lchovli tilla. Milliy geometriya juda nozik qo'llanadi.",
+      "Iliq qum, çuqur turkuaz, töq dengiz köki va ölçovli tilla. Milliy geometriya juda nozik qöllanadi.",
     premium: true,
     ready: true,
     suitedFor: "Madaniyat, san'at, milliy loyihalar",
@@ -164,22 +164,22 @@ export const THEMES: Readonly<Record<ThemeKey, ThemeMeta>> = {
   "monochrome-signature": {
     key: "monochrome-signature",
     label: "Monochrome Signature",
-    mood: "Moda, editorial, shaxsiy brend",
+    mood: "Moda, editorial, şaxsiy brend",
     description:
-      "Faqat qora, oq va kulrang. Katta portret, o'lchamdan katta tipografiya, deyarli bezaksiz.",
+      "Faqat qora, oq va kulrang. Katta portret, ölçamdan katta tipografiya, deyarli bezaksiz.",
     premium: true,
     ready: true,
-    suitedFor: "Shaxsiy brend, moda, fotografiya",
+    suitedFor: "Şaxsiy brend, moda, fotografiya",
   },
   "crimson-prestige": {
     key: "crimson-prestige",
     label: "Crimson Prestige",
-    mood: "Dadil yetakchilik, yutuq",
+    mood: "Dadil yetakçilik, yutuq",
     description:
-      "Chuqur burgundiya, qaymoq, qora va bosiq bronza. Assimetrik editorial tuzilma, yutuqqa yo'naltirilgan.",
+      "Çuqur burgundiya, qaymoq, qora va bosiq bronza. Assimetrik editorial tuzilma, yutuqqa yönaltirilgan.",
     premium: true,
     ready: true,
-    suitedFor: "Sportchilar, tanlov g'oliblari",
+    suitedFor: "Sportçilar, tanlov ğoliblari",
   },
 };
 
@@ -229,9 +229,9 @@ export function galleryThemes(): ThemeMeta[] {
 export type ThemeChoiceProblem = "unknown" | "not_ready" | "needs_premium";
 
 export const THEME_PROBLEM_TEXT: Record<ThemeChoiceProblem, string> = {
-  unknown: "Bunday dizayn yo'q.",
+  unknown: "Bunday dizayn yöq.",
   not_ready: "Bu dizayn hali tayyor emas.",
-  needs_premium: "Bu dizayn Liderlar VIP obunasi bilan ochiladi.",
+  needs_premium: "Bu dizayn Liderlar VIP obunasi bilan oçiladi.",
 };
 
 /**

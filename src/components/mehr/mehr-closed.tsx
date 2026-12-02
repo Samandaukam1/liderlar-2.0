@@ -21,12 +21,12 @@ export function MehrClosed() {
       </div>
 
       <h1 className="mt-6 font-display text-2xl font-bold" style={{ color: MEHR_COLORS.ink }}>
-        MEHR 365+ hali ochilmagan
+        MEHR 365+ hali oçilmagan
       </h1>
 
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed" style={{ color: MEHR_COLORS.inkSoft }}>
-        Bo&apos;lim tayyorlanmoqda. Ochilgach, ezgulik ishlari, volontyorlar va reyting
-        shu yerda ko&apos;rinadi.
+        Bölim tayyorlanmoqda. Oçilgaç, ezgulik işlari, volontyorlar va reyting
+        şu yerda körinadi.
       </p>
 
       <Link
@@ -34,7 +34,7 @@ export function MehrClosed() {
         className="mt-6 inline-block rounded-full px-5 py-2.5 text-sm font-bold text-white"
         style={{ background: MEHR_COLORS.blue }}
       >
-        Ensiklopediyaga qaytish
+        Ensiklopediyaga qaytiş
       </Link>
     </div>
   );

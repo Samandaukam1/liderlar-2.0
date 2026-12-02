@@ -5,9 +5,9 @@ import { Tabs } from "@/components/ui/tabs";
 
 const PERIOD_OPTIONS = [
   { value: "joriy-oy", label: "Joriy oy" },
-  { value: "otgan-oy", label: "O'tgan oy" },
+  { value: "otgan-oy", label: "Ötgan oy" },
   { value: "yil", label: "Yil" },
-  { value: "barcha-vaqt", label: "Barcha vaqt" },
+  { value: "barcha-vaqt", label: "Barça vaqt" },
 ];
 
 export function RankingCategoryTabs({

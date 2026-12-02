@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const titledEntry = z.object({
-  title: z.string().trim().min(1, "Sarlavha kiritilishi shart"),
+  title: z.string().trim().min(1, "Sarlavha kiritilişi şart"),
   detail: z.string().trim().optional(),
 });
 
@@ -18,7 +18,7 @@ export const monthlyUpdatePayloadSchema = z.object({
   freeformTitle: z.string().trim().max(200).optional(),
   freeformContent: z.string().trim().max(4000).optional(),
   videoLinks: z.array(z.object({ url: z.string().trim().url("To'g'ri havola kiriting") })).default([]),
-  consentToPublish: z.literal(true, { error: "Rozilikni tasdiqlashingiz kerak" }),
+  consentToPublish: z.literal(true, { error: "Rozilikni tasdiqlaşingiz kerak" }),
 });
 
 export type MonthlyUpdatePayload = z.infer<typeof monthlyUpdatePayloadSchema>;

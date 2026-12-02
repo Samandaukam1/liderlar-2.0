@@ -131,7 +131,7 @@ export function IgSectionNav({ items }: { items: IgNavItem[] }) {
   }, [active]);
 
   return (
-    <nav className="ig-nav" aria-label="Profil bo‘limlari">
+    <nav className="ig-nav" aria-label="Profil bölimlari">
       <div ref={trackRef} className="ig-wrap ig-nav__track">
         {items.map((item) => (
           <a

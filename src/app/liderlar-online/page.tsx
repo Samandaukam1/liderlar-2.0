@@ -8,7 +8,7 @@ import { MasonryFeed } from "@/components/online/masonry-feed";
 
 export const metadata: Metadata = {
   title: "Liderlar Online",
-  description: "Yangi avlod fikri, tajribasi va tashabbuslari.",
+  description: "Yangi avlod fikri, tajribasi va taşabbuslari.",
 };
 
 export const dynamic = "force-dynamic";
@@ -36,7 +36,7 @@ export default async function LiderlarOnlinePage() {
 
       <header className="mt-4 pb-6">
         <h1 className="font-display text-3xl font-bold text-navy sm:text-4xl md:text-5xl">Liderlar Online</h1>
-        <p className="mt-2 max-w-2xl text-ink-soft">Yangi avlod fikri, tajribasi va tashabbuslari.</p>
+        <p className="mt-2 max-w-2xl text-ink-soft">Yangi avlod fikri, tajribasi va taşabbuslari.</p>
       </header>
 
       {feed.items.length === 0 ? (
@@ -44,8 +44,8 @@ export default async function LiderlarOnlinePage() {
          * HALOL BO'SH HOLAT (§54, §71) — soxta maqola yo'q.
          */
         <div className="py-20 text-center">
-          <p className="font-semibold text-navy">Hali maqola nashr qilinmagan.</p>
-          <p className="mt-1 text-sm text-ink-soft">Birinchi maqolalar tez orada shu yerda chiqadi.</p>
+          <p className="font-semibold text-navy">Hali maqola naşr qilinmagan.</p>
+          <p className="mt-1 text-sm text-ink-soft">Birinçi maqolalar tez orada şu yerda çiqadi.</p>
         </div>
       ) : (
         <>

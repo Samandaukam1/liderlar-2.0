@@ -21,7 +21,7 @@ export function Pagination({
   );
 
   return (
-    <nav className={cn("flex items-center justify-center gap-1.5", className)} aria-label="Sahifalash">
+    <nav className={cn("flex items-center justify-center gap-1.5", className)} aria-label="Sahifalaş">
       <Link
         href={buildHref(Math.max(1, page - 1))}
         aria-disabled={page === 1}

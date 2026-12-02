@@ -9,7 +9,7 @@ import { formatDateUz } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Qidiruv",
-  description: "Liderlar.uz platformasi bo'ylab liderlar, maqolalar, podcastlar va jurnal materiallarini qidiring.",
+  description: "Liderlar.uz platformasi böylab liderlar, maqolalar, podcastlar va jurnal materiallarini qidiring.",
 };
 
 export default async function SearchPage({
@@ -31,18 +31,18 @@ export default async function SearchPage({
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <h1 className="font-display text-3xl font-bold text-navy sm:text-4xl">Qidiruv</h1>
-      <p className="mt-2 text-ink-soft">Liderlar, biografik maqolalar, podcastlar va jurnal materiallari bo&apos;yicha qidiring.</p>
+      <p className="mt-2 text-ink-soft">Liderlar, biografik maqolalar, podcastlar va jurnal materiallari böyiça qidiring.</p>
 
       <div className="mt-6 max-w-xl">
         <HeroSearch />
       </div>
 
       {!query && (
-        <p className="mt-10 text-center text-ink-soft">Qidiruv uchun yuqoridagi maydonga so&apos;z kiriting.</p>
+        <p className="mt-10 text-center text-ink-soft">Qidiruv uçun yuqoridagi maydonga söz kiriting.</p>
       )}
 
       {query && !hasResults && (
-        <EmptyState className="mt-10" title={`"${query}" bo'yicha hech narsa topilmadi`} description="Boshqa kalit so'z bilan qayta urinib ko'ring." />
+        <EmptyState className="mt-10" title={`"${query}" böyiça heç narsa topilmadi`} description="Boşqa kalit söz bilan qayta urinib köring." />
       )}
 
       {results && results.candidates.length > 0 && (

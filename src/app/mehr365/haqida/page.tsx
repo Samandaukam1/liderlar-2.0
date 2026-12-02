@@ -6,7 +6,7 @@ import { MehrClosed } from "@/components/mehr/mehr-closed";
 
 export const metadata: Metadata = {
   title: "MEHR 365+ haqida",
-  description: "MEHR 365+ qanday ishlaydi: tekshiruv, ball, sertifikat va mas'uliyat.",
+  description: "MEHR 365+ qanday işlaydi: tekşiruv, ball, sertifikat va mas'uliyat.",
   alternates: { canonical: "/mehr365/haqida" },
 };
 
@@ -33,78 +33,78 @@ export default async function AboutPage() {
       </h1>
 
       <p className="mt-4 text-lg leading-relaxed" style={{ color: MEHR_COLORS.inkSoft }}>
-        MEHR 365+ — Liderlar.uz ensiklopediyasining ijtimoiy tashabbusi. Maqsad oddiy:
-        qilingan ezgulik ishi ko&apos;rinadigan va tekshiriladigan bo&apos;lsin.
+        MEHR 365+ — Liderlar.uz ensiklopediyasining ijtimoiy taşabbusi. Maqsad oddiy:
+        qilingan ezgulik işi körinadigan va tekşiriladigan bölsin.
       </p>
 
-      <Block title="Tekshiruv qanday ishlaydi">
+      <Block title="Tekşiruv qanday işlaydi">
         <p>
-          Tadbir joyida tashkilotchi QR ko&apos;rsatadi. QR qisqa muddatda yangilanadi,
-          shuning uchun uni oldindan tarqatib bo&apos;lmaydi. Ishtirokchi uni skanerlaydi va
-          ro&apos;yxatga tushadi.
+          Tadbir joyida taşkilotçi QR körsatadi. QR qisqa muddatda yangilanadi,
+          şuning uçun uni oldindan tarqatib bölmaydi. Iştirokçi uni skanerlaydi va
+          röyxatga tuşadi.
         </p>
         <p>
-          Tadbirdan keyin tashkilotchi dalillarni — suratlar, tavsif va natijani —
-          yuboradi. Dalilsiz ish tekshiruvga umuman kirmaydi.
+          Tadbirdan keyin taşkilotçi dalillarni — suratlar, tavsif va natijani —
+          yuboradi. Dalilsiz iş tekşiruvga umuman kirmaydi.
         </p>
         <p>
-          Administrator ishtirok, dalil va tashkilotchining avvalgi tarixini ko&apos;rib
-          chiqadi. Rad etish yoki tuzatish so&apos;rovi sababsiz bo&apos;lmaydi.
+          Administrator iştirok, dalil va taşkilotçining avvalgi tarixini körib
+          çiqadi. Rad etiş yoki tuzatiş sörovi sababsiz bölmaydi.
         </p>
       </Block>
 
       <Block title="Ballar">
         <p>
           Ball tasdiqdan <strong>oldin</strong> berilmaydi. Tasdiqlangandan keyin u
-          o&apos;zgarmas daftarga tushadi: yozuvni tahrirlab yoki o&apos;chirib
-          bo&apos;lmaydi. Xato bo&apos;lsa, ustiga ko&apos;rinadigan tuzatuvchi yozuv
-          qo&apos;shiladi — tarix yo&apos;qolmaydi.
+          özgarmas daftarga tuşadi: yozuvni tahrirlab yoki öçirib
+          bölmaydi. Xato bölsa, ustiga körinadigan tuzatuvçi yozuv
+          qöşiladi — tarix yöqolmaydi.
         </p>
         <p>
-          Ball miqdori rolga bog&apos;liq: ishtirokchi, hamtashkilotchi va tashkilotchi
-          uchun turlicha. Aniq qiymatlar administrator tomonidan boshqariladi.
+          Ball miqdori rolga boğliq: iştirokçi, hamtaşkilotçi va taşkilotçi
+          uçun turliça. Aniq qiymatlar administrator tomonidan boşqariladi.
         </p>
       </Block>
 
       <Block title="Sertifikatlar">
         <p>
-          Har bir tasdiqlangan ishtirok uchun sertifikat beriladi. Sertifikatdagi QR
-          ommaviy tekshirish sahifasiga olib boradi — ya&apos;ni qog&apos;ozdagi hujjat
-          ham har doim jonli holatga ishora qiladi.
+          Har bir tasdiqlangan iştirok uçun sertifikat beriladi. Sertifikatdagi QR
+          ommaviy tekşiriş sahifasiga olib boradi — ya&apos;ni qoğozdagi hujjat
+          ham har doim jonli holatga işora qiladi.
         </p>
         <p>
-          Bekor qilingan sertifikat yashirilmaydi: tekshirish sahifasi uni ochiq
-          &laquo;bekor qilingan&raquo; deb ko&apos;rsatadi.
+          Bekor qilingan sertifikat yaşirilmaydi: tekşiriş sahifasi uni oçiq
+          &laquo;bekor qilingan&raquo; deb körsatadi.
         </p>
       </Block>
 
       <Block title="Mas'uliyat">
         <p>
-          <strong>Tashkilotchi</strong> tadbir haqiqiyligiga javob beradi. Soxta dalil
-          rad etishga va faoliyat cheklanishiga olib keladi.
+          <strong>Taşkilotçi</strong> tadbir haqiqiyligiga javob beradi. Soxta dalil
+          rad etişga va faoliyat çeklanişiga olib keladi.
         </p>
         <p>
-          <strong>Ishtirokchi</strong> o&apos;z ishtirokini QR orqali o&apos;zi
-          tasdiqlaydi. Ro&apos;yxat qo&apos;lda yozilmaydi.
+          <strong>Iştirokçi</strong> öz iştirokini QR orqali özi
+          tasdiqlaydi. Röyxat qölda yozilmaydi.
         </p>
       </Block>
 
       <Block title="Maxfiylik">
         <p>
-          Ommaviy sahifada hudud va tadbir joyi nomi ko&apos;rsatiladi, aniq koordinata
-          esa <strong>hech qachon</strong> chiqmaydi — u faqat check-in tekshiruvi uchun
-          ishlatiladi.
+          Ommaviy sahifada hudud va tadbir joyi nomi körsatiladi, aniq koordinata
+          esa <strong>heç qaçon</strong> çiqmaydi — u faqat check-in tekşiruvi uçun
+          işlatiladi.
         </p>
         <p>
-          Telefon, elektron pochta va ichki tekshiruv yozishmalari ommaviy yo&apos;lga
-          umuman chiqmaydi.
+          Telefon, elektron poçta va içki tekşiruv yozişmalari ommaviy yölga
+          umuman çiqmaydi.
         </p>
       </Block>
 
-      <Block title="Liderlar.uz bilan bog'liqlik">
+      <Block title="Liderlar.uz bilan boğliqlik">
         <p>
-          MEHR 365+ alohida sayt emas — u Liderlar.uz ichidagi bo&apos;lim. Volontyorning
-          sahifasi bosilganda uning mavjud ensiklopediya profili ochiladi; ikkinchi
+          MEHR 365+ alohida sayt emas — u Liderlar.uz içidagi bölim. Volontyorning
+          sahifasi bosilganda uning mavjud ensiklopediya profili oçiladi; ikkinçi
           biografiya yaratilmaydi.
         </p>
         <Link
@@ -112,7 +112,7 @@ export default async function AboutPage() {
           className="mt-3 inline-block font-semibold"
           style={{ color: MEHR_COLORS.blue }}
         >
-          Liderlar Ensiklopediyasiga qaytish →
+          Liderlar Ensiklopediyasiga qaytiş →
         </Link>
       </Block>
     </div>

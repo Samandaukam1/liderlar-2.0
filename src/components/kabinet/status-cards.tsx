@@ -35,7 +35,7 @@ export function VipCard({ vip, history }: { vip: CabinetVip; history: CabinetVip
             active ? "bg-emerald-100 text-emerald-700" : vip.status === "none" ? "bg-ice text-ink-soft" : "bg-rose-50 text-rose-700"
           }`}
         >
-          {active ? "FAOL" : vip.status === "expired" ? "TUGAGAN" : vip.status === "disabled" ? "O‘CHIRILGAN" : "YO‘Q"}
+          {active ? "FAOL" : vip.status === "expired" ? "TUGAGAN" : vip.status === "disabled" ? "ÖÇIRILGAN" : "YÖQ"}
         </span>
       </div>
 
@@ -44,12 +44,12 @@ export function VipCard({ vip, history }: { vip: CabinetVip; history: CabinetVip
           <p className="font-display text-3xl font-bold text-navy">
             {vip.daysLeft ?? "∞"} <span className="text-base font-semibold">kun qoldi</span>
           </p>
-          <p className="text-sm text-ink-soft">{lastActiveDay(vip.periodEnd)} gacha</p>
+          <p className="text-sm text-ink-soft">{lastActiveDay(vip.periodEnd)} gaça</p>
         </div>
       ) : (
         <p className="mt-3 text-sm text-ink-soft">
-          VIP profil muharriri, premium dizaynlar va maqolalar imkoniyatini ochadi. Premium Challenge va promo-kod
-          orqali ham VIP kun yutish mumkin.
+          VIP profil muharriri, premium dizaynlar va maqolalar imkoniyatini oçadi. Premium Challenge va promo-kod
+          orqali ham VIP kun yutiş mumkin.
         </p>
       )}
 
@@ -80,28 +80,28 @@ export function ChallengeCard({ challenge }: { challenge: CabinetChallenge | nul
         Kunlik Premium Challenge
       </h2>
       {!challenge ? (
-        <p className="mt-3 text-sm text-ink-soft">Profilingiz chop etilgach, har kuni 09:00–19:00 bellashuvda qatnashasiz.</p>
+        <p className="mt-3 text-sm text-ink-soft">Profilingiz çop etilgaç, har kuni 09:00–19:00 bellaşuvda qatnaşasiz.</p>
       ) : !challenge.eligible ? (
         <p className="mt-3 text-sm text-ink-soft">
-          Bugungi bellashuvga profil 09:00 dan keyin chop etilgan — ertangi bellashuvda qatnashasiz.
+          Bugungi bellaşuvga profil 09:00 dan keyin çop etilgan — ertangi bellaşuvda qatnaşasiz.
         </p>
       ) : challenge.phase === "before" ? (
-        <p className="mt-3 text-sm text-ink-soft">Bugungi bellashuv 09:00 da boshlanadi.</p>
+        <p className="mt-3 text-sm text-ink-soft">Bugungi bellaşuv 09:00 da boşlanadi.</p>
       ) : (
         <div className="mt-3 flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs text-ink-soft">{challenge.phase === "live" ? "Joriy o‘rningiz" : "Bugungi o‘rningiz"}</p>
-            <p className="font-display text-3xl font-bold text-navy">{challenge.place ? `${challenge.place}-o‘rin` : "—"}</p>
+            <p className="text-xs text-ink-soft">{challenge.phase === "live" ? "Joriy örningiz" : "Bugungi örningiz"}</p>
+            <p className="font-display text-3xl font-bold text-navy">{challenge.place ? `${challenge.place}-örin` : "—"}</p>
           </div>
           <p className="text-right text-sm text-ink-soft">
             <strong className="block font-display text-2xl text-navy">{challenge.views}</strong>
-            bugungi ko‘rish
+            bugungi köriş
           </p>
         </div>
       )}
-      <p className="mt-3 text-xs text-ink-soft">1-o‘rin 30, 2-o‘rin 20, 3-o‘rin 10 kun VIP.</p>
+      <p className="mt-3 text-xs text-ink-soft">1-örin 30, 2-örin 20, 3-örin 10 kun VIP.</p>
       <Link href="/reyting#premium-challenge" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-liderlar-blue">
-        Bellashuvni ko‘rish <ChevronRight className="h-4 w-4" aria-hidden />
+        Bellaşuvni köriş <ChevronRight className="h-4 w-4" aria-hidden />
       </Link>
     </section>
   );
@@ -116,8 +116,8 @@ export function TelegramCard({ linked, username, botUrl }: { linked: boolean; us
       </h2>
       <p className="mt-2 text-sm text-ink-soft">
         {linked
-          ? `Ulangan${username ? `: @${username}` : ""}. Bildirishnomalar va VIP tahrir bot orqali keladi.`
-          : "Telegram'ni ulang — mukofot va bildirishnomalar botga keladi."}
+          ? `Ulangan${username ? `: @${username}` : ""}. Bildirişnomalar va VIP tahrir bot orqali keladi.`
+          : "Telegram'ni ulang — mukofot va bildirişnomalar botga keladi."}
       </p>
       {botUrl && (
         <a
@@ -126,7 +126,7 @@ export function TelegramCard({ linked, username, botUrl }: { linked: boolean; us
           rel="noopener noreferrer"
           className="mt-3 inline-flex min-h-11 items-center rounded-full border border-brand-soft px-4 text-sm font-semibold text-navy transition hover:border-liderlar-blue hover:text-liderlar-blue"
         >
-          Botni ochish
+          Botni oçiş
         </a>
       )}
     </section>

@@ -19,7 +19,7 @@ export async function GET(
   // Slug shakli tekshiriladi: ixtiyoriy matn bazaga so'rovga
   // aylanmasin.
   if (!/^[a-z0-9-]{2,64}$/.test(slug)) {
-    return Response.json({ error: "Noto‘g‘ri hudud" }, { status: 400 });
+    return Response.json({ error: "Notöğri hudud" }, { status: 400 });
   }
 
   const info = await getPublicRegionInfo(slug);

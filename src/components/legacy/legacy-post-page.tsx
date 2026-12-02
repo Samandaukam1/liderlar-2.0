@@ -74,7 +74,7 @@ export async function LegacyPostPage({ legacySlug }: { legacySlug: string }) {
         {/* Sana faqat manbada BOR bo'lsa ko'rsatiladi. Import sanasi hech qachon
             maqolaning sanasi sifatida chiqmaydi. */}
         {post.legacy_created_at && <span>{formatDateUz(post.legacy_created_at)}</span>}
-        <span>{legacyReadingMinutes(post.content_text)} daqiqalik o&apos;qish</span>
+        <span>{legacyReadingMinutes(post.content_text)} daqiqalik öqiş</span>
         {post.legacy_categories.map((category) => (
           <span key={category} className="rounded-full bg-liderlar-blue/8 px-2.5 py-1 text-xs font-semibold text-liderlar-blue">
             {category}

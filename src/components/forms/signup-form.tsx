@@ -24,7 +24,7 @@ export function SignupForm() {
   async function onSubmit(values: SignupInput) {
     const result = await signUp(values);
     if (!result.ok) {
-      push({ title: "Ro'yxatdan o'tishda xatolik", description: result.error, variant: "error" });
+      push({ title: "Röyxatdan ötişda xatolik", description: result.error, variant: "error" });
       return;
     }
     if (result.needsEmailConfirmation) {
@@ -40,7 +40,7 @@ export function SignupForm() {
       <div className="flex flex-col items-center gap-3 rounded-lg border border-brand-soft bg-liderlar-blue/5 p-6 text-center">
         <MailCheck className="h-8 w-8 text-liderlar-blue" aria-hidden />
         <p className="font-semibold text-navy">Emailingizni tasdiqlang</p>
-        <p className="text-sm text-ink-soft">Hisobingizni faollashtirish uchun emailingizga yuborilgan havolani bosing.</p>
+        <p className="text-sm text-ink-soft">Hisobingizni faollaştiriş uçun emailingizga yuborilgan havolani bosing.</p>
       </div>
     );
   }
@@ -68,7 +68,7 @@ export function SignupForm() {
         {errors.confirmPassword && <p className="mt-1 text-xs text-coral">{errors.confirmPassword.message}</p>}
       </div>
       <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
-        {isSubmitting ? "Yuborilmoqda..." : "Ro'yxatdan o'tish"}
+        {isSubmitting ? "Yuborilmoqda..." : "Röyxatdan ötiş"}
       </Button>
     </form>
   );

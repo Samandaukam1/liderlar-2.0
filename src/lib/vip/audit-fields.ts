@@ -20,7 +20,7 @@ export const AUDIT_MAX_TEXT = 500;
 export const AUDIT_MAX_LIST = 50;
 
 /** Sir kaliti o'rniga yoziladigan belgi. */
-export const AUDIT_REDACTED = "[yashirilgan]";
+export const AUDIT_REDACTED = "[yaşirilgan]";
 
 /**
  * Sir bo'lishi mumkin bo'lgan kalitlar.

@@ -1,4 +1,5 @@
 import { createClient as createServerSupabase } from "@/lib/supabase/server";
+import { toNewUzbekAlphabet } from "@/lib/uzbek-alphabet";
 
 /**
  * HUDUD BO'YICHA OMMAVIY MA'LUMOT.
@@ -86,7 +87,7 @@ export async function getPublicRegionInfo(slug: string): Promise<PublicRegionInf
 
   return {
     slug: region.slug as string,
-    name: region.name as string,
+    name: toNewUzbekAlphabet(region.name as string),
     coordinators: (coordinators ?? []).map((c) => ({
       fullName: (c.full_name as string) ?? "",
       photoUrl: (c.photo_url as string | null) ?? null,
@@ -122,7 +123,7 @@ export async function getRegionsWithCoordinatorFlag(): Promise<
 
   return (regions ?? []).map((r) => ({
     slug: r.slug as string,
-    name: r.name as string,
+    name: toNewUzbekAlphabet(r.name as string),
     hasCoordinator: withCoordinator.has(r.id as string),
   }));
 }

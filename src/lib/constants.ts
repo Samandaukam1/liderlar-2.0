@@ -54,10 +54,10 @@ export type NavItem = {
 };
 
 export const PRIMARY_NAV: NavItem[] = [
-  { label: "Bosh sahifa", href: "/" },
+  { label: "Boş sahifa", href: "/" },
   { label: "Liderlar", href: "/liderlar" },
   { label: "Reyting", href: "/reyting" },
-  { label: "Yo'nalishlar", href: "/yonalishlar" },
+  { label: "Yönalişlar", href: "/yonalishlar" },
   { label: "Podcastlar", href: "/podcastlar" },
   { label: "Liderlar Online", href: "/jurnal" },
   { label: "Iqtiboslar", href: "/iqtiboslar" },
@@ -66,25 +66,25 @@ export const PRIMARY_NAV: NavItem[] = [
 
 export const MORE_NAV: NavItem[] = [
   { label: "Loyiha haqida", href: "/loyiha-haqida" },
-  { label: "Ariza topshirish", href: "/ariza" },
+  { label: "Ariza topşiriş", href: "/ariza" },
   { label: "Ommaviy oferta", href: "/ommaviy_ofertasi" },
   { label: "Maxfiylik siyosati", href: "/maxfiylik-siyosati" },
-  { label: "Foydalanish shartlari", href: "/foydalanish-shartlari" },
+  { label: "Foydalaniş şartlari", href: "/foydalanish-shartlari" },
 ];
 
 export const MOBILE_PRIMARY_NAV: NavItem[] = [
-  { label: "Bosh sahifa", href: "/" },
+  { label: "Boş sahifa", href: "/" },
   { label: "Liderlar", href: "/liderlar" },
   { label: "Reyting", href: "/reyting" },
   { label: "Podcastlar", href: "/podcastlar" },
-  { label: "Ko'proq", href: "/qidiruv" },
+  { label: "Köproq", href: "/qidiruv" },
 ];
 
 export const RANKING_CATEGORY_LABELS: Record<string, string> = {
   overall: "Umumiy reyting",
-  achievements: "Yutuqlar bo'yicha",
-  monthly_activity: "Oylik faollik bo'yicha",
-  active_leadership: "Faol liderlik bo'yicha",
+  achievements: "Yutuqlar böyiça",
+  monthly_activity: "Oylik faollik böyiça",
+  active_leadership: "Faol liderlik böyiça",
 };
 
 export const GRADIENT_CLASSES = [

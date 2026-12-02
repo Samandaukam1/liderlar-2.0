@@ -16,8 +16,8 @@ export const HERO_MAX_BYTES = 8 * 1024 * 1024;
 export const HERO_FORMATS = ["JPG", "PNG", "WebP"] as const;
 
 export const HERO_RECOMMENDATION_TEXT =
-  `Tavsiya etilgan banner o‘lchami: ${HERO_RECOMMENDED.width} × ${HERO_RECOMMENDED.height} px (16:9). ` +
-  `Kamida ${HERO_MIN.width} × ${HERO_MIN.height} px · ${HERO_FORMATS.join(", ")} · ko‘pi bilan ${HERO_MAX_BYTES / 1024 / 1024} MB.`;
+  `Tavsiya etilgan banner ölçami: ${HERO_RECOMMENDED.width} × ${HERO_RECOMMENDED.height} px (16:9). ` +
+  `Kamida ${HERO_MIN.width} × ${HERO_MIN.height} px · ${HERO_FORMATS.join(", ")} · köpi bilan ${HERO_MAX_BYTES / 1024 / 1024} MB.`;
 
 export type HeroCheck =
   | { ok: true; warning: string | null }
@@ -31,12 +31,12 @@ export type HeroCheck =
  */
 export function checkHeroDimensions(width: number, height: number): HeroCheck {
   if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
-    return { ok: false, error: "Rasm o‘lchamini aniqlab bo‘lmadi." };
+    return { ok: false, error: "Rasm ölçamini aniqlab bölmadi." };
   }
   if (width < HERO_MIN.width || height < HERO_MIN.height) {
     return {
       ok: false,
-      error: `Rasm juda kichik (${width} × ${height}). Kamida ${HERO_MIN.width} × ${HERO_MIN.height} px kerak.`,
+      error: `Rasm juda kiçik (${width} × ${height}). Kamida ${HERO_MIN.width} × ${HERO_MIN.height} px kerak.`,
     };
   }
   const ratio = width / height;
@@ -46,7 +46,7 @@ export function checkHeroDimensions(width: number, height: number): HeroCheck {
     ok: true,
     warning:
       off > 0.08
-        ? "Rasm 16:9 emas — maqola sahifasida chetlari qirqiladi. Previewni tekshiring."
+        ? "Rasm 16:9 emas — maqola sahifasida çetlari qirqiladi. Previewni tekşiring."
         : null,
   };
 }

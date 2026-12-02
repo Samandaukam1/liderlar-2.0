@@ -210,7 +210,7 @@ export function RnDock({ items }: { items: { id: string; no: string; title: stri
     <nav
       ref={navRef}
       className="rn-dock rn-glass rn-lens rn-lens--wide"
-      aria-label="Bo‘limlar"
+      aria-label="Bölimlar"
       data-rn-shown={shown ? "" : undefined}
       inert={!shown}
     >
@@ -253,7 +253,7 @@ export function RnPromo({ code, name }: { code: string; name: string }) {
   return (
     <div className="rn-cap__side">
       <p className="rn-label">Promo kod</p>
-      <button type="button" onClick={copy} className="rn-promo" aria-label={`Promo kodni nusxalash: ${code}`}>
+      <button type="button" onClick={copy} className="rn-promo" aria-label={`Promo kodni nusxalaş: ${code}`}>
         <span>{code}</span>
         {copied ? (
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
@@ -295,7 +295,7 @@ export function RnShare({ name }: { name: string }) {
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
         <path d="M10 2.5v10M6.5 6L10 2.5 13.5 6M4.5 10v5.5A1.5 1.5 0 006 17h8a1.5 1.5 0 001.5-1.5V10" />
       </svg>
-      {done ? "Nusxalandi" : "Ulashish"}
+      {done ? "Nusxalandi" : "Ulaşiş"}
     </button>
   );
 }

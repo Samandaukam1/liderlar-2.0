@@ -11,7 +11,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Liderlar", href: "/liderlar" },
       { label: "Reyting", href: "/reyting" },
       { label: "TOP 100", href: "/top-100" },
-      { label: "Yo'nalishlar", href: "/yonalishlar" },
+      { label: "Yönalişlar", href: "/yonalishlar" },
     ],
   },
   {
@@ -27,7 +27,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Loyiha",
     links: [
       { label: "Loyiha haqida", href: "/loyiha-haqida" },
-      { label: "Ariza topshirish", href: "/ariza" },
+      { label: "Ariza topşiriş", href: "/ariza" },
       { label: "Jaxongir AI", href: "/ai" },
       { label: "Qidiruv", href: "/qidiruv" },
     ],
@@ -37,7 +37,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "Ommaviy oferta", href: "/ommaviy_ofertasi" },
       { label: "Maxfiylik siyosati", href: "/maxfiylik-siyosati" },
-      { label: "Foydalanish shartlari", href: "/foydalanish-shartlari" },
+      { label: "Foydalaniş şartlari", href: "/foydalanish-shartlari" },
     ],
   },
 ];
@@ -52,7 +52,7 @@ export function SiteFooter() {
               <BrandLogo variant="dark" className="h-auto w-[220px]" />
             </Link>
             <p className="mt-4 max-w-xs text-sm text-white/60">
-              O&apos;zbekistonning faol, iqtidorli va yetakchi yoshlarini birlashtiruvchi raqamli
+              Özbekistonning faol, iqtidorli va yetakçi yoşlarini birlaştiruvçi raqamli
               ensiklopediya, reyting platformasi va media markaz.
             </p>
             <div className="mt-5 flex gap-3">
@@ -99,8 +99,8 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} {SITE_NAME}. Barcha huquqlar himoyalangan.</p>
-          <p>O&apos;zbekiston kelajagini yaratayotgan yoshlar shu yerda jamlangan.</p>
+          <p>&copy; {new Date().getFullYear()} {SITE_NAME}. Barça huquqlar himoyalangan.</p>
+          <p>Özbekiston kelajagini yaratayotgan yoşlar şu yerda jamlangan.</p>
         </div>
         <div className="mt-4 border-t border-white/10 pt-4 text-center text-[0.7rem] leading-relaxed text-white/40">
           <p>MUKAMMAL MEDIA GROUP MChJ</p>
@@ -111,12 +111,12 @@ export function SiteFooter() {
             href="https://t.me/jaxongirman"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Jaxongirmans IT TEAMS tomonidan ishlab chiqilgan — Telegram"
+            aria-label="Jaxongirmans IT TEAMS tomonidan işlab çiqilgan — Telegram"
             className="inline-block opacity-75 transition-opacity hover:opacity-100"
           >
             <Image
               src="/assets/brand/developed-by-jaxongirmans.png"
-              alt="Jaxongirmans IT TEAMS tomonidan ishlab chiqilgan"
+              alt="Jaxongirmans IT TEAMS tomonidan işlab çiqilgan"
               width={440}
               height={122}
               /* On every page's footer and never above the fold, so it waits

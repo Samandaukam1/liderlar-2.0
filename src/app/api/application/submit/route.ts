@@ -12,7 +12,7 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
   const input = await request.json().catch(() => null);
   if (input === null || typeof input !== "object") {
-    return Response.json({ error: "So'rov formati noto'g'ri." }, { status: 400 });
+    return Response.json({ error: "Sörov formati notöğri." }, { status: 400 });
   }
 
   const parsed = applicationSchema.safeParse(input);
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     }
 
     console.error("Application submit error:", error);
-    return Response.json({ error: "Arizani saqlashda xatolik yuz berdi." }, { status: 500 });
+    return Response.json({ error: "Arizani saqlaşda xatolik yuz berdi." }, { status: 500 });
   }
 
   // Ariza saqlangandan KEYIN: atributsiya `application_id` ga bog'lanadi.

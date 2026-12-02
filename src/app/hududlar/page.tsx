@@ -6,7 +6,7 @@ import { getRegionsWithCoordinatorFlag } from "@/lib/data/regions-public";
 export const metadata: Metadata = {
   title: "Hududlar",
   description:
-    "O‘zbekiston hududlari bo‘yicha Liderlar.uz vakillari va hudud liderlari.",
+    "Özbekiston hududlari böyiça Liderlar.uz vakillari va hudud liderlari.",
 };
 
 export const dynamic = "force-dynamic";
@@ -19,8 +19,8 @@ export default async function RegionsPage() {
       <Breadcrumbs items={[{ label: "Hududlar" }]} />
       <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Hududlar</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        Xaritadan hududni tanlang — hududiy vakil va o‘sha hududdan chiqqan
-        liderlar bilan tanishing.
+        Xaritadan hududni tanlang — hududiy vakil va öşa hududdan çiqqan
+        liderlar bilan tanişing.
       </p>
 
       <div className="mt-8">

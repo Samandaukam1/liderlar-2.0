@@ -215,9 +215,9 @@ export default async function LeaderProfilePage({
       : candidate.articles.map((a) => a.content ?? "").join(" ")
   );
   const bioFacts = [
-    { label: "Tug‘ilgan yili", value: candidate.birth_year_display },
-    { label: "Tug‘ilgan joyi", value: candidate.birth_place },
-    { label: "Hozirda yashash hududi", value: candidate.current_location },
+    { label: "Tuğilgan yili", value: candidate.birth_year_display },
+    { label: "Tuğilgan joyi", value: candidate.birth_place },
+    { label: "Hozirda yaşaş hududi", value: candidate.current_location },
     { label: "Ta’limi", value: candidate.education_summary },
     { label: "Faoliyat sohasi", value: candidate.activity_field },
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
@@ -248,17 +248,17 @@ export default async function LeaderProfilePage({
   const rankingFact =
     candidate.position === null
       ? {
-          label: "Reytingdagi o'rni",
-          value: candidate.ranking.hasRow ? "hali shakllanmagan" : "hisoblanmoqda",
+          label: "Reytingdagi örni",
+          value: candidate.ranking.hasRow ? "hali şakllanmagan" : "hisoblanmoqda",
         }
       : candidate.total_score > 0
-        ? { label: "Umumiy reytingda", value: `${formatNumber(candidate.position)}-o'rin` }
-        : { label: "Reytingdagi o'rni", value: "hali shakllanmagan" };
+        ? { label: "Umumiy reytingda", value: `${formatNumber(candidate.position)}-örin` }
+        : { label: "Reytingdagi örni", value: "hali şakllanmagan" };
 
   const profileFacts = [
     rankingFact,
     { label: "Umumiy reyting", value: `${scoreText} ball` },
-    { label: "Sahifa ko'rishlari", value: formatNumber(candidate.view_count) },
+    { label: "Sahifa körişlari", value: formatNumber(candidate.view_count) },
   ];
   const birthPlaceDisplay = candidate.birth_place ?? "Kiritilmagan";
 
@@ -286,19 +286,19 @@ export default async function LeaderProfilePage({
     ...(hasStructuredSections
       ? candidate.sections.map((section, idx) => ({
           id: `bio-section-${section.id}`,
-          label: section.title || `Bo'lim ${idx + 1}`,
+          label: section.title || `Bölim ${idx + 1}`,
         }))
       : hasBiography
         ? [{ id: "biografiya", label: "Biografiya" }]
         : []),
     ...(candidate.memberArticles.length > 0 ? [{ id: "maqolalari", label: "Maqolalari" }] : []),
-    ...(ownWorks.length > 0 ? [{ id: "ijodiy-ishlari", label: "Ijodiy ishlari" }] : []),
-    ...(readBooks.length > 0 ? [{ id: "oqigan-kitoblari", label: "O'qigan kitoblari" }] : []),
+    ...(ownWorks.length > 0 ? [{ id: "ijodiy-ishlari", label: "Ijodiy işlari" }] : []),
+    ...(readBooks.length > 0 ? [{ id: "oqigan-kitoblari", label: "Öqigan kitoblari" }] : []),
     ...(candidate.booksRead.length > 0
-      ? [{ id: "boshqa-kitoblar", label: readBooks.length > 0 ? "Boshqa o'qigan kitoblari" : "O'qigan kitoblari" }]
+      ? [{ id: "boshqa-kitoblar", label: readBooks.length > 0 ? "Boşqa öqigan kitoblari" : "Öqigan kitoblari" }]
       : []),
     ...(candidate.education.length > 0 || candidate.workExperience.length > 0
-      ? [{ id: "talim-faoliyat", label: "Ta'lim va ish tajribasi" }]
+      ? [{ id: "talim-faoliyat", label: "Ta'lim va iş tajribasi" }]
       : []),
     ...(timelineEntries.length > 0 ? [{ id: "faoliyat-yutuqlar", label: "Faoliyat va yutuqlar" }] : []),
     ...(candidate.quotes.length > 0 ? [{ id: "iqtiboslar", label: "Iqtiboslar" }] : []),
@@ -361,7 +361,7 @@ export default async function LeaderProfilePage({
                 <span className="text-sm font-semibold leading-tight">
                   Biografiyani
                   <br />
-                  o&apos;qish
+                  öqiş
                 </span>
               </a>
             </div>
@@ -420,7 +420,7 @@ export default async function LeaderProfilePage({
               )}
               <div className="mt-4 h-px w-full bg-white/70" aria-hidden />
               <p className="mt-2.5 text-sm text-white/55 lg:text-right">
-                {candidate.category?.name ?? "Yosh lider"}
+                {candidate.category?.name ?? "Yoş lider"}
               </p>
 
               <ul className="mt-9">
@@ -537,7 +537,7 @@ export default async function LeaderProfilePage({
             ) : (
               bioFacts.length === 0 &&
               candidate.languages.length === 0 && (
-                <EmptyState className="mt-6" title="Biografiya hozircha kiritilmagan" />
+                <EmptyState className="mt-6" title="Biografiya hozirça kiritilmagan" />
               )
             )}
           </section>
@@ -549,10 +549,10 @@ export default async function LeaderProfilePage({
           <ProfileMemberArticles articles={candidate.memberArticles} />
 
           <div id="ijodiy-ishlari" className="scroll-mt-20">
-            <CandidateAdabiyotXSection title="Ijodiy ishlari" items={ownWorks} />
+            <CandidateAdabiyotXSection title="Ijodiy işlari" items={ownWorks} />
           </div>
           <div id="oqigan-kitoblari" className="scroll-mt-20">
-            <CandidateBooksRow title="O‘qigan kitoblari" books={readBooks} />
+            <CandidateBooksRow title="Öqigan kitoblari" books={readBooks} />
           </div>
 
           {candidate.booksRead.length > 0 && (
@@ -560,8 +560,8 @@ export default async function LeaderProfilePage({
               <h2 className="flex items-center gap-2 font-display text-xl font-bold text-navy">
                 <BookOpen className="h-5 w-5 text-liderlar-blue" aria-hidden />
                 {readBooks.length > 0
-                  ? "Boshqa o‘qigan kitoblari"
-                  : "O‘qigan kitoblari"}
+                  ? "Boşqa öqigan kitoblari"
+                  : "Öqigan kitoblari"}
               </h2>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {candidate.booksRead.map((b) => (
@@ -598,7 +598,7 @@ export default async function LeaderProfilePage({
               {candidate.workExperience.length > 0 && (
                 <div>
                   <h2 className="flex items-center gap-2 font-display text-lg font-bold text-navy">
-                    <Briefcase className="h-5 w-5 text-liderlar-blue" aria-hidden /> Ish tajribasi
+                    <Briefcase className="h-5 w-5 text-liderlar-blue" aria-hidden /> Iş tajribasi
                   </h2>
                   <ul className="mt-4 space-y-4">
                     {candidate.workExperience.map((w) => (
@@ -622,8 +622,8 @@ export default async function LeaderProfilePage({
             {timelineEntries.length === 0 ? (
               <EmptyState
                 className="mt-4"
-                title="Hozircha tasdiqlangan yutuq yoki faoliyat yo'q"
-                description="Nomzod oylik yangilanish orqali ma'lumot yuborganidan va tahririyat tasdiqlaganidan so'ng bu yerda ko'rinadi."
+                title="Hozirça tasdiqlangan yutuq yoki faoliyat yöq"
+                description="Nomzod oylik yangilaniş orqali ma'lumot yuborganidan va tahririyat tasdiqlaganidan söng bu yerda körinadi."
               />
             ) : (
               <div className="mt-6">
@@ -735,7 +735,7 @@ export default async function LeaderProfilePage({
 
       {similar.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-          <SectionHeader eyebrow="O'xshash profillar" title="Shunga o'xshash liderlar" className="mb-6" />
+          <SectionHeader eyebrow="Öxşaş profillar" title="Şunga öxşaş liderlar" className="mb-6" />
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {similar.map((c) => (
               <LeaderCard key={c.id} candidate={c} />

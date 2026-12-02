@@ -28,8 +28,8 @@ export type RecoveryFailure = Exclude<RecoveryState, "active"> | "blocked" | "er
 
 const FAILURE_TEXT: Readonly<Record<RecoveryFailure, string>> = {
   ...RECOVERY_FAILURE_TEXT,
-  blocked: "Hisobingiz vaqtincha bloklangan. Administrator bilan bog'laning.",
-  error: "Parolni saqlab bo'lmadi. Birozdan keyin qaytadan urinib ko'ring.",
+  blocked: "Hisobingiz vaqtinça bloklangan. Administrator bilan boğlaning.",
+  error: "Parolni saqlab bölmadi. Birozdan keyin qaytadan urinib köring.",
 };
 
 export function recoveryFailureText(reason: RecoveryFailure): string {

@@ -78,7 +78,7 @@ export function ContentEditor({
   function confirmLink() {
     const url = linkUrl.trim();
     if (!isSafeLink(url)) {
-      setLinkError("Havola https:// bilan boshlanishi va to'liq manzil bo'lishi kerak.");
+      setLinkError("Havola https:// bilan boşlanişi va töliq manzil bölişi kerak.");
       return;
     }
     setLinkOpen(false);
@@ -108,7 +108,7 @@ export function ContentEditor({
         {/* ------------------------------------------------ ASBOBLAR */}
         <div
           role="toolbar"
-          aria-label="Matnni bezash"
+          aria-label="Matnni bezaş"
           className="flex flex-wrap items-center gap-0.5 border-b border-border-soft bg-paper px-1.5 py-1"
         >
           <ToolButton label="Qalin (Ctrl+B)" disabled={mode === "preview"} onClick={() => wrap("**", "qalin matn")}>
@@ -126,10 +126,10 @@ export function ContentEditor({
           <ToolButton label="Iqtibos" disabled={mode === "preview"} onClick={() => prefix("> ")}>
             <Quote className="h-4 w-4" aria-hidden />
           </ToolButton>
-          <ToolButton label="Kichik sarlavha" disabled={mode === "preview"} onClick={() => prefix("## ")}>
+          <ToolButton label="Kiçik sarlavha" disabled={mode === "preview"} onClick={() => prefix("## ")}>
             <Heading2 className="h-4 w-4" aria-hidden />
           </ToolButton>
-          <ToolButton label="Ro'yxat" disabled={mode === "preview"} onClick={() => prefix("- ")}>
+          <ToolButton label="Röyxat" disabled={mode === "preview"} onClick={() => prefix("- ")}>
             <List className="h-4 w-4" aria-hidden />
           </ToolButton>
 
@@ -144,7 +144,7 @@ export function ContentEditor({
               }`}
             >
               <PenLine className="h-3.5 w-3.5" aria-hidden />
-              Yozish
+              Yoziş
             </button>
             <button
               type="button"
@@ -158,7 +158,7 @@ export function ContentEditor({
               }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden />
-              Ko&apos;rinish
+              Köriniş
             </button>
           </span>
         </div>
@@ -193,7 +193,7 @@ export function ContentEditor({
                 onClick={confirmLink}
                 className="rounded-md bg-liderlar-blue px-3 py-1.5 text-xs font-semibold text-white"
               >
-                Qo&apos;shish
+                Qöşiş
               </button>
               <button
                 type="button"
@@ -204,7 +204,7 @@ export function ContentEditor({
               </button>
             </div>
             <p className={`mt-1 text-[11px] ${linkError ? "font-semibold text-rose-600" : "text-ink-soft"}`}>
-              {linkError ?? "Avval matnda havola bo'ladigan so'zni belgilang, keyin manzilni kiriting."}
+              {linkError ?? "Avval matnda havola böladigan sözni belgilang, keyin manzilni kiriting."}
             </p>
           </div>
         )}
@@ -219,14 +219,14 @@ export function ContentEditor({
             rows={18}
             aria-label="Maqola matni"
             className="block w-full resize-y border-0 bg-white px-3 py-2 font-serif text-sm leading-relaxed text-ink placeholder:text-ink-soft/60 focus:outline-none"
-            placeholder="Matnni shu yerga yozing. Abzatslarni bo'sh qator bilan ajrating."
+            placeholder="Matnni şu yerga yozing. Abzatslarni böş qator bilan ajrating."
           />
         ) : (
           <div className="min-h-[18rem] bg-white px-4 py-5">
             {value.trim() ? (
               <RichArticleBody content={value} className="max-w-none" />
             ) : (
-              <p className="text-sm text-ink-soft">Hali matn yo&apos;q.</p>
+              <p className="text-sm text-ink-soft">Hali matn yöq.</p>
             )}
           </div>
         )}
@@ -239,8 +239,8 @@ export function ContentEditor({
         <summary className="cursor-pointer select-none font-semibold">Belgilar haqida</summary>
         <ul className="mt-1 space-y-0.5 pl-1 font-mono">
           <li>**qalin** · *kursiv* · [matn](https://manzil)</li>
-          <li>&gt; iqtibos · ## sarlavha · - ro&apos;yxat</li>
-          <li>\* — yulduzchaning o&apos;zi</li>
+          <li>&gt; iqtibos · ## sarlavha · - röyxat</li>
+          <li>\* — yulduzçaning özi</li>
         </ul>
       </details>
     </div>

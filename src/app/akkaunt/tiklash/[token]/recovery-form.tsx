@@ -42,7 +42,7 @@ export function RecoveryForm({ token, loginHint }: { token: string; loginHint: s
     >
       {loginHint && (
         <p className="mb-4 rounded-md bg-liderlar-blue/5 px-3 py-2 text-sm text-ink">
-          Kirish uchun loginingiz: <strong className="font-mono">{loginHint}</strong>
+          Kiriş uçun loginingiz: <strong className="font-mono">{loginHint}</strong>
         </p>
       )}
 
@@ -63,7 +63,7 @@ export function RecoveryForm({ token, loginHint }: { token: string; loginHint: s
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
-            aria-label={visible ? "Parolni yashirish" : "Parolni ko'rsatish"}
+            aria-label={visible ? "Parolni yaşiriş" : "Parolni körsatiş"}
             className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-soft"
           >
             {visible ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
@@ -98,7 +98,7 @@ export function RecoveryForm({ token, loginHint }: { token: string; loginHint: s
         disabled={!canSubmit}
         className="w-full rounded-md bg-liderlar-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-blue disabled:opacity-50"
       >
-        {pending ? "Saqlanmoqda…" : "Yangi parolni saqlash"}
+        {pending ? "Saqlanmoqda…" : "Yangi parolni saqlaş"}
       </button>
     </form>
   );

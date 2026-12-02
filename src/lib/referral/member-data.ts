@@ -14,11 +14,11 @@ import { REFERRAL_VIP_CAP_DAYS } from "./member-constants";
  */
 
 export const STAGE_LABEL: Record<ReferralStage, string> = {
-  visited: "Havolani ochdi",
+  visited: "Havolani oçdi",
   application: "Ariza yubordi",
-  registered: "Ro'yxatdan o'tdi",
-  activated: "Akkauntni faollashtirdi",
-  payment_confirmed: "To'lov tasdiqlandi",
+  registered: "Röyxatdan ötdi",
+  activated: "Akkauntni faollaştirdi",
+  payment_confirmed: "Tölov tasdiqlandi",
 };
 
 export interface ReferralEntry {
@@ -89,7 +89,7 @@ export interface ReferralSummary {
  */
 function displayName(fullName: string, full: boolean): string {
   const clean = (fullName ?? "").trim();
-  if (clean === "") return "(ism yo'q)";
+  if (clean === "") return "(ism yöq)";
   if (full) return clean;
 
   const parts = clean.split(/\s+/);
@@ -122,7 +122,7 @@ export async function loadReferralSummary(
     recent: [],
     statsError: null,
   };
-  const STATS_ERROR = "Tavsiyalar statistikasini hozir to'liq o'qib bo'lmadi. Sahifani birozdan keyin yangilang.";
+  const STATS_ERROR = "Tavsiyalar statistikasini hozir töliq öqib bölmadi. Sahifani birozdan keyin yangilang.";
 
   /*
    * BARCHA SO'ROVLAR PARALLEL — avval to'rttasi ketma-ket edi va kabinet

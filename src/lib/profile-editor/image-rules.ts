@@ -87,7 +87,7 @@ export const IMAGE_RULES: Readonly<Record<ImageKind, ImageKindRule>> = {
 export const AVATAR_CHANGES_PER_DAY = 5;
 
 export const AVATAR_LIMIT_TEXT =
-  "Profil rasmini bugun ko'p marta almashtirdingiz. Ertaga yana urinib ko'ring.";
+  "Profil rasmini bugun köp marta almaştirdingiz. Ertaga yana urinib köring.";
 
 /**
  * Qabul qilinadigan turlar.
@@ -121,11 +121,11 @@ export type ImageProblem =
 
 export const IMAGE_PROBLEM_TEXT: Record<ImageProblem, string> = {
   kind: "Rasm turi tanlanmagan.",
-  mime: "Faqat JPG, PNG yoki WebP rasm yuklash mumkin.",
-  empty: "Fayl bo'sh.",
+  mime: "Faqat JPG, PNG yoki WebP rasm yuklaş mumkin.",
+  empty: "Fayl böş.",
   too_large: "Rasm juda katta.",
-  too_small_dimension: "Rasm o'lchami juda kichik.",
-  too_many: "Bu bo'limda rasm o'rni tugadi. Avval birini o'chiring.",
+  too_small_dimension: "Rasm ölçami juda kiçik.",
+  too_many: "Bu bölimda rasm örni tugadi. Avval birini öçiring.",
 };
 
 export interface ImageCheck {
@@ -170,7 +170,7 @@ export function checkImageMeta(input: {
     return {
       ok: false,
       problem: "too_large",
-      error: `${rule.label}: ${Math.round(rule.maxBytes / 1024 / 1024)} MB dan oshmasin.`,
+      error: `${rule.label}: ${Math.round(rule.maxBytes / 1024 / 1024)} MB dan oşmasin.`,
     };
   }
 
@@ -208,7 +208,7 @@ export function checkDimensions(
     return {
       ok: false,
       problem: "too_small_dimension",
-      error: `${rule.label}: kamida ${rule.minDimension}×${rule.minDimension} piksel bo'lsin.`,
+      error: `${rule.label}: kamida ${rule.minDimension}×${rule.minDimension} piksel bölsin.`,
     };
   }
   return { ok: true };

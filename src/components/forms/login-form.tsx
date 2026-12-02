@@ -52,7 +52,7 @@ export function LoginForm() {
        */
       router.replace(safeNext(searchParams.get("next")));
     } else {
-      push({ title: "Kirishda xatolik", description: result.error, variant: "error" });
+      push({ title: "Kirişda xatolik", description: result.error, variant: "error" });
     }
   }
 
@@ -88,7 +88,7 @@ export function LoginForm() {
         {errors.password && <p className="mt-1 text-xs text-coral">{errors.password.message}</p>}
       </div>
       <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
-        {isSubmitting ? "Kirilmoqda..." : "Kirish"}
+        {isSubmitting ? "Kirilmoqda..." : "Kiriş"}
       </Button>
     </form>
   );

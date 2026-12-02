@@ -27,7 +27,7 @@ function EntryRow({ entry, final }: { entry: ChallengeEntry; final: boolean }) {
           entry.place <= 3 ? "border-amber-200 bg-amber-50/60" : "border-brand-soft bg-white"
         }`}
       >
-        <span className="w-7 shrink-0 text-center font-display text-base font-bold text-navy" aria-label={`${entry.place}-o'rin`}>
+        <span className="w-7 shrink-0 text-center font-display text-base font-bold text-navy" aria-label={`${entry.place}-örin`}>
           {medal ?? entry.place}
         </span>
         <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-liderlar-blue/10">
@@ -42,7 +42,7 @@ function EntryRow({ entry, final }: { entry: ChallengeEntry; final: boolean }) {
         <span className="shrink-0 text-right">
           <span className="block font-display text-base font-bold tabular-nums text-navy">{entry.views}</span>
           <span className="block text-[0.68rem] text-ink-soft">
-            {final && entry.rewardDays ? `+${entry.rewardDays} kun VIP` : "ko‘rish"}
+            {final && entry.rewardDays ? `+${entry.rewardDays} kun VIP` : "köriş"}
           </span>
         </span>
       </Link>
@@ -65,10 +65,10 @@ export function DailyChallengeSection({ today, history }: { today: ChallengeToda
           <Crown className="h-4 w-4" aria-hidden />
           Kunlik Premium Challenge
         </p>
-        <h2 className="mt-2 font-display text-2xl font-bold text-navy">Bugungi bellashuv · 09:00 — 19:00</h2>
+        <h2 className="mt-2 font-display text-2xl font-bold text-navy">Bugungi bellaşuv · 09:00 — 19:00</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Har kuni 09:00 da hamma 0 dan boshlaydi. Faqat shu oraliqdagi sanalgan ko‘rishlar hisoblanadi
-          (umumiy ko‘rishlaringiz o‘zgarmaydi). Bellashuvda 09:00 dan oldin chop etilgan profillar qatnashadi.
+          Har kuni 09:00 da hamma 0 dan boşlaydi. Faqat şu oraliqdagi sanalgan körişlar hisoblanadi
+          (umumiy körişlaringiz özgarmaydi). Bellaşuvda 09:00 dan oldin çop etilgan profillar qatnaşadi.
           Natija 19:00 da yakunlanadi.
         </p>
 
@@ -76,7 +76,7 @@ export function DailyChallengeSection({ today, history }: { today: ChallengeToda
           {CHALLENGE_PRIZES.map((prize) => (
             <div key={prize.place} className="rounded-xl border border-amber-200 bg-white px-3 py-2 text-center">
               <p className="text-lg" aria-hidden>{MEDAL[prize.place - 1]}</p>
-              <p className="text-xs font-semibold text-navy">{prize.place}-o‘rin</p>
+              <p className="text-xs font-semibold text-navy">{prize.place}-örin</p>
               <p className="text-xs text-ink-soft">{prize.days} kun VIP</p>
             </div>
           ))}
@@ -85,18 +85,18 @@ export function DailyChallengeSection({ today, history }: { today: ChallengeToda
 
       <div className="border-t border-amber-200/70 bg-white/70 p-5 sm:p-6">
         {!today ? (
-          <p className="text-sm text-ink-soft">Bellashuv ma’lumotini hozir yuklab bo‘lmadi.</p>
+          <p className="text-sm text-ink-soft">Bellaşuv ma’lumotini hozir yuklab bölmadi.</p>
         ) : today.phase === "before" ? (
           <p className="flex items-center gap-2 text-sm text-ink-soft">
             <Clock className="h-4 w-4" aria-hidden />
-            Bugungi bellashuv {timeTashkent(today.startsAt)} da boshlanadi.
+            Bugungi bellaşuv {timeTashkent(today.startsAt)} da boşlanadi.
           </p>
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 font-semibold text-navy">
                 <Trophy className="h-4 w-4 text-amber-600" aria-hidden />
-                {today.finalized ? "Bugungi g‘oliblar" : "Joriy natija"}
+                {today.finalized ? "Bugungi ğoliblar" : "Joriy natija"}
               </h3>
               <span
                 className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -111,7 +111,7 @@ export function DailyChallengeSection({ today, history }: { today: ChallengeToda
               </span>
             </div>
             {today.entries.length === 0 ? (
-              <p className="mt-3 text-sm text-ink-soft">Hozircha sanalgan ko‘rish yo‘q.</p>
+              <p className="mt-3 text-sm text-ink-soft">Hozirça sanalgan köriş yöq.</p>
             ) : (
               <ol className="mt-3 space-y-2">
                 {today.entries.map((entry) => (
@@ -130,10 +130,10 @@ export function DailyChallengeSection({ today, history }: { today: ChallengeToda
             {history.map((day) => (
               <li key={day.date} className="rounded-xl border border-brand-soft bg-white p-3">
                 <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
-                  {dateTashkent(day.date)} · {day.participants} ishtirokchi
+                  {dateTashkent(day.date)} · {day.participants} iştirokçi
                 </p>
                 {day.winners.length === 0 ? (
-                  <p className="mt-1 text-sm text-ink-soft">G‘olib yo‘q (ko‘rish bo‘lmagan).</p>
+                  <p className="mt-1 text-sm text-ink-soft">Ğolib yöq (köriş bölmagan).</p>
                 ) : (
                   <ul className="mt-2 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-4">
                     {day.winners.map((w) => (
@@ -142,7 +142,7 @@ export function DailyChallengeSection({ today, history }: { today: ChallengeToda
                         <Link href={`/liderlar/${w.candidate.slug}`} className="font-semibold text-navy hover:text-liderlar-blue">
                           {w.candidate.fullName}
                         </Link>{" "}
-                        <span className="text-ink-soft">· {w.views} ko‘rish</span>
+                        <span className="text-ink-soft">· {w.views} köriş</span>
                       </li>
                     ))}
                   </ul>

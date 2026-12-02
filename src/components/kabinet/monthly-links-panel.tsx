@@ -56,8 +56,8 @@ export function MonthlyLinksPanel({ rows }: { rows: MonthlyLinkRow[] }) {
 
       {rows.length === 0 ? (
         <p className="mt-4 text-sm text-ink-soft">
-          Hozircha oylik havola yo&apos;q. Har oy yangi havola avtomatik tayyorlanadi va
-          shu yerda paydo bo&apos;ladi.
+          Hozirça oylik havola yöq. Har oy yangi havola avtomatik tayyorlanadi va
+          şu yerda paydo böladi.
         </p>
       ) : (
         <ul className="mt-4 space-y-2">
@@ -85,7 +85,7 @@ export function MonthlyLinksPanel({ rows }: { rows: MonthlyLinkRow[] }) {
                         {MONTHLY_STATUS_LABEL[row.status]}
                       </span>
                       {row.status === "active" && row.expiresAt && (
-                        <> · {formatDateUz(row.expiresAt)} gacha</>
+                        <> · {formatDateUz(row.expiresAt)} gaça</>
                       )}
                     </p>
                   </div>
@@ -108,7 +108,7 @@ export function MonthlyLinksPanel({ rows }: { rows: MonthlyLinkRow[] }) {
                       className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-liderlar-blue px-3 text-xs font-semibold text-white transition hover:bg-electric-blue disabled:opacity-50"
                     >
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                      {url ? "Yangi havola" : "Havolani ochish"}
+                      {url ? "Yangi havola" : "Havolani oçiş"}
                     </button>
                   )}
                 </div>
@@ -140,14 +140,14 @@ export function MonthlyLinksPanel({ rows }: { rows: MonthlyLinkRow[] }) {
                       ) : (
                         <>
                           <Copy className="h-3 w-3" aria-hidden />
-                          Nusxalash
+                          Nusxalaş
                         </>
                       )}
                     </button>
 
                     <p className="mt-2 text-[11px] text-ink-soft">
-                      Bu havola shaxsiy. Qayta ochsangiz, yangi havola beriladi va bu
-                      ishlamay qoladi.
+                      Bu havola şaxsiy. Qayta oçsangiz, yangi havola beriladi va bu
+                      işlamay qoladi.
                     </p>
                   </div>
                 )}

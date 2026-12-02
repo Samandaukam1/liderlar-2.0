@@ -12,7 +12,7 @@ export const runtime = "nodejs";
 export async function POST(req: NextRequest) {
   const form = await req.formData().catch(() => null);
   if (!form) {
-    return NextResponse.json({ error: "So'rov formati noto'g'ri." }, { status: 400 });
+    return NextResponse.json({ error: "Sörov formati notöğri." }, { status: 400 });
   }
 
   const token = form.get("token");
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
   try {
     parsedJson = JSON.parse(payloadRaw);
   } catch {
-    return NextResponse.json({ error: "Ma'lumot formati noto'g'ri." }, { status: 400 });
+    return NextResponse.json({ error: "Ma'lumot formati notöğri." }, { status: 400 });
   }
 
   const parsed = monthlyUpdatePayloadSchema.safeParse(parsedJson);
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `"${file.name}" fayli hajmi juda katta (maks. 20 MB).` }, { status: 400 });
     }
     if (!ALLOWED_FILE_TYPES.includes(file.type)) {
-      return NextResponse.json({ error: `"${file.name}" fayl turi qo'llab-quvvatlanmaydi.` }, { status: 400 });
+      return NextResponse.json({ error: `"${file.name}" fayl turi qöllab-quvvatlanmaydi.` }, { status: 400 });
     }
   }
 
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
 
   if (verifyError || !verified) {
     return NextResponse.json(
-      { error: "Havola amal qilish muddati tugagan yoki yaroqsiz." },
+      { error: "Havola amal qiliş muddati tugagan yoki yaroqsiz." },
       { status: 410 }
     );
   }
@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
 
   if (startError || !updateId) {
     console.error("start_monthly_update error:", startError);
-    return NextResponse.json({ error: "Ma'lumotni saqlashda xatolik yuz berdi." }, { status: 500 });
+    return NextResponse.json({ error: "Ma'lumotni saqlaşda xatolik yuz berdi." }, { status: 500 });
   }
 
   const {
@@ -98,19 +98,19 @@ export async function POST(req: NextRequest) {
     ...events.map((item) => ({ kind: "event", title: item.title, description: item.detail })),
     ...projects.map((item) => ({ kind: "project", title: item.title, description: item.detail })),
     ...(volunteering
-      ? [{ kind: "volunteering", title: "Volontyorlik ishlari", description: volunteering }]
+      ? [{ kind: "volunteering", title: "Volontyorlik işlari", description: volunteering }]
       : []),
     ...(newRolesOrEducation
-      ? [{ kind: "education", title: "Yangi ish yoki ta'lim", description: newRolesOrEducation }]
+      ? [{ kind: "education", title: "Yangi iş yoki ta'lim", description: newRolesOrEducation }]
       : []),
     ...(mediaAppearances
       ? [{ kind: "other", title: "Podcast yoki intervyu", description: mediaAppearances }]
       : []),
     ...(journalSubmission
-      ? [{ kind: "other", title: "Liderlar Online uchun material", description: journalSubmission }]
+      ? [{ kind: "other", title: "Liderlar Online uçun material", description: journalSubmission }]
       : []),
     ...(freeformTitle || freeformContent
-      ? [{ kind: "other", title: freeformTitle || "Qo'shimcha ma'lumot", description: freeformContent }]
+      ? [{ kind: "other", title: freeformTitle || "Qöşimça ma'lumot", description: freeformContent }]
       : []),
     ...videoLinks.map((item) => ({
       kind: "other",
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
     const { error: itemError } = await admin.from("monthly_update_items").insert(items);
     if (itemError) {
       console.error("monthly_update_items insert error:", itemError);
-      return NextResponse.json({ error: "Yangilanish bandlarini saqlashda xatolik yuz berdi." }, { status: 500 });
+      return NextResponse.json({ error: "Yangilaniş bandlarini saqlaşda xatolik yuz berdi." }, { status: 500 });
     }
   }
 
@@ -142,7 +142,7 @@ export async function POST(req: NextRequest) {
     .eq("id", updateId);
   if (submitError) {
     console.error("monthly_updates submit error:", submitError);
-    return NextResponse.json({ error: "Yangilanishni yuborishda xatolik yuz berdi." }, { status: 500 });
+    return NextResponse.json({ error: "Yangilanişni yuborişda xatolik yuz berdi." }, { status: 500 });
   }
 
   for (const file of files) {

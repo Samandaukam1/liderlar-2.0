@@ -77,8 +77,8 @@ export function IgGallery({
                 className="ig-shot__btn"
                 aria-label={
                   more
-                    ? `Yana ${hidden} ta rasm — galereyani ochish`
-                    : `${item.caption ?? `${name} — rasm ${index + 1}`} — kattalashtirish`
+                    ? `Yana ${hidden} ta rasm — galereyani oçiş`
+                    : `${item.caption ?? `${name} — rasm ${index + 1}`} — kattalaştiriş`
                 }
               >
                 {item.thumb}
@@ -187,7 +187,7 @@ function Lightbox({
       </div>
       {item.caption && <p className="ig-lightbox__cap">{item.caption}</p>}
 
-      <button ref={closeRef} type="button" className="ig-lb-btn ig-lb-close" onClick={onClose} aria-label="Yopish">
+      <button ref={closeRef} type="button" className="ig-lb-btn ig-lb-close" onClick={onClose} aria-label="Yopiş">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
           <path d="M3 3l10 10M13 3L3 13" />
         </svg>

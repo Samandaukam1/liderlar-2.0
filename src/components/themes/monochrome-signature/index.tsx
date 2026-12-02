@@ -233,7 +233,7 @@ function Experience({ profile }: ThemeProps) {
   if (items.length === 0) return null;
 
   return (
-    <Row label="Yo'l">
+    <Row label="Yöl">
       <ol className="space-y-5">
         {items.map((item) => (
           <li key={item.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

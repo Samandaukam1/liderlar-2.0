@@ -86,7 +86,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, React.InputHTMLAttrib
     />
   )
 );
-Checkbox.displayName = "Checkbox";
+Checkbox.displayName = "Çeckbox";
 
 export const Radio = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => (

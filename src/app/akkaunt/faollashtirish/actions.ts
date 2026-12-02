@@ -27,7 +27,7 @@ export type ActivateResult =
  */
 const passwordSchema = z
   .string()
-  .min(8, "Parol kamida 8 belgidan iborat bo'lsin.")
+  .min(8, "Parol kamida 8 belgidan iborat bölsin.")
   .max(72, "Parol juda uzun.");
 
 const newAccountSchema = z.object({
@@ -63,7 +63,7 @@ export async function activateWithNewAccount(
 
   const parsed = newAccountSchema.safeParse(input);
   if (!parsed.success) {
-    return { ok: false, error: parsed.error.issues[0]?.message ?? "Ma'lumot noto'g'ri." };
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "Ma'lumot notöğri." };
   }
 
   const { token, username, password } = parsed.data;
@@ -125,8 +125,8 @@ export async function activateWithNewAccount(
     return {
       ok: false,
       error: assigned.taken
-        ? "Bu login hozirgina band bo‘ldi. Boshqa login tanlang."
-        : "Loginni saqlab bo‘lmadi. Birozdan so‘ng urinib ko‘ring.",
+        ? "Bu login hozirgina band böldi. Boşqa login tanlang."
+        : "Loginni saqlab bölmadi. Birozdan söng urinib köring.",
     };
   }
 
@@ -167,7 +167,7 @@ export async function activateWithExistingAccount(
   }
 
   const parsed = existingAccountSchema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "Havola noto'g'ri." };
+  if (!parsed.success) return { ok: false, error: "Havola notöğri." };
 
   const supabase = await createServerSupabase();
   const {
@@ -175,7 +175,7 @@ export async function activateWithExistingAccount(
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return { ok: false, error: "Avval tizimga kiring, so'ng havolani qaytadan oching." };
+    return { ok: false, error: "Avval tizimga kiring, söng havolani qaytadan oçing." };
   }
 
   const result = await consumeActivation(parsed.data.token, user.id, "existing_account");

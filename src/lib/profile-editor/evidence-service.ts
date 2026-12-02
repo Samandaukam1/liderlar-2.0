@@ -75,7 +75,7 @@ async function ownCertificate(
 
   if (error) {
     console.error("[dalil] sertifikat o'qilmadi:", error.message);
-    return { ok: false, error: "Hozir saqlab bo'lmadi. Keyinroq urinib ko'ring." };
+    return { ok: false, error: "Hozir saqlab bölmadi. Keyinroq urinib köring." };
   }
   if (!data) return { ok: false, error: NOT_FOUND };
 
@@ -128,7 +128,7 @@ export async function signEvidenceUpload(input: {
 
   if (error || !data) {
     console.error("[dalil] imzo berilmadi:", error?.message);
-    return { ok: false, error: "Yuklashni boshlab bo'lmadi. Keyinroq urinib ko'ring." };
+    return { ok: false, error: "Yuklaşni boşlab bölmadi. Keyinroq urinib köring." };
   }
 
   return { ok: true, bucket: EVIDENCE_BUCKET, path, token: data.token };
@@ -155,7 +155,7 @@ export async function commitEvidenceUpload(input: {
    */
   if (!validEvidencePath(input.path, owned.candidateId, owned.certificateId)) {
     console.warn("[dalil] begona yo'l rad etildi:", { candidateId: owned.candidateId });
-    return { ok: false, error: "Fayl manzili noto'g'ri." };
+    return { ok: false, error: "Fayl manzili notöğri." };
   }
   const path = input.path;
 
@@ -166,7 +166,7 @@ export async function commitEvidenceUpload(input: {
   const { data: listed, error: listError } = await storage.list(folder, { search: name, limit: 5 });
   if (listError) {
     console.error("[dalil] fayl tekshirilmadi:", listError.message);
-    return { ok: false, error: "Faylni tekshirib bo'lmadi. Qaytadan urinib ko'ring." };
+    return { ok: false, error: "Faylni tekşirib bölmadi. Qaytadan urinib köring." };
   }
 
   const object = listed?.find((item: { name: string }) => item.name === name);
@@ -189,7 +189,7 @@ export async function commitEvidenceUpload(input: {
   const { data: blob, error: downloadError } = await storage.download(path);
   if (downloadError || !blob) {
     console.error("[dalil] fayl o'qilmadi:", downloadError?.message);
-    return { ok: false, error: "Faylni tekshirib bo'lmadi. Qaytadan urinib ko'ring." };
+    return { ok: false, error: "Faylni tekşirib bölmadi. Qaytadan urinib köring." };
   }
 
   const head = new Uint8Array(await blob.slice(0, 16).arrayBuffer());
@@ -225,8 +225,8 @@ export async function commitEvidenceUpload(input: {
   if (attachError) {
     console.error("[dalil] biriktirilmadi:", attachError.message);
     // Bog'lanmagan fayl egasiz qolmasin.
-    await removeObject(path, "biriktirish yiqildi");
-    return { ok: false, error: "Dalilni saqlab bo'lmadi." };
+    await removeObject(path, "biriktiriş yiqildi");
+    return { ok: false, error: "Dalilni saqlab bölmadi." };
   }
 
   if (typeof oldPath === "string" && oldPath && oldPath !== path) {
@@ -268,11 +268,11 @@ export async function removeCertificateEvidence(certificateId: unknown): Promise
 
   if (error) {
     console.error("[dalil] olib tashlanmadi:", error.message);
-    return { ok: false, error: "Dalilni o'chirib bo'lmadi." };
+    return { ok: false, error: "Dalilni öçirib bölmadi." };
   }
   if (typeof path !== "string" || !path) return { ok: false, error: "Dalil topilmadi." };
 
-  await removeObject(path, "egasi o'chirdi");
+  await removeObject(path, "egasi öçirdi");
 
   await recordAudit("profile.certificate.evidence_removed", {
     actorId: owned.profileId,
@@ -354,5 +354,5 @@ export async function evidencePathFor(
 }
 
 export async function removeEvidenceObject(path: string): Promise<void> {
-  await removeObject(path, "sertifikat o'chirildi");
+  await removeObject(path, "sertifikat öçirildi");
 }

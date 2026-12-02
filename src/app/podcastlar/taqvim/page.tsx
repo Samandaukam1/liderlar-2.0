@@ -9,7 +9,7 @@ import { LinkButton } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Podcastlar taqvimi",
-  description: "Liderlar.uz podcastlari taqvimi — oy bo'yicha rejalashtirilgan chiqishlar.",
+  description: "Liderlar.uz podcastlari taqvimi — oy böyiça rejalaştirilgan çiqişlar.",
 };
 
 const MONTHS_UZ = [
@@ -40,7 +40,7 @@ export default async function PodcastCalendarPage({
         </div>
         <LinkButton href="/podcastlar" variant="secondary">
           <List className="h-4 w-4" aria-hidden />
-          Ro&apos;yxat ko&apos;rinishi
+          Röyxat körinişi
         </LinkButton>
       </div>
 

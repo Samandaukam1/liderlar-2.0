@@ -13,12 +13,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "MEHR 365+ — Har bir ezgulik iz qoldiradi",
   description:
-    "MEHR 365+ — Liderlar.uz ijtimoiy tashabbusi. Ezgulik ishlari tekshiriladi, " +
-    "ishtirok tasdiqlanadi, ball va sertifikat beriladi.",
+    "MEHR 365+ — Liderlar.uz ijtimoiy taşabbusi. Ezgulik işlari tekşiriladi, " +
+    "iştirok tasdiqlanadi, ball va sertifikat beriladi.",
   alternates: { canonical: "/mehr365" },
   openGraph: {
     title: "MEHR 365+ — Har bir ezgulik iz qoldiradi",
-    description: "Tasdiqlangan ezgulik ishlari, volontyorlar va reyting.",
+    description: "Tasdiqlangan ezgulik işlari, volontyorlar va reyting.",
     url: "/mehr365",
     type: "website",
   },
@@ -51,7 +51,7 @@ export default async function MehrHomePage() {
               className="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white"
               style={{ background: MEHR_COLORS.green }}
             >
-              Liderlar.uz tashabbusi
+              Liderlar.uz taşabbusi
             </span>
 
             <h1
@@ -71,9 +71,9 @@ export default async function MehrHomePage() {
               className="mt-5 max-w-lg text-base leading-relaxed sm:text-lg"
               style={{ color: MEHR_COLORS.inkSoft }}
             >
-              MEHR 365+ da qilingan ish shunchaki aytilmaydi — u tekshiriladi.
-              Ishtirok QR orqali tasdiqlanadi, dalillar ko&apos;rib chiqiladi va
-              faqat shundan keyin ball, sertifikat va reytingdagi o&apos;rin beriladi.
+              MEHR 365+ da qilingan iş şunçaki aytilmaydi — u tekşiriladi.
+              Iştirok QR orqali tasdiqlanadi, dalillar körib çiqiladi va
+              faqat şundan keyin ball, sertifikat va reytingdagi örin beriladi.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -82,7 +82,7 @@ export default async function MehrHomePage() {
                 className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white transition hover:opacity-90"
                 style={{ background: MEHR_COLORS.blue }}
               >
-                Ezgulik ishlarini ko&apos;rish
+                Ezgulik işlarini köriş
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
@@ -90,7 +90,7 @@ export default async function MehrHomePage() {
                 className="inline-flex items-center rounded-full border px-5 py-3 text-sm font-bold transition hover:bg-white"
                 style={{ borderColor: MEHR_COLORS.border, color: MEHR_COLORS.ink }}
               >
-                MEHR qanday ishlaydi?
+                MEHR qanday işlaydi?
               </Link>
             </div>
           </div>
@@ -112,9 +112,9 @@ export default async function MehrHomePage() {
               hint="tasdiqlangan faoliyati bor"
             />
             <Stat
-              label="Ezgulik ishlari"
+              label="Ezgulik işlari"
               value={stats.approvedActivities}
-              hint="tekshiruvdan o'tgan"
+              hint="tekşiruvdan ötgan"
             />
             <Stat label="Sertifikatlar" value={stats.certificates} hint="amaldagi" />
             <Stat label="Tasdiqlangan ballar" value={stats.totalPoints} hint="ball daftaridan" />
@@ -130,8 +130,8 @@ export default async function MehrHomePage() {
           */}
           {stats.approvedActivities === 0 && (
             <p className="mt-4 text-center text-sm" style={{ color: MEHR_COLORS.inkSoft }}>
-              MEHR 365+ endi ishga tushdi. Birinchi tasdiqlangan ezgulik ishlari tez orada
-              shu yerda paydo bo&apos;ladi.
+              MEHR 365+ endi işga tuşdi. Birinçi tasdiqlangan ezgulik işlari tez orada
+              şu yerda paydo böladi.
             </p>
           )}
         </section>
@@ -147,33 +147,33 @@ export default async function MehrHomePage() {
             Ezgulik qanday qayd etiladi?
           </h2>
           <p className="mt-3 max-w-xl text-sm sm:text-base" style={{ color: MEHR_COLORS.inkSoft }}>
-            Har bir qadam tekshiriladi. Ball tasdiqdan oldin berilmaydi.
+            Har bir qadam tekşiriladi. Ball tasdiqdan oldin berilmaydi.
           </p>
 
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <Step
               n={1}
               icon={QrCode}
-              title="Ishtirok QR bilan qayd etiladi"
-              text="Tadbir joyida tashkilotchi QR ko'rsatadi. U qisqa muddatda yangilanadi, shuning uchun uni oldindan tarqatib bo'lmaydi."
+              title="Iştirok QR bilan qayd etiladi"
+              text="Tadbir joyida taşkilotçi QR körsatadi. U qisqa muddatda yangilanadi, şuning uçun uni oldindan tarqatib bölmaydi."
             />
             <Step
               n={2}
               icon={FileCheck2}
-              title="Tashkilotchi dalil yuboradi"
-              text="Tadbirdan keyin rasmlar, tavsif va natija yuboriladi — bularsiz ish tekshiruvga kirmaydi."
+              title="Taşkilotçi dalil yuboradi"
+              text="Tadbirdan keyin rasmlar, tavsif va natija yuboriladi — bularsiz iş tekşiruvga kirmaydi."
             />
             <Step
               n={3}
               icon={ShieldCheck}
-              title="Admin tekshiradi"
-              text="Ishtirok, dalil va tashkilotchining avvalgi tarixi ko'rib chiqiladi. Rad etish sababsiz bo'lmaydi."
+              title="Admin tekşiradi"
+              text="Iştirok, dalil va taşkilotçining avvalgi tarixi körib çiqiladi. Rad etiş sababsiz bölmaydi."
             />
             <Step
               n={4}
               icon={Award}
               title="Ball va sertifikat"
-              text="Tasdiqdan keyin ball o'zgarmas daftarga tushadi, sertifikat beriladi va reyting yangilanadi."
+              text="Tasdiqdan keyin ball özgarmas daftarga tuşadi, sertifikat beriladi va reyting yangilanadi."
             />
           </ol>
         </div>
@@ -187,21 +187,21 @@ export default async function MehrHomePage() {
             style={{ background: MEHR_COLORS.ink }}
           >
             <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              Nega MEHR ballariga ishonish mumkin?
+              Nega MEHR ballariga işoniş mumkin?
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-              Ball tugma bosilgani uchun emas, qilingan ish tasdiqlangani uchun beriladi.
-              Zanjirning birorta bo&apos;g&apos;ini tashlab ketilmaydi.
+              Ball tugma bosilgani uçun emas, qilingan iş tasdiqlangani uçun beriladi.
+              Zanjirning birorta böğini taşlab ketilmaydi.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3">
               {[
                 "Haqiqiy odam",
                 "Haqiqiy tadbir",
-                "Tasdiqlangan ishtirok",
+                "Tasdiqlangan iştirok",
                 "Dalil",
-                "Admin tasdig'i",
-                "O'zgarmas ball daftari",
+                "Admin tasdiği",
+                "Özgarmas ball daftari",
                 "Sertifikat",
                 "Reyting",
               ].map((item, i, all) => (
@@ -217,8 +217,8 @@ export default async function MehrHomePage() {
             </div>
 
             <p className="mt-8 max-w-2xl text-xs leading-relaxed text-white/50">
-              Ball daftari o&apos;zgarmas: yozuvni tahrirlab yoki o&apos;chirib bo&apos;lmaydi.
-              Xato bo&apos;lsa, ustiga ko&apos;rinadigan tuzatuvchi yozuv qo&apos;shiladi.
+              Ball daftari özgarmas: yozuvni tahrirlab yoki öçirib bölmaydi.
+              Xato bölsa, ustiga körinadigan tuzatuvçi yozuv qöşiladi.
             </p>
           </div>
         </div>
@@ -233,7 +233,7 @@ export default async function MehrHomePage() {
                 className="font-display text-3xl font-bold tracking-tight"
                 style={{ color: MEHR_COLORS.ink }}
               >
-                Oxirgi ezgulik ishlari
+                Oxirgi ezgulik işlari
               </h2>
               <Link
                 href="/mehr365/ezgulik-ishlari"

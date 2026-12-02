@@ -115,7 +115,7 @@ test("ro‘yxat yuklanmasa forma KO‘RSATILMAYDI", () => {
   // Yarim ishlaydigan forma odam vaqtini oladi va baribir rad etiladi.
   assert.ok(page.includes("regionsFailed"));
   assert.ok(page.includes("regions.length === 0"));
-  assert.ok(page.includes("qayta urinib ko"));
+  assert.ok(page.includes("qayta urinib kö"));
 });
 
 test("sahifa dinamik — ro‘yxat keshda qotib qolmaydi", () => {

@@ -16,7 +16,7 @@ export type EvidenceUploadStage = "signing" | "uploading" | "checking";
 export const EVIDENCE_STAGE_TEXT: Record<EvidenceUploadStage, string> = {
   signing: "Tayyorlanmoqda…",
   uploading: "Yuklanmoqda…",
-  checking: "Tekshirilmoqda…",
+  checking: "Tekşirilmoqda…",
 };
 
 async function post(body: Record<string, unknown>): Promise<Record<string, unknown>> {
@@ -28,7 +28,7 @@ async function post(body: Record<string, unknown>): Promise<Record<string, unkno
   const result = (await response.json().catch(() => null)) as Record<string, unknown> | null;
   if (!response.ok || !result || result.ok !== true) {
     throw new Error(
-      typeof result?.error === "string" ? result.error : "Yuklab bo'lmadi. Qaytadan urinib ko'ring.",
+      typeof result?.error === "string" ? result.error : "Yuklab bölmadi. Qaytadan urinib köring.",
     );
   }
   return result;
@@ -53,13 +53,13 @@ export async function uploadEvidence(
   const bucket = String(signed.bucket ?? "");
   const path = String(signed.path ?? "");
   const token = String(signed.token ?? "");
-  if (!bucket || !path || !token) throw new Error("Yuklashni boshlab bo'lmadi.");
+  if (!bucket || !path || !token) throw new Error("Yuklaşni boşlab bölmadi.");
 
   onStage?.("uploading");
   const { error } = await createClient()
     .storage.from(bucket)
     .uploadToSignedUrl(path, token, file, { contentType: file.type });
-  if (error) throw new Error("Yuklash uzildi. Qaytadan urinib ko'ring.");
+  if (error) throw new Error("Yuklaş uzildi. Qaytadan urinib köring.");
 
   onStage?.("checking");
   await post({ step: "commit", certificateId, path });

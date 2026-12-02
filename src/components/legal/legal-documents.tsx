@@ -12,7 +12,7 @@ function DocumentPanel({ document }: { document: LegalDocument }) {
         href={document.pdfHref}
         target="_blank"
         rel="noopener"
-        aria-label={`${document.title} — PDF faylni ochish`}
+        aria-label={`${document.title} — PDF faylni oçiş`}
         className="group mx-auto block w-full max-w-xs self-start lg:max-w-none"
       >
         <span className="block overflow-hidden rounded-sm border border-border-soft bg-white shadow-card transition-transform duration-300 ease-out group-hover:-translate-y-1">
@@ -27,7 +27,7 @@ function DocumentPanel({ document }: { document: LegalDocument }) {
         </span>
         <span className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-electric-blue group-hover:text-navy">
           <FileText className="h-4 w-4" aria-hidden />
-          PDF faylni ochish
+          PDF faylni oçiş
         </span>
       </a>
 
@@ -82,7 +82,7 @@ function DocumentPanel({ document }: { document: LegalDocument }) {
           </a>
           <a href={document.pdfHref} download={document.downloadName} className={cn(buttonVariants({ variant: "secondary" }))}>
             <Download className="h-4 w-4" aria-hidden />
-            PDF yuklab olish
+            PDF yuklab oliş
           </a>
         </div>
       </div>

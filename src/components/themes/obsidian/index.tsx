@@ -223,8 +223,8 @@ type FactKind = "pin" | "calendar" | "cap";
 function heroFacts(profile: ThemeProfile): { label: string; value: string; icon: FactKind }[] {
   const education = toTimeline(profile.education ?? [])[0]?.title || profile.education_summary;
   return [
-    { label: "Tug‘ilgan joyi", value: profile.birth_place, icon: "pin" as const },
-    { label: "Tug‘ilgan yili", value: profile.birth_year_display, icon: "calendar" as const },
+    { label: "Tuğilgan joyi", value: profile.birth_place, icon: "pin" as const },
+    { label: "Tuğilgan yili", value: profile.birth_year_display, icon: "calendar" as const },
     { label: "Ta’lim", value: education, icon: "cap" as const },
   ].filter((fact): fact is { label: string; value: string; icon: FactKind } => Boolean(fact.value?.trim()));
 }
@@ -348,7 +348,7 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
     {
       key: "rank",
       icon: "M7 3.5h10v4a5 5 0 01-10 0zM7 5H4v1.5a3.5 3.5 0 003.5 3.5M17 5h3v1.5a3.5 3.5 0 01-3.5 3.5M9 20.5h6M12 12.5v8",
-      value: ranking.kind === "position" ? `#${ranking.value}` : <span className="ob-stat__soft">{ranking.kind === "pending" ? "Hisoblanmoqda" : "Shakllanmoqda"}</span>,
+      value: ranking.kind === "position" ? `#${ranking.value}` : <span className="ob-stat__soft">{ranking.kind === "pending" ? "Hisoblanmoqda" : "Şakllanmoqda"}</span>,
       label: (
         <>
           Umumiy reytingda
@@ -366,7 +366,7 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
       key: "views",
       icon: "M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z",
       value: compact(profile.view_count),
-      label: "Profil ko‘rishlari",
+      label: "Profil körişlari",
     },
     ...(articles > 0
       ? [{ key: "articles", icon: "M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 12h7M9 15.5h7M9 9h3", value: formatNumber(articles), label: "Maqolalari" }]
@@ -380,7 +380,7 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
   ];
 
   return (
-    <section className="ob-stats" aria-label="Ko‘rsatkichlar">
+    <section className="ob-stats" aria-label="Körsatkiçlar">
       <div className="ob-wrap">
         <ul className="ob-stats__row" style={{ "--ob-cols": items.length } as Vars}>
           {items.map((item) => (
@@ -475,7 +475,7 @@ function biography(profile: ThemeProfile): Section | null {
   return {
     id: "biografiya",
     title: "Biografiya",
-    kicker: `${minutes} daqiqa o‘qish`,
+    kicker: `${minutes} daqiqa öqiş`,
     body: (
       <div className="ob-story" lang="uz">
         {story.map((part, index) => (
@@ -685,8 +685,8 @@ function books(profile: ThemeProfile): Section | null {
     title: own.length > 0 ? "Ijod va kitoblar" : "Kitoblar",
     body: (
       <div className="ob-library">
-        {own.length > 0 && <Shelf label="Ijodiy ishlari" items={own} />}
-        {read.length > 0 && <Shelf label="O‘qigan kitoblari" items={read} />}
+        {own.length > 0 && <Shelf label="Ijodiy işlari" items={own} />}
+        {read.length > 0 && <Shelf label="Öqigan kitoblari" items={read} />}
         {manual.length > 0 && (
           <ul className="ob-rows">
             {manual.map((book) => (
@@ -785,7 +785,7 @@ function sayings(quotes: { id: string; text: string }[]): Section | null {
   if (quotes.length === 0) return null;
   return {
     id: "iqtiboslar",
-    title: "So‘zlar",
+    title: "Sözlar",
     body: (
       <ul className="ob-sayings">
         {quotes.map((quote) => (
@@ -831,7 +831,7 @@ function Outro({ profile }: { profile: ThemeProfile }) {
           <div className="ob-outro__end">
             {links.length > 0 && <Socials links={links} />}
             <Link href="/liderlar" className="ob-btn ob-btn--line">
-              Barcha liderlar
+              Barça liderlar
               <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
                 <path d="M2 7h10M8 3l4 4-4 4" />
               </svg>

@@ -15,7 +15,7 @@ export function RankingCategoryChart({ rows }: { rows: Row[] }) {
   const data = rows
     .filter((r) => r.category !== "overall")
     .map((r) => ({
-      name: RANKING_CATEGORY_LABELS[r.category]?.replace(" bo'yicha", "") ?? r.category,
+      name: RANKING_CATEGORY_LABELS[r.category]?.replace(" böyiça", "") ?? r.category,
       score: Number(r.total_score.toFixed(1)),
       color: COLORS[r.category] ?? "#087EA4",
     }));
@@ -23,7 +23,7 @@ export function RankingCategoryChart({ rows }: { rows: Row[] }) {
   if (data.length === 0) return null;
 
   return (
-    <div className="h-40 w-full" role="img" aria-label="Kategoriyalar bo'yicha ball taqsimoti">
+    <div className="h-40 w-full" role="img" aria-label="Kategoriyalar böyiça ball taqsimoti">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ left: 8, right: 16, top: 4, bottom: 4 }}>
           <XAxis type="number" domain={[0, 100]} hide />

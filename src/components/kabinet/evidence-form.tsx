@@ -101,7 +101,7 @@ export function EvidenceForm({
       const json = (await response.json()) as { ok?: boolean; error?: string };
 
       if (!response.ok || !json.ok) {
-        setError(json.error ?? "Yuborib bo'lmadi.");
+        setError(json.error ?? "Yuborib bölmadi.");
         return;
       }
 
@@ -115,15 +115,15 @@ export function EvidenceForm({
     <div className="mt-3 rounded-lg border border-liderlar-blue/40 bg-liderlar-blue/5 p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h4 className="font-display text-base font-bold text-navy">Dalil yuborish</h4>
+          <h4 className="font-display text-base font-bold text-navy">Dalil yuboriş</h4>
           <p className="mt-0.5 text-xs text-ink-soft">
-            Ball va sertifikat admin tasdig&apos;idan keyin beriladi.
+            Ball va sertifikat admin tasdiğidan keyin beriladi.
           </p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Yopish"
+          aria-label="Yopiş"
           className="rounded-md p-1 text-ink-soft hover:bg-white"
         >
           <X className="h-4 w-4" aria-hidden />
@@ -146,7 +146,7 @@ export function EvidenceForm({
             onChange={(e) => setPurpose(e.target.value)}
             rows={2}
             className={inputClass}
-            placeholder="Nima uchun o'tkazildi?"
+            placeholder="Nima uçun ötkazildi?"
           />
         </Field>
 
@@ -166,7 +166,7 @@ export function EvidenceForm({
             onChange={(e) => setResultSummary(e.target.value)}
             rows={2}
             className={inputClass}
-            placeholder="Qanday o'zgarish bo'ldi?"
+            placeholder="Qanday özgariş böldi?"
           />
         </Field>
 
@@ -182,7 +182,7 @@ export function EvidenceForm({
           />
         </Field>
 
-        <Field label={hasCover ? "Muqova rasmi (almashtirish)" : "Muqova rasmi *"}>
+        <Field label={hasCover ? "Muqova rasmi (almaştiriş)" : "Muqova rasmi *"}>
           <input
             type="file"
             accept={ALLOWED_EVIDENCE_TYPES.join(",")}
@@ -229,7 +229,7 @@ export function EvidenceForm({
                     onClick={() => setPhotos((prev) => prev.filter((_, j) => j !== i))}
                     className="shrink-0 text-rose-600 hover:underline"
                   >
-                    olib tashlash
+                    olib taşlaş
                   </button>
                 </li>
               ))}
@@ -237,13 +237,13 @@ export function EvidenceForm({
           )}
         </Field>
 
-        <Field label="Qo'shimcha izoh">
+        <Field label="Qöşimça izoh">
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
             className={inputClass}
-            placeholder="Adminga aytmoqchi bo'lgan narsangiz"
+            placeholder="Adminga aytmoqçi bölgan narsangiz"
           />
         </Field>
       </div>
@@ -262,7 +262,7 @@ export function EvidenceForm({
       */}
       {!verdict.ok && (
         <p className="mt-3 text-xs text-ink-soft">
-          Yetishmayapti: <strong>{verdict.missing.join(", ")}</strong>
+          Yetişmayapti: <strong>{verdict.missing.join(", ")}</strong>
         </p>
       )}
 
@@ -281,7 +281,7 @@ export function EvidenceForm({
           ) : (
             <>
               <Send className="h-3.5 w-3.5" aria-hidden />
-              Tasdiqlashga yuborish
+              Tasdiqlaşga yuboriş
             </>
           )}
         </button>
@@ -290,7 +290,7 @@ export function EvidenceForm({
           onClick={onClose}
           className="h-9 rounded-md border border-brand-soft px-4 text-sm font-semibold text-navy"
         >
-          Bekor qilish
+          Bekor qiliş
         </button>
       </div>
     </div>

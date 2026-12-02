@@ -23,7 +23,7 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   if (body === null || typeof body !== "object") {
-    return NextResponse.json({ error: "So'rov formati noto'g'ri." }, { status: 400 });
+    return NextResponse.json({ error: "Sörov formati notöğri." }, { status: 400 });
   }
 
   const input = body as Record<string, unknown>;

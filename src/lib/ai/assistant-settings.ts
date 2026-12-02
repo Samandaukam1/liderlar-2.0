@@ -1,3 +1,5 @@
+import { toNewUzbekAlphabet } from "@/lib/uzbek-alphabet";
+
 export interface AiAssistantSettings {
   assistantName: string;
   greeting: string;
@@ -25,11 +27,11 @@ export interface AiAssistantSettings {
 
 export const DEFAULT_AI_ASSISTANT_SETTINGS: AiAssistantSettings = {
   assistantName: "Jaxongir AI",
-  greeting: "Salom! Men Jaxongir AI — Liderlar.uz bo'yicha savollaringizga yordam beraman.",
+  greeting: "Salom! Men Jaxongir AI — Liderlar.uz böyiça savollaringizga yordam beraman.",
   quickQuestions: [
     "Reyting qanday hisoblanadi?",
-    "IT yo'nalishidagi liderlarni ko'rsat",
-    "Ariza qanday topshiraman?",
+    "IT yönalişidagi liderlarni körsat",
+    "Ariza qanday topşiraman?",
   ],
   avatarKind: "video",
   avatarImageUrl: null,
@@ -85,10 +87,12 @@ export function mapAiAssistantSettingsRow(
   row: Partial<AiAssistantSettingsRow>,
   fallback: AiAssistantSettings = DEFAULT_AI_ASSISTANT_SETTINGS
 ): AiAssistantSettings {
+  const greeting = row.greeting ?? fallback.greeting;
+  const quickQuestions = row.quick_questions ?? fallback.quickQuestions;
   return {
     assistantName: row.assistant_name ?? fallback.assistantName,
-    greeting: row.greeting ?? fallback.greeting,
-    quickQuestions: row.quick_questions ?? fallback.quickQuestions,
+    greeting: toNewUzbekAlphabet(greeting),
+    quickQuestions: quickQuestions.map(toNewUzbekAlphabet),
     avatarKind: row.avatar_kind ?? fallback.avatarKind,
     avatarImageUrl: row.avatar_image_url ?? fallback.avatarImageUrl,
     avatarVideoUrl: row.avatar_video_url ?? fallback.avatarVideoUrl,

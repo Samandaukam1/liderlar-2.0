@@ -337,7 +337,7 @@ function Path({ profile }: ThemeProps) {
   return (
     <section className="mt-16">
       <h2 className="mb-5 font-display text-xl font-bold" style={{ color: BURGUNDY }}>
-        Yo&apos;l
+        Yöl
       </h2>
 
       <ol className="grid gap-4 sm:grid-cols-2">

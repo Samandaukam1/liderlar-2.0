@@ -42,7 +42,7 @@ export function MehrPanel({
             href="/mehr365"
             className="inline-flex items-center gap-1 text-xs font-semibold text-liderlar-blue hover:underline"
           >
-            Bo&apos;limga o&apos;tish
+            Bölimga ötiş
             <ArrowRight className="h-3 w-3" aria-hidden />
           </Link>
         </div>
@@ -51,14 +51,14 @@ export function MehrPanel({
 
       {!hasAnything ? (
         <div className="mt-4 rounded-lg border border-dashed border-brand-soft p-5 text-center">
-          <p className="text-sm font-semibold text-navy">Hozircha ezgulik ishi yo&apos;q</p>
+          <p className="text-sm font-semibold text-navy">Hozirça ezgulik işi yöq</p>
           <p className="mt-1 text-sm text-ink-soft">
-            Tadbirda qatnashing yoki o&apos;zingiz tashkil qiling — ball va sertifikat
-            admin tasdig&apos;idan keyin shu yerda paydo bo&apos;ladi.
+            Tadbirda qatnaşing yoki özingiz taşkil qiling — ball va sertifikat
+            admin tasdiğidan keyin şu yerda paydo böladi.
           </p>
           {!data.telegramLinked && (
             <p className="mt-2 text-xs text-ink-soft">
-              Boshlash uchun avval Telegram hisobingizni bog&apos;lang.
+              Boşlaş uçun avval Telegram hisobingizni boğlang.
             </p>
           )}
         </div>
@@ -73,9 +73,9 @@ export function MehrPanel({
               ruhini tushiradi; o'rin faqat u haqiqatan safda
               turgandagina bor.
             */}
-            <Stat label="O'rin" value={data.rank} prefix="#" />
-            <Stat label="Tashkil qilgan" value={data.organizedCount} />
-            <Stat label="Qatnashgan" value={data.participatedCount} />
+            <Stat label="Örin" value={data.rank} prefix="#" />
+            <Stat label="Taşkil qilgan" value={data.organizedCount} />
+            <Stat label="Qatnaşgan" value={data.participatedCount} />
           </div>
 
           {data.byCategory.length > 0 && (
@@ -94,7 +94,7 @@ export function MehrPanel({
           {data.activities.length > 0 && (
             <div className="mt-6">
               <h3 className="text-xs font-bold uppercase tracking-wide text-ink-soft">
-                Ezgulik ishlarim
+                Ezgulik işlarim
               </h3>
               <ul className="mt-2 space-y-2">
                 {data.activities.slice(0, 8).map((a) => (
@@ -114,10 +114,10 @@ export function MehrPanel({
           */}
           {canCreateActivity && (
             <div className="mt-6 rounded-lg border border-liderlar-blue/30 bg-liderlar-blue/5 p-4">
-              <p className="text-sm font-semibold text-navy">Ezgulik ishini boshlash</p>
+              <p className="text-sm font-semibold text-navy">Ezgulik işini boşlaş</p>
               <p className="mt-1 text-xs text-ink-soft">
-                Tadbir Telegram ilovasi ichida ochiladi: u yerda QR chiqadi va
-                ishtirokchilar qayd etiladi.
+                Tadbir Telegram ilovasi içida oçiladi: u yerda QR çiqadi va
+                iştirokçilar qayd etiladi.
               </p>
 
               {data.telegramLinked && botUrl ? (
@@ -128,11 +128,11 @@ export function MehrPanel({
                   className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-md bg-liderlar-blue px-4 text-sm font-semibold text-white transition hover:bg-electric-blue"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden />
-                  Botda ochish
+                  Botda oçiş
                 </a>
               ) : (
                 <p className="mt-2 text-xs font-semibold text-amber-700">
-                  Buning uchun avval Telegram hisobingizni bog&apos;lang.
+                  Buning uçun avval Telegram hisobingizni boğlang.
                 </p>
               )}
             </div>
@@ -188,7 +188,7 @@ export function CertificatesPanel({ data }: { data: MemberMehrData }) {
 
       {data.certificates.length === 0 ? (
         <p className="mt-4 text-sm text-ink-soft">
-          Hozircha sertifikat yo&apos;q. Sertifikat ezgulik ishi tasdiqlangandan keyin
+          Hozirça sertifikat yöq. Sertifikat ezgulik işi tasdiqlangandan keyin
           avtomatik beriladi.
         </p>
       ) : (
@@ -202,9 +202,9 @@ export function CertificatesPanel({ data }: { data: MemberMehrData }) {
                   : "border-brand-soft"
               }`}
             >
-              <p className="font-semibold text-navy">{c.activityTitle ?? "Ezgulik ishi"}</p>
+              <p className="font-semibold text-navy">{c.activityTitle ?? "Ezgulik işi"}</p>
               <p className="mt-0.5 text-xs text-ink-soft">
-                {MEHR_ROLE_LABEL[c.role ?? ""] ?? "Ishtirokchi"} · {formatDateUz(c.issuedAt)}
+                {MEHR_ROLE_LABEL[c.role ?? ""] ?? "Iştirokçi"} · {formatDateUz(c.issuedAt)}
               </p>
 
               {c.status === "revoked" ? (
@@ -214,7 +214,7 @@ export function CertificatesPanel({ data }: { data: MemberMehrData }) {
                   href={`/mehr365/sertifikat/${c.code}`}
                   className="mt-2 inline-block text-xs font-semibold text-liderlar-blue hover:underline"
                 >
-                  Tekshirish sahifasi →
+                  Tekşiriş sahifasi →
                 </Link>
               )}
 

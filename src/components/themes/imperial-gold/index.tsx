@@ -130,7 +130,7 @@ function Hero({
   const eyebrow = profile.category?.name ?? "Liderlar.uz";
   const meta = [
     { label: "Hudud", value: profile.current_location },
-    { label: "Tug‘ilgan yili", value: profile.birth_year_display },
+    { label: "Tuğilgan yili", value: profile.birth_year_display },
   ].filter((item): item is { label: string; value: string } => Boolean(item.value));
   const ranking = rankingView(profile.position, profile.total_score, profile.ranking.hasRow);
 
@@ -203,11 +203,11 @@ function Hero({
                 {ranking.kind === "position" ? (
                   <span className="ig-stat__value">
                     {ranking.value}
-                    <span className="ig-stat__unit">-o‘rin</span>
+                    <span className="ig-stat__unit">-örin</span>
                   </span>
                 ) : (
                   <span className="ig-stat__word">
-                    {ranking.kind === "pending" ? "hisoblanmoqda" : "hali shakllanmagan"}
+                    {ranking.kind === "pending" ? "hisoblanmoqda" : "hali şakllanmagan"}
                   </span>
                 )}
               </dd>
@@ -221,7 +221,7 @@ function Hero({
               </dd>
             </div>
             <div className="ig-stat">
-              <dt className="ig-stat__label">Ko‘rishlar</dt>
+              <dt className="ig-stat__label">Körişlar</dt>
               <dd className="ig-stat__value">{formatNumber(profile.view_count)}</dd>
             </div>
           </dl>
@@ -376,9 +376,9 @@ function buildChapters(
 
 function biographyChapter(profile: ThemeProfile): Chapter | null {
   const facts = [
-    { label: "Tug‘ilgan yili", value: profile.birth_year_display },
-    { label: "Tug‘ilgan joyi", value: profile.birth_place },
-    { label: "Yashash hududi", value: profile.current_location },
+    { label: "Tuğilgan yili", value: profile.birth_year_display },
+    { label: "Tuğilgan joyi", value: profile.birth_place },
+    { label: "Yaşaş hududi", value: profile.current_location },
     { label: "Ta’lim", value: profile.education_summary },
     { label: "Faoliyat sohasi", value: profile.activity_field },
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value?.trim()));
@@ -411,7 +411,7 @@ function biographyChapter(profile: ThemeProfile): Chapter | null {
     id: "biografiya",
     label: "Biografiya",
     title: "Biografiya",
-    note: story.length > 0 ? `${minutes} daqiqa o‘qish` : undefined,
+    note: story.length > 0 ? `${minutes} daqiqa öqiş` : undefined,
     body: (
       <>
         {(facts.length > 0 || languages.length > 0) && (
@@ -474,8 +474,8 @@ function pathChapter(profile: ThemeProfile): Chapter | null {
 
   return {
     id: "hayot-yoli",
-    label: "Hayot yo‘li",
-    title: "Hayot yo‘li",
+    label: "Hayot yöli",
+    title: "Hayot yöli",
     body: (
       <div className={`ig-path${work.length > 0 && education.length > 0 ? " ig-path--two" : ""}`}>
         {work.length > 0 && <Steps label="Faoliyat" items={work} />}
@@ -614,7 +614,7 @@ function booksChapter(profile: ThemeProfile): Chapter | null {
   if (ownWorks.length === 0 && readBooks.length === 0 && manual.length === 0) return null;
 
   const hasReading = readBooks.length > 0 || manual.length > 0;
-  const title = ownWorks.length > 0 ? (hasReading ? "Ijod va kitoblar" : "Ijodiy ishlari") : "Kitoblar";
+  const title = ownWorks.length > 0 ? (hasReading ? "Ijod va kitoblar" : "Ijodiy işlari") : "Kitoblar";
 
   return {
     id: "kitoblar",
@@ -624,19 +624,19 @@ function booksChapter(profile: ThemeProfile): Chapter | null {
       <>
         {ownWorks.length > 0 && (
           <div className="ig-block" data-ig-reveal>
-            {hasReading && <h3 className="ig-sub">Ijodiy ishlari</h3>}
+            {hasReading && <h3 className="ig-sub">Ijodiy işlari</h3>}
             <Shelf items={ownWorks} />
           </div>
         )}
         {readBooks.length > 0 && (
           <div className="ig-block" data-ig-reveal>
-            <h3 className="ig-sub">O‘qigan kitoblari</h3>
+            <h3 className="ig-sub">Öqigan kitoblari</h3>
             <Shelf items={readBooks} />
           </div>
         )}
         {manual.length > 0 && (
           <div className="ig-block" data-ig-reveal>
-            <h3 className="ig-sub">{readBooks.length > 0 ? "Boshqa o‘qigan kitoblari" : "O‘qigan kitoblari"}</h3>
+            <h3 className="ig-sub">{readBooks.length > 0 ? "Boşqa öqigan kitoblari" : "Öqigan kitoblari"}</h3>
             <ul className="ig-simple">
               {manual.map((book) => (
                 <li key={String(book.id)}>

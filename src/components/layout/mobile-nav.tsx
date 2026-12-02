@@ -27,7 +27,7 @@ import { LinkButton } from "@/components/ui/button";
 
 // Pastki panelda to'rtta havola va Ko'proq tugmasi uchun joy bor.
 const ITEMS = [
-  { href: "/", label: "Bosh", icon: Home },
+  { href: "/", label: "Boş", icon: Home },
   { href: "/liderlar", label: "Liderlar", icon: Users },
   { href: "/liderlar-online", label: "Liderlar Online", icon: BookOpenText },
   { href: "/reyting", label: "Reyting", icon: Trophy },
@@ -45,7 +45,7 @@ const DRAWER_GROUPS: { title: string; links: DrawerLink[] }[] = [
     links: [
       { href: "/liderlar", label: "Liderlar", icon: Users },
       { href: "/reyting", label: "Reyting", icon: Trophy },
-      { href: "/yonalishlar", label: "Yo'nalishlar", icon: Compass },
+      { href: "/yonalishlar", label: "Yönalişlar", icon: Compass },
       { href: "/top-100", label: "TOP 100", icon: Medal },
     ],
   },
@@ -139,7 +139,7 @@ export function MobileNav() {
           >
             <Menu className="h-4 w-4" aria-hidden />
           </span>
-          <span className="relative z-10">Ko&apos;proq</span>
+          <span className="relative z-10">Köproq</span>
         </button>
       </nav>
 
@@ -151,7 +151,7 @@ export function MobileNav() {
             </span>
             <div>
               <p className="font-display text-xl font-semibold leading-none">Liderlar.uz</p>
-              <p className="mt-1 text-[0.68rem] text-white/75">Barcha imkoniyatlar bir menyuda</p>
+              <p className="mt-1 text-[0.68rem] text-white/75">Barça imkoniyatlar bir menyuda</p>
             </div>
           </div>
         </div>
@@ -201,10 +201,10 @@ export function MobileNav() {
             className="flex-1"
             onClick={() => setOpen(false)}
           >
-            {signedIn ? "Kabinet" : "Kirish"}
+            {signedIn ? "Kabinet" : "Kiriş"}
           </LinkButton>
           <LinkButton href="/ariza" variant="primary" className="flex-1" onClick={() => setOpen(false)}>
-            Ariza topshirish
+            Ariza topşiriş
           </LinkButton>
         </div>
       </Drawer>

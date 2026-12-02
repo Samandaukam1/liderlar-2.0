@@ -28,10 +28,10 @@ export function ShareButtons({ url, qrDataUrl }: { url: string; qrDataUrl: strin
 
   return (
     <div className="flex items-center gap-2">
-      <IconButton aria-label="Ulashish" onClick={onShare} variant="secondary">
+      <IconButton aria-label="Ulaşiş" onClick={onShare} variant="secondary">
         {copied ? <Check className="h-4 w-4" aria-hidden /> : <Share2 className="h-4 w-4" aria-hidden />}
       </IconButton>
-      <IconButton aria-label="Nusxalash" onClick={() => { navigator.clipboard.writeText(url); push({ title: "Havola nusxalandi", variant: "success" }); }} variant="secondary">
+      <IconButton aria-label="Nusxalaş" onClick={() => { navigator.clipboard.writeText(url); push({ title: "Havola nusxalandi", variant: "success" }); }} variant="secondary">
         <Copy className="h-4 w-4" aria-hidden />
       </IconButton>
       <IconButton aria-label="QR-kod" onClick={() => setQrOpen(true)} variant="secondary">

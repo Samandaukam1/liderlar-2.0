@@ -104,10 +104,10 @@ export function ApplicationForm({
           retryAfterSeconds: Number.isInteger(retryAfter) && retryAfter > 0 ? retryAfter : null,
         });
       } else {
-        push({ title: "Xatolik", description: result.error ?? "Qayta urinib ko'ring.", variant: "error" });
+        push({ title: "Xatolik", description: result.error ?? "Qayta urinib köring.", variant: "error" });
       }
     } catch {
-      push({ title: "Ulanish xatosi", description: "Qayta urinib ko'ring.", variant: "error" });
+      push({ title: "Ulaniş xatosi", description: "Qayta urinib köring.", variant: "error" });
     }
   }
 
@@ -119,7 +119,7 @@ export function ApplicationForm({
         </span>
         <h2 className="font-display text-2xl font-bold text-navy">Arizangiz qabul qilindi!</h2>
         <p className="max-w-md text-ink-soft">
-          Rahmat! Ariza tahririyat tomonidan ko&apos;rib chiqiladi va tez orada siz bilan bog&apos;lanamiz.
+          Rahmat! Ariza tahririyat tomonidan körib çiqiladi va tez orada siz bilan boğlanamiz.
         </p>
       </div>
     );
@@ -141,10 +141,10 @@ export function ApplicationForm({
             }}
             className="uppercase"
             autoComplete="name"
-            placeholder="ALISHER NAVOIY"
+            placeholder="ALIŞER NAVOIY"
           />
           <p className="mt-1 text-xs text-ink-soft">
-            To&apos;liq, lotin alifbosida va bosh harflarda yozing.
+            Töliq, lotin alifbosida va boş harflarda yozing.
           </p>
           <FieldError message={errors.fullName?.message} />
         </div>
@@ -160,7 +160,7 @@ export function ApplicationForm({
             autoComplete="tel"
             placeholder="+998 90 123 45 67"
           />
-          <p className="mt-1 text-xs text-ink-soft">Iltimos, ishlaydigan telefon raqam qoldiring.</p>
+          <p className="mt-1 text-xs text-ink-soft">Iltimos, işlaydigan telefon raqam qoldiring.</p>
           <FieldError message={errors.phone?.message} />
         </div>
 
@@ -170,7 +170,7 @@ export function ApplicationForm({
           </label>
           <Input id="telegram" {...register("telegram")} placeholder="@username yoki +998 90 123 45 67" />
           <p className="mt-1 text-xs text-ink-soft">
-            Telegramga ulangan ochiq telefon raqam yoki Telegram username. Username bo&apos;lsa @ belgisi bilan
+            Telegramga ulangan oçiq telefon raqam yoki Telegram username. Username bölsa @ belgisi bilan
             yozing.
           </p>
           <FieldError message={errors.telegram?.message} />
@@ -215,7 +215,7 @@ export function ApplicationForm({
         </div>
 
         <div>
-          <span className="mb-2 block text-sm font-medium text-navy">Yoshi *</span>
+          <span className="mb-2 block text-sm font-medium text-navy">Yoşi *</span>
           <div className="flex flex-wrap gap-2">
             {AGE_RANGES.map((range) => (
               <ChoiceChip key={range} label={range} value={range} {...register("ageRange")} />
@@ -236,7 +236,7 @@ export function ApplicationForm({
               return promoCode.onChange(event);
             }}
             className="uppercase"
-            placeholder="Agar bo'lsa"
+            placeholder="Agar bölsa"
           />
           <FieldError message={errors.promoCode?.message} />
 
@@ -249,14 +249,14 @@ export function ApplicationForm({
           */}
           {prefilledCode !== "" && (
             <p className="mt-1.5 text-xs font-semibold text-emerald-700">
-              Tavsiya kodi qo&apos;llanildi: {prefilledCode}
+              Tavsiya kodi qöllanildi: {prefilledCode}
             </p>
           )}
 
           {prefilledCode === "" && (
             <p className="mt-1.5 text-xs text-ink-soft">
-              Kod bo&apos;lmasa, maydonni bo&apos;sh qoldiring. Istalgan nomzodning promo kodini
-              kiritishingiz mumkin.
+              Kod bölmasa, maydonni böş qoldiring. Istalgan nomzodning promo kodini
+              kiritişingiz mumkin.
             </p>
           )}
 
@@ -286,7 +286,7 @@ export function ApplicationForm({
 
       <label className="flex items-start gap-3 text-sm text-ink-soft">
         <Checkbox {...register("consent")} className="mt-0.5" />
-        Men taqdim etgan ma&apos;lumotlarning qayta ishlanishi va e&apos;lon qilinishiga roziman.
+        Men taqdim etgan ma&apos;lumotlarning qayta işlanişi va e&apos;lon qilinişiga roziman.
       </label>
       <FieldError message={errors.consent?.message} />
 
@@ -297,7 +297,7 @@ export function ApplicationForm({
           disabled={isSubmitting || Boolean(activeCooldown?.retryAfterSeconds)}
           className="w-full sm:w-auto"
         >
-          {isSubmitting ? "Yuborilmoqda..." : "Arizani yuborish"}
+          {isSubmitting ? "Yuborilmoqda..." : "Arizani yuboriş"}
         </Button>
         <div role="status">
           {activeCooldown && (

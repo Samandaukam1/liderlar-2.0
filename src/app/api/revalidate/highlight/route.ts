@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Sozlanmagan" }, { status: 503, headers: NO_STORE });
   }
   if (!apiKeyMatches(expected, request.headers.get("x-liderlar-api-key"))) {
-    return NextResponse.json({ ok: false, error: "Ruxsat yo'q" }, { status: 401, headers: NO_STORE });
+    return NextResponse.json({ ok: false, error: "Ruxsat yöq" }, { status: 401, headers: NO_STORE });
   }
   revalidateTag("profile-highlight", { expire: 0 });
   return NextResponse.json({ ok: true }, { headers: NO_STORE });

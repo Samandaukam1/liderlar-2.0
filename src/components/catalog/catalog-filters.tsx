@@ -43,9 +43,9 @@ export function CatalogFilters({
       <Select
         value={searchParams.get("hudud") ?? ""}
         onChange={(e) => updateParam("hudud", e.target.value)}
-        aria-label="Hudud bo'yicha filtr"
+        aria-label="Hudud böyiça filtr"
       >
-        <option value="">Barcha hududlar</option>
+        <option value="">Barça hududlar</option>
         {regions.map((r) => (
           <option key={r.value} value={r.value}>
             {r.label}
@@ -55,9 +55,9 @@ export function CatalogFilters({
       <Select
         value={searchParams.get("yonalish") ?? ""}
         onChange={(e) => updateParam("yonalish", e.target.value)}
-        aria-label="Yo'nalish bo'yicha filtr"
+        aria-label="Yönaliş böyiça filtr"
       >
-        <option value="">Barcha yo&apos;nalishlar</option>
+        <option value="">Barça yönalişlar</option>
         {directions.map((d) => (
           <option key={d.value} value={d.value}>
             {d.label}
@@ -67,9 +67,9 @@ export function CatalogFilters({
       <Select
         value={searchParams.get("tugilgan_yil") ?? ""}
         onChange={(e) => updateParam("tugilgan_yil", e.target.value)}
-        aria-label="Tug'ilgan yil bo'yicha filtr"
+        aria-label="Tuğilgan yil böyiça filtr"
       >
-        <option value="">Tug&apos;ilgan yil</option>
+        <option value="">Tuğilgan yil</option>
         {Array.from({ length: 30 }, (_, i) => 2010 - i).map((y) => (
           <option key={y} value={y}>
             {y}
@@ -79,12 +79,12 @@ export function CatalogFilters({
       <Select
         value={searchParams.get("saralash") ?? "reyting"}
         onChange={(e) => updateParam("saralash", e.target.value)}
-        aria-label="Saralash"
+        aria-label="Saralaş"
       >
-        <option value="reyting">Reyting bo&apos;yicha</option>
+        <option value="reyting">Reyting böyiça</option>
         <option value="eng-yangi">Eng yangi</option>
-        <option value="eng-kop-oqilgan">Eng ko&apos;p o&apos;qilgan</option>
-        <option value="alifbo">Alifbo bo&apos;yicha</option>
+        <option value="eng-kop-oqilgan">Eng köp öqilgan</option>
+        <option value="alifbo">Alifbo böyiça</option>
       </Select>
     </div>
   );
@@ -95,7 +95,7 @@ export function CatalogFilters({
         <SearchInput
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Ism yoki familiya bo'yicha qidirish..."
+          placeholder="Ism yoki familiya böyiça qidiriş..."
           containerClassName="flex-1"
           aria-label="Liderlar qidiruvi"
         />
@@ -115,7 +115,7 @@ export function CatalogFilters({
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title="Filtrlar" side="bottom">
         {filterBody}
         <Button className="mt-5 w-full" onClick={() => setDrawerOpen(false)}>
-          Natijalarni ko&apos;rish
+          Natijalarni köriş
         </Button>
       </Drawer>
     </div>

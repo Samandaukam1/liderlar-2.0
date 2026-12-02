@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Volontyorlar — MEHR 365+",
-  description: "Tasdiqlangan ezgulik faoliyati bo'lgan volontyorlar.",
+  description: "Tasdiqlangan ezgulik faoliyati bölgan volontyorlar.",
   alternates: { canonical: "/mehr365/volontyorlar" },
 };
 
@@ -40,15 +40,15 @@ export default async function VolunteersPage() {
         Volontyorlar
       </h1>
       <p className="mt-2 max-w-xl text-sm sm:text-base" style={{ color: MEHR_COLORS.inkSoft }}>
-        Tasdiqlangan ezgulik faoliyati bo&apos;lgan odamlar. Ro&apos;yxat ball daftaridan
-        shakllanadi — tasdiqlanmagan faoliyat hisobga olinmaydi.
+        Tasdiqlangan ezgulik faoliyati bölgan odamlar. Röyxat ball daftaridan
+        şakllanadi — tasdiqlanmagan faoliyat hisobga olinmaydi.
       </p>
 
       {volunteers.length === 0 ? (
         <MehrEmpty
-          title="Hozircha volontyorlar ro'yxati bo'sh"
-          text="Birinchi ezgulik ishi tasdiqlangach, ishtirokchilar shu yerda paydo bo'ladi."
-          action={{ href: "/mehr365/ezgulik-ishlari", label: "Ezgulik ishlari" }}
+          title="Hozirça volontyorlar röyxati böş"
+          text="Birinçi ezgulik işi tasdiqlangaç, iştirokçilar şu yerda paydo böladi."
+          action={{ href: "/mehr365/ezgulik-ishlari", label: "Ezgulik işlari" }}
         />
       ) : (
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

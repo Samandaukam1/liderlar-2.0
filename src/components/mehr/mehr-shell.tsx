@@ -49,11 +49,11 @@ export function MehrShell({
         }}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-          <Link href="/mehr365" aria-label="MEHR 365+ bosh sahifa" className="shrink-0">
+          <Link href="/mehr365" aria-label="MEHR 365+ boş sahifa" className="shrink-0">
             <MehrLogo logoUrl={logoUrl} />
           </Link>
 
-          <nav className="ml-4 hidden flex-1 items-center gap-1 lg:flex" aria-label="MEHR bo'limlari">
+          <nav className="ml-4 hidden flex-1 items-center gap-1 lg:flex" aria-label="MEHR bölimlari">
             {MEHR_NAV.map((item) => {
               const active =
                 item.href === "/mehr365"
@@ -84,7 +84,7 @@ export function MehrShell({
               style={{ color: MEHR_COLORS.inkSoft }}
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
-              Ensiklopediyaga qaytish
+              Ensiklopediyaga qaytiş
             </Link>
 
             <Link
@@ -92,13 +92,13 @@ export function MehrShell({
               className="rounded-full px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
               style={{ background: MEHR_COLORS.blue }}
             >
-              {signedIn ? "Kabinet" : "Kirish"}
+              {signedIn ? "Kabinet" : "Kiriş"}
             </Link>
 
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              aria-label={open ? "Menyuni yopish" : "Menyuni ochish"}
+              aria-label={open ? "Menyuni yopiş" : "Menyuni oçiş"}
               aria-expanded={open}
               className="inline-flex h-9 w-9 items-center justify-center rounded-full lg:hidden"
               style={{ color: MEHR_COLORS.ink }}
@@ -113,7 +113,7 @@ export function MehrShell({
             className="border-t lg:hidden"
             style={{ borderColor: MEHR_COLORS.border, background: "#fff" }}
           >
-            <nav className="mx-auto max-w-6xl px-4 py-3 sm:px-6" aria-label="MEHR bo'limlari">
+            <nav className="mx-auto max-w-6xl px-4 py-3 sm:px-6" aria-label="MEHR bölimlari">
               {MEHR_NAV.map((item) => (
                 <Link
                   key={item.href}
@@ -132,7 +132,7 @@ export function MehrShell({
                 style={{ color: MEHR_COLORS.inkSoft }}
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden />
-                Ensiklopediyaga qaytish
+                Ensiklopediyaga qaytiş
               </Link>
             </nav>
           </div>
@@ -145,8 +145,8 @@ export function MehrShell({
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <MehrLogo logoUrl={logoUrl} size={28} />
           <p className="mt-3 max-w-md text-sm" style={{ color: MEHR_COLORS.inkSoft }}>
-            MEHR 365+ — Liderlar.uz ensiklopediyasining ijtimoiy tashabbusi. Har bir ezgulik
-            ishi tekshiriladi va tasdiqlanadi.
+            MEHR 365+ — Liderlar.uz ensiklopediyasining ijtimoiy taşabbusi. Har bir ezgulik
+            işi tekşiriladi va tasdiqlanadi.
           </p>
           <Link
             href="/"
@@ -154,7 +154,7 @@ export function MehrShell({
             style={{ color: MEHR_COLORS.blue }}
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            Liderlar Ensiklopediyasiga qaytish
+            Liderlar Ensiklopediyasiga qaytiş
           </Link>
         </div>
       </footer>

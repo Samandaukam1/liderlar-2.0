@@ -37,7 +37,7 @@ export function AnnualFeeCard({ fee }: { fee: AnnualFeeStatus }) {
             Yillik texnik badal
           </p>
           <p className="mt-1 font-display text-3xl font-bold text-navy sm:text-4xl">
-            {money.format(fee.amountUzs)} <span className="text-xl">so‘m</span>
+            {money.format(fee.amountUzs)} <span className="text-xl">söm</span>
           </p>
           <p className="text-sm text-ink-soft">yiliga bir marta</p>
         </div>
@@ -49,13 +49,13 @@ export function AnnualFeeCard({ fee }: { fee: AnnualFeeStatus }) {
             <>
               <p className="flex items-center justify-end gap-1 text-sm font-bold text-rose-700">
                 <AlertTriangle className="h-4 w-4" aria-hidden />
-                Muddati o‘tgan
+                Muddati ötgan
               </p>
               <p className="text-xs text-rose-700">{Math.abs(fee.daysLeft ?? 0)} kun oldin</p>
             </>
           ) : (
             <>
-              <p className="text-xs text-ink-soft">Keyingi texnik badalgacha</p>
+              <p className="text-xs text-ink-soft">Keyingi texnik badalgaça</p>
               <p className={`font-display text-2xl font-bold ${fee.state === "soon" ? "text-amber-700" : "text-navy"}`}>
                 {fee.daysLeft} kun
               </p>
@@ -66,13 +66,13 @@ export function AnnualFeeCard({ fee }: { fee: AnnualFeeStatus }) {
 
       <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-3">
         <div className="rounded-xl bg-white/70 px-3 py-2">
-          <dt className="text-xs text-ink-soft">Nashr sanasi</dt>
+          <dt className="text-xs text-ink-soft">Naşr sanasi</dt>
           <dd className="font-semibold text-navy">{formatDay(fee.referenceDate)}</dd>
         </div>
         <div className="rounded-xl bg-white/70 px-3 py-2">
           <dt className="flex items-center gap-1 text-xs text-ink-soft">
             <CalendarClock className="h-3.5 w-3.5" aria-hidden />
-            {fee.state === "overdue" ? "To‘lov kuni edi" : "Keyingi to‘lov kuni"}
+            {fee.state === "overdue" ? "Tölov kuni edi" : "Keyingi tölov kuni"}
           </dt>
           <dd className="font-semibold text-navy">{formatDay(fee.dueDate)}</dd>
         </div>
@@ -82,12 +82,12 @@ export function AnnualFeeCard({ fee }: { fee: AnnualFeeStatus }) {
             {fee.state === "paid" ? (
               <span className="inline-flex items-center gap-1 text-emerald-700">
                 <CheckCircle2 className="h-4 w-4" aria-hidden />
-                Joriy yil to‘langan
+                Joriy yil tölangan
               </span>
             ) : fee.state === "overdue" ? (
-              "To‘lov qayd etilmagan"
+              "Tölov qayd etilmagan"
             ) : fee.state === "unknown" ? (
-              "Ma’lumot yo‘q"
+              "Ma’lumot yöq"
             ) : (
               "Muddat kelmagan"
             )}
@@ -96,7 +96,7 @@ export function AnnualFeeCard({ fee }: { fee: AnnualFeeStatus }) {
       </dl>
 
       <p className="mt-3 text-xs text-ink-soft">
-        Badal har yili profilingiz chop etilgan kunda to‘lanadi. To‘lov holatini tahririyat qayd etadi.
+        Badal har yili profilingiz çop etilgan kunda tölanadi. Tölov holatini tahririyat qayd etadi.
       </p>
     </section>
   );

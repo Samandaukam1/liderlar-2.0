@@ -23,7 +23,7 @@ import { cn, formatNumber } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Loyiha haqida",
   description:
-    "Liderlar.uz — O‘zbekiston Lider Yoshlari Ensiklopediyasi: raqamli ensiklopediya, reyting platformasi va media markaz. Loyiha “MUKAMMAL MEDIA GROUP” MCHJ tasarrufida yuritiladi.",
+    "Liderlar.uz — Özbekiston Lider Yoşlari Ensiklopediyasi: raqamli ensiklopediya, reyting platformasi va media markaz. Loyiha “MUKAMMAL MEDIA GROUP” MCHJ tasarrufida yuritiladi.",
   alternates: { canonical: "/loyiha-haqida" },
 };
 
@@ -31,20 +31,20 @@ const PARTS = [
   {
     icon: BookOpen,
     title: "Ensiklopediya",
-    text: "Hududlar va yo‘nalishlar kesimida yuritiladigan biografik maqolalar. Har bir maqola nomzod taqdim etgan ma’lumotlar asosida tayyorlanadi va tahrir qilinadi.",
+    text: "Hududlar va yönalişlar kesimida yuritiladigan biografik maqolalar. Har bir maqola nomzod taqdim etgan ma’lumotlar asosida tayyorlanadi va tahrir qilinadi.",
     href: "/liderlar",
     wide: true,
   },
   {
     icon: Trophy,
     title: "Reyting va TOP 100",
-    text: "Tasdiqlangan faoliyat va natijalar asosida hisoblanadi. Qoidalari ochiq.",
+    text: "Tasdiqlangan faoliyat va natijalar asosida hisoblanadi. Qoidalari oçiq.",
     href: "/reyting",
   },
   {
     icon: Mic,
     title: "Podcastlar",
-    text: "Yosh liderlar ishtirokidagi suhbatlar va efirlar.",
+    text: "Yoş liderlar iştirokidagi suhbatlar va efirlar.",
     href: "/podcastlar",
   },
   {
@@ -56,20 +56,20 @@ const PARTS = [
   {
     icon: Quote,
     title: "Iqtiboslar",
-    text: "Yosh liderlarning fikrlari va motivatsion so‘zlari.",
+    text: "Yoş liderlarning fikrlari va motivatsion sözlari.",
     href: "/iqtiboslar",
   },
   {
     icon: HandHeart,
     title: "MEHR 365+",
-    text: "Ijtimoiy tashabbus: ezgulik ishlari tekshiriladi, ishtirok tasdiqlanadi, ball va sertifikat beriladi.",
+    text: "Ijtimoiy taşabbus: ezgulik işlari tekşiriladi, iştirok tasdiqlanadi, ball va sertifikat beriladi.",
     href: "/mehr365",
     wide: true,
   },
   {
     icon: Bot,
     title: "Jaxongir AI",
-    text: "Nomzodlar, reyting va ariza jarayoni haqidagi savollarga javob beradigan yordamchi.",
+    text: "Nomzodlar, reyting va ariza jarayoni haqidagi savollarga javob beradigan yordamçi.",
     href: "/ai",
   },
 ];
@@ -77,50 +77,50 @@ const PARTS = [
 const STEPS = [
   { title: "Ariza", text: "Nomzod saytdagi forma orqali ariza qoldiradi." },
   { title: "Biografik anketa", text: "Nomzod 15 ta savolga javob beradi va talabga mos fotosurat taqdim etadi." },
-  { title: "Shartlarni qabul qilish", text: "Nomzod ommaviy oferta bilan tanishadi va roziligini yozma tasdiqlaydi." },
-  { title: "Tahririyat ishi", text: "Ma’lumotlar ko‘rib chiqiladi, maqola tayyorlanadi va tahrir qilinadi." },
-  { title: "Nashr", text: "Ma’lumotlar to‘liq bo‘lsa, maqola kelishuvdan keyingi ish kuni e’lon qilinadi." },
-  { title: "Yuritish", text: "Birinchi yil davomida o‘zgartirishlar bepul; murojaat oyiga bir marta qabul qilinadi." },
+  { title: "Şartlarni qabul qiliş", text: "Nomzod ommaviy oferta bilan tanişadi va roziligini yozma tasdiqlaydi." },
+  { title: "Tahririyat işi", text: "Ma’lumotlar körib çiqiladi, maqola tayyorlanadi va tahrir qilinadi." },
+  { title: "Naşr", text: "Ma’lumotlar töliq bölsa, maqola kelişuvdan keyingi iş kuni e’lon qilinadi." },
+  { title: "Yuritiş", text: "Birinçi yil davomida özgartirişlar bepul; murojaat oyiga bir marta qabul qilinadi." },
 ];
 
 const PRINCIPLES = [
   {
     title: "Tahririyat nazorati",
-    text: "Profil, yutuq va faoliyat haqidagi ma’lumotlar e’lon qilinishidan oldin tahririyat tomonidan ko‘rib chiqiladi.",
+    text: "Profil, yutuq va faoliyat haqidagi ma’lumotlar e’lon qilinişidan oldin tahririyat tomonidan körib çiqiladi.",
   },
   {
-    title: "Ochiq reyting",
-    text: "Reyting qoidalari va og‘irliklari ochiq e’lon qilinadi, har bir qo‘lda tuzatish yozma sabab bilan qayd etiladi. To‘lov reytingdagi o‘rinni kafolatlamaydi.",
+    title: "Oçiq reyting",
+    text: "Reyting qoidalari va oğirliklari oçiq e’lon qilinadi, har bir qölda tuzatiş yozma sabab bilan qayd etiladi. Tölov reytingdagi örinni kafolatlamaydi.",
   },
   {
     title: "Nomzod javobgarligi",
-    text: "Ma’lumotlarning haqqoniyligi uchun ularni taqdim etgan nomzod javob beradi. Shu sababli har bir nomzod shartlarni ongli ravishda qabul qiladi.",
+    text: "Ma’lumotlarning haqqoniyligi uçun ularni taqdim etgan nomzod javob beradi. Şu sababli har bir nomzod şartlarni ongli ravişda qabul qiladi.",
   },
   {
     title: "Ma’lumotlar himoyasi",
-    text: "Ma’lumotlar uchinchi shaxslarga sotilmaydi va faqat ensiklopedik, axborotiy va ma’rifiy maqsadlarda ishlatiladi.",
+    text: "Ma’lumotlar uçinçi şaxslarga sotilmaydi va faqat ensiklopedik, axborotiy va ma’rifiy maqsadlarda işlatiladi.",
   },
 ];
 
 const GUARANTEES = [
   {
     title: "Aniq tomon",
-    text: "Shartnomaning ikkinchi tomoni — STIR raqami va manzili ma’lum bo‘lgan yuridik shaxs.",
+    text: "Şartnomaning ikkinçi tomoni — STIR raqami va manzili ma’lum bölgan yuridik şaxs.",
   },
   {
-    title: "Yozma shartlar",
-    text: "Xizmat, badal, muddat va tomonlarning majburiyatlari ommaviy ofertada ochiq e’lon qilingan.",
+    title: "Yozma şartlar",
+    text: "Xizmat, badal, muddat va tomonlarning majburiyatlari ommaviy ofertada oçiq e’lon qilingan.",
   },
   {
-    title: "Mustaqil tekshiruv",
-    text: "Guvohnoma va tasdiqnomani istalgan kishi davlat tizimlari orqali tekshira oladi.",
+    title: "Mustaqil tekşiruv",
+    text: "Guvohnoma va tasdiqnomani istalgan kişi davlat tizimlari orqali tekşira oladi.",
   },
 ];
 
 const DOCUMENTS = [
   { label: "Ommaviy oferta", href: "/ommaviy_ofertasi" },
   { label: "Maxfiylik siyosati", href: "/maxfiylik-siyosati" },
-  { label: "Foydalanish shartlari", href: "/foydalanish-shartlari" },
+  { label: "Foydalaniş şartlari", href: "/foydalanish-shartlari" },
 ];
 
 export default async function AboutPage() {
@@ -136,7 +136,7 @@ export default async function AboutPage() {
   const figures = [
     { value: stats.candidates, label: "Tasdiqlangan liderlar" },
     { value: stats.regions, label: "Hududlar" },
-    { value: stats.directions, label: "Yo‘nalishlar" },
+    { value: stats.directions, label: "Yönalişlar" },
     { value: stats.podcasts, label: "Podcastlar" },
     { value: stats.journalIssues, label: "Jurnal sonlari" },
   ].filter((figure) => figure.value > 0);
@@ -146,8 +146,8 @@ export default async function AboutPage() {
       <DocumentHero
         crumb="Loyiha haqida"
         eyebrow="Loyiha haqida"
-        title="O‘zbekiston Lider Yoshlari Ensiklopediyasi"
-        lead="Liderlar.uz — mamlakatimizning faol, iqtidorli va yetakchi yoshlari haqidagi ma’lumotlarni bir joyga jamlaydigan raqamli ensiklopediya, reyting platformasi va media markaz."
+        title="Özbekiston Lider Yoşlari Ensiklopediyasi"
+        lead="Liderlar.uz — mamlakatimizning faol, iqtidorli va yetakçi yoşlari haqidagi ma’lumotlarni bir joyga jamlaydigan raqamli ensiklopediya, reyting platformasi va media markaz."
         aside={
           <div className="rounded-lg border border-white/15 bg-white/[0.07] p-6 backdrop-blur-xl">
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-light">
@@ -155,7 +155,7 @@ export default async function AboutPage() {
               Yuridik maqom
             </p>
             <p className="mt-3 text-lg font-semibold leading-snug">{LEGAL_ENTITY.shortName}</p>
-            <p className="mt-1 text-sm text-white/65">Davlat ro‘yxatidan o‘tgan yuridik shaxs</p>
+            <p className="mt-1 text-sm text-white/65">Davlat röyxatidan ötgan yuridik şaxs</p>
             <dl className="mt-4 space-y-2 border-t border-white/15 pt-4 text-sm">
               <div className="flex justify-between gap-4">
                 <dt className="text-white/60">STIR</dt>
@@ -170,7 +170,7 @@ export default async function AboutPage() {
                 <dd className="font-semibold tabular-nums">{LEGAL_ENTITY.registeredOn}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-white/60">Noshirlik tasdiqnomasi</dt>
+                <dt className="text-white/60">Noşirlik tasdiqnomasi</dt>
                 <dd className="font-semibold tabular-nums">№ {LEGAL_ENTITY.publishingNoticeNumber}</dd>
               </div>
             </dl>
@@ -178,7 +178,7 @@ export default async function AboutPage() {
               href="#huquqiy-asos"
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-light hover:text-white"
             >
-              Hujjatlarni ko‘rish
+              Hujjatlarni köriş
               <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
           </div>
@@ -186,7 +186,7 @@ export default async function AboutPage() {
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <LinkButton href="/ariza" size="lg">
-            Ariza topshirish
+            Ariza topşiriş
           </LinkButton>
           <LinkButton href="/ommaviy_ofertasi" size="lg" variant="ghost" className="text-white hover:bg-white/10">
             Ommaviy oferta
@@ -211,29 +211,29 @@ export default async function AboutPage() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric-blue">Maqsad</p>
           <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-navy sm:text-[2.6rem]">
-            Yoshlarning yutug‘i yozib qolinishi kerak
+            Yoşlarning yutuği yozib qolinişi kerak
           </h2>
         </div>
         <div className="space-y-5 text-[1.05rem] leading-[1.8] text-ink">
           <p>
-            O‘zbekistonda ta’lim, tadbirkorlik, IT, san’at, sport va ijtimoiy faollik sohalarida natija ko‘rsatayotgan
-            yoshlar kam emas. Ammo ularning mehnati turli joyga sochilgan: bir qismi ijtimoiy tarmoqlarda, bir qismi
-            tadbir hisobotlarida qoladi, ko‘p qismi esa umuman yozilmaydi.
+            Özbekistonda ta’lim, tadbirkorlik, IT, san’at, sport va ijtimoiy faollik sohalarida natija körsatayotgan
+            yoşlar kam emas. Ammo ularning mehnati turli joyga soçilgan: bir qismi ijtimoiy tarmoqlarda, bir qismi
+            tadbir hisobotlarida qoladi, köp qismi esa umuman yozilmaydi.
           </p>
           <p>
-            Buning oqibati aniq: iqtidorli yoshni topish, faoliyatini tekshirish va u bilan hamkorlik qilish
-            qiyinlashadi. Hujjatlashtirilmagan yutuq esa vaqt o‘tib unutiladi.
+            Buning oqibati aniq: iqtidorli yoşni topiş, faoliyatini tekşiriş va u bilan hamkorlik qiliş
+            qiyinlaşadi. Hujjatlaştirilmagan yutuq esa vaqt ötib unutiladi.
           </p>
           <p>
-            Liderlar.uz shu bo‘shliqni to‘ldiradi. Har bir nomzod haqida tahririyat ko‘rib chiqqan yagona biografik
-            maqola yuritiladi. Hamkor, ish beruvchi, jurnalist yoki tengdosh uchun bu — bitta manzilda turgan ochiq
+            Liderlar.uz şu böşliqni töldiradi. Har bir nomzod haqida tahririyat körib çiqqan yagona biografik
+            maqola yuritiladi. Hamkor, iş beruvçi, jurnalist yoki tengdoş uçun bu — bitta manzilda turgan oçiq
             ma’lumot.
           </p>
           <figure className="border-l-2 border-liderlar-blue pl-5">
             <blockquote className="font-display text-xl leading-snug text-navy sm:text-2xl">
-              “Maqola … ensiklopedik, axborotiy va ijtimoiy-ma’rifiy xarakterga ega bo‘ladi.”
+              “Maqola … ensiklopedik, axborotiy va ijtimoiy-ma’rifiy xarakterga ega böladi.”
             </blockquote>
-            <figcaption className="mt-2 text-sm text-ink-soft">Ommaviy oferta shartnomasidan</figcaption>
+            <figcaption className="mt-2 text-sm text-ink-soft">Ommaviy oferta şartnomasidan</figcaption>
           </figure>
         </div>
       </section>
@@ -294,7 +294,7 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-light">Tamoyillar</p>
           <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight sm:text-[2.6rem]">
-            Ishimizga asos bo‘lgan qoidalar
+            Işimizga asos bölgan qoidalar
           </h2>
           <div className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
             {PRINCIPLES.map((principle) => (
@@ -310,13 +310,13 @@ export default async function AboutPage() {
       <section id="huquqiy-asos" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 lg:py-24">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric-blue">Huquqiy asos</p>
         <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold leading-tight text-navy sm:text-[2.6rem]">
-          Loyiha davlat ro‘yxatidan o‘tgan yuridik shaxs tasarrufida
+          Loyiha davlat röyxatidan ötgan yuridik şaxs tasarrufida
         </h2>
         <p className="mt-4 max-w-3xl text-[1.05rem] leading-[1.8] text-ink">
-          Liderlar.uz norasmiy tashabbus emas. Loyiha O‘zbekiston Respublikasi qonunchiligiga muvofiq ro‘yxatdan o‘tgan{" "}
-          {LEGAL_ENTITY.shortName} tasarrufida ishlaydi. Tashkilotning noshirlik faoliyati haqidagi xabarnomasi vakolatli
-          organ tomonidan qabul qilingan va tasdiqnoma bilan rasmiylashtirilgan. Nomzod bilan shartnoma ham shu yuridik
-          shaxs nomidan tuziladi.
+          Liderlar.uz norasmiy taşabbus emas. Loyiha Özbekiston Respublikasi qonunçiligiga muvofiq röyxatdan ötgan{" "}
+          {LEGAL_ENTITY.shortName} tasarrufida işlaydi. Taşkilotning noşirlik faoliyati haqidagi xabarnomasi vakolatli
+          organ tomonidan qabul qilingan va tasdiqnoma bilan rasmiylaştirilgan. Nomzod bilan şartnoma ham şu yuridik
+          şaxs nomidan tuziladi.
         </p>
 
         <div className="mt-10">
@@ -336,12 +336,12 @@ export default async function AboutPage() {
       <section className="border-t border-border-soft bg-ice">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-14">
           <div>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-navy">Ensiklopediyaga qo‘shiling</h2>
+            <h2 className="font-display text-3xl font-semibold leading-tight text-navy">Ensiklopediyaga qöşiling</h2>
             <p className="mt-3 max-w-md leading-relaxed text-ink-soft">
-              Ariza topshiring. Tahririyatimiz ma’lumotlaringizni ko‘rib chiqadi va keyingi qadamlar haqida xabar beradi.
+              Ariza topşiring. Tahririyatimiz ma’lumotlaringizni körib çiqadi va keyingi qadamlar haqida xabar beradi.
             </p>
             <LinkButton href="/ariza" size="lg" className="mt-6">
-              Ariza topshirish
+              Ariza topşiriş
             </LinkButton>
           </div>
           <div>

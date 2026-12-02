@@ -181,7 +181,7 @@ export const CODE_PROBLEM_TEXT: Record<CodeProblem, string> = {
   empty: "Promo kodni kiriting.",
   too_short: "Promo kod juda qisqa.",
   too_long: "Promo kod juda uzun.",
-  shape: "Promo kodda faqat harf va raqam bo'ladi.",
+  shape: "Promo kodda faqat harf va raqam böladi.",
 };
 
 /**

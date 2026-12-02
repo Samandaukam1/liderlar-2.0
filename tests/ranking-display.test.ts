@@ -72,7 +72,7 @@ test("ball 0 bo'lsa o'rin KO'RSATILMAYDI", () => {
    */
   const view = rankingDisplay(1402, 0, true);
   assert.equal(view.rank, null);
-  assert.equal(view.rankNote, "O‘rin hali shakllanmagan");
+  assert.equal(view.rankNote, "Örin hali şakllanmagan");
 });
 
 test("qator yo'qligi va ball 0 ARALASHTIRILMAYDI", () => {
@@ -83,7 +83,7 @@ test("qator yo'qligi va ball 0 ARALASHTIRILMAYDI", () => {
    * Ikkisini bir xil aytish odamni chalg'itardi.
    */
   assert.equal(rankingDisplay(null, 0, false).rankNote, "Reyting hisoblanmoqda");
-  assert.equal(rankingDisplay(null, 0, true).rankNote, "O‘rin hali shakllanmagan");
+  assert.equal(rankingDisplay(null, 0, true).rankNote, "Örin hali şakllanmagan");
   assert.deepEqual(rankingView(null, 0, false), { kind: "pending" });
   assert.deepEqual(rankingView(null, 0, true), { kind: "forming" });
 });
@@ -140,7 +140,7 @@ test("standart sahifa ballni ishonchli manbadan oladi", () => {
 
 test("reyting tushuntirishi to'g'ridan-to'g'ri ballarni aytadi, ko'rishga chegara yozmaydi", () => {
   const explainer = readFileSync("src/components/ranking/ranking-explainer.tsx", "utf8");
-  for (const rule of ["promo kod", "VIP panelda chop etilgan har maqola: 3 ball", "o‘z kitobi: 10 ball, o‘z maqolasi: 2 ball", "tasdiqlagan har yutuq: 2 ball"]) {
+  for (const rule of ["promo kod", "VIP panelda çop etilgan har maqola: 3 ball", "öz kitobi: 10 ball, öz maqolasi: 2 ball", "tasdiqlagan har yutuq: 2 ball"]) {
     assert.ok(explainer.includes(rule), rule);
   }
   assert.doesNotMatch(explainer, /pointsCap/, "ko'rish balli chegarasiz");

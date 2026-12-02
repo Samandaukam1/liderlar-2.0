@@ -37,20 +37,20 @@ export function ProfilePromoCode({ code, name }: { code: string; name: string })
         <button
           type="button"
           onClick={copy}
-          aria-label={copied ? "Nusxalandi" : "Promo kodni nusxalash"}
+          aria-label={copied ? "Nusxalandi" : "Promo kodni nusxalaş"}
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-liderlar-blue hover:bg-liderlar-blue/20"
         >
           {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
         </button>
       </div>
       <p className="mt-2 text-[0.72rem] leading-snug text-white/70">
-        {name} taklifi bilan ariza topshiring.
+        {name} taklifi bilan ariza topşiring.
       </p>
       <Link
         href={`/ariza?ref=${encodeURIComponent(code)}`}
         className="mt-3 inline-flex text-xs font-semibold text-liderlar-blue hover:underline"
       >
-        Shu kod bilan ariza →
+        Şu kod bilan ariza →
       </Link>
     </div>
   );

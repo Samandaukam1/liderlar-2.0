@@ -151,7 +151,7 @@ export function SeNav({ items }: { items: { id: string; label: string }[] }) {
   }, [active]);
 
   return (
-    <nav className="se-nav" aria-label="Profil bo‘limlari">
+    <nav className="se-nav" aria-label="Profil bölimlari">
       <ul ref={listRef}>
         {items.map((item) => (
           <li key={item.id}>
@@ -188,7 +188,7 @@ export function SeShare({ name }: { name: string }) {
         <circle cx="15" cy="4.5" r="2.2" /><circle cx="5" cy="10" r="2.2" /><circle cx="15" cy="15.5" r="2.2" />
         <path d="M7 9l6-3.4M7 11l6 3.4" />
       </svg>
-      {done ? "Nusxalandi" : "Ulashish"}
+      {done ? "Nusxalandi" : "Ulaşiş"}
     </button>
   );
 }

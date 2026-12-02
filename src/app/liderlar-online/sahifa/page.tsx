@@ -45,12 +45,12 @@ export default async function OnlineFeedPage({
         className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-liderlar-blue"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
-        Bosh sahifa
+        Boş sahifa
       </Link>
 
       {feed.items.length === 0 ? (
         <p className="py-20 text-center text-sm text-ink-soft">
-          Bu yerda boshqa maqola yo&apos;q.
+          Bu yerda boşqa maqola yöq.
         </p>
       ) : (
         <div className="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">

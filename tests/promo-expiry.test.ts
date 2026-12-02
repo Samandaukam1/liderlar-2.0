@@ -137,5 +137,5 @@ test("ISTALGAN kod qabul qilinadi — muddati tugagani ham arizani to'xtatmaydi"
 });
 
 test("xabar matni talab qilinganidek", () => {
-  assert.match(EXPIRED_PROMO_MESSAGE, /amal qilish muddati tugagan/);
+  assert.match(EXPIRED_PROMO_MESSAGE, /amal qiliş muddati tugagan/);
 });

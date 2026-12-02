@@ -55,7 +55,7 @@ export function year(value: string | null): string {
 export function range(from: string | null, to: string | null): string {
   const start = year(from);
   if (!start) return "";
-  return to ? `${start} — ${year(to)}` : `${start} — hozirgacha`;
+  return to ? `${start} — ${year(to)}` : `${start} — hozirgaça`;
 }
 
 /**
@@ -87,7 +87,7 @@ export function safeUrl(value: string | null): string | null {
  * mumkin edi.
  */
 export function trustLabel(trust: unknown): string {
-  return trust === "verified" ? "Tasdiqlangan" : "Foydalanuvchi kiritgan";
+  return trust === "verified" ? "Tasdiqlangan" : "Foydalanuvçi kiritgan";
 }
 
 export function isVerified(trust: unknown): boolean {

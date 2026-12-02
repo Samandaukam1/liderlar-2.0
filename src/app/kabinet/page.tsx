@@ -19,7 +19,7 @@ import { ChallengeCard, TelegramCard, VipCard } from "@/components/kabinet/statu
 import { AdabiyotXCard } from "@/components/kabinet/adabiyotx-card";
 
 export const metadata: Metadata = {
-  title: "Shaxsiy kabinet",
+  title: "Şaxsiy kabinet",
   robots: { index: false, follow: false },
 };
 
@@ -78,10 +78,10 @@ export default async function KabinetPage() {
       {!candidate && (
         <EmptyState
           title="Siz hali nomzod sifatida tasdiqlanmagansiz"
-          description="Ariza topshiring — tahririyat ko'rib chiqib, tasdiqlagach shu yerda profilingizni kuzatasiz."
+          description="Ariza topşiring — tahririyat körib çiqib, tasdiqlagaç şu yerda profilingizni kuzatasiz."
           action={
             <LinkButton href="/ariza" size="sm">
-              Ariza topshirish
+              Ariza topşiriş
             </LinkButton>
           }
         />
@@ -104,20 +104,20 @@ export default async function KabinetPage() {
           <ActionCard
             href="/kabinet/profil"
             icon={<PenLine className="h-5 w-5" aria-hidden />}
-            title="Profilni tahrirlash"
-            text="Biografiya, ta'lim, ish tajribasi, yutuqlar, rasmlar"
+            title="Profilni tahrirlaş"
+            text="Biografiya, ta'lim, iş tajribasi, yutuqlar, rasmlar"
           />
           <ActionCard
             href="/kabinet/profil/dizayn"
             icon={<Palette className="h-5 w-5" aria-hidden />}
             title="Premium dizaynlar"
-            text="Profilingiz ko'rinishini tanlang"
+            text="Profilingiz körinişini tanlang"
           />
           <ActionCard
             href="/kabinet/maqolalar"
             icon={<Newspaper className="h-5 w-5" aria-hidden />}
             title="Maqolalarim"
-            text="Liderlar Online uchun maqola yozing"
+            text="Liderlar Online uçun maqola yozing"
           />
           <div className="flex min-h-24 flex-col justify-center gap-2 rounded-3xl border border-brand-soft bg-white p-5 shadow-card">
             <div className="flex items-center gap-2 text-sm text-ink-soft">
@@ -142,10 +142,10 @@ export default async function KabinetPage() {
       <section className="rounded-3xl border border-brand-soft bg-white p-5 shadow-card">
         <h2 className="flex items-center gap-2 font-semibold text-navy">
           <Bell className="h-5 w-5 text-liderlar-blue" aria-hidden />
-          Bildirishnomalar
+          Bildirişnomalar
         </h2>
         {data.notifications.length === 0 ? (
-          <p className="mt-3 text-sm text-ink-soft">Yangi bildirishnoma yo&apos;q.</p>
+          <p className="mt-3 text-sm text-ink-soft">Yangi bildirişnoma yöq.</p>
         ) : (
           <ul className="mt-3 space-y-2">
             {data.notifications.map((n) => (
@@ -165,7 +165,7 @@ export default async function KabinetPage() {
         <section className="rounded-3xl border border-brand-soft bg-white p-5 shadow-card">
           <h2 className="flex items-center gap-2 font-semibold text-navy">
             <FileClock className="h-5 w-5 text-liderlar-blue" aria-hidden />
-            Yuborgan oylik yangilanishlar
+            Yuborgan oylik yangilanişlar
           </h2>
           <ul className="mt-3 space-y-2">
             {data.monthlyUpdates.map((u) => (
@@ -189,7 +189,7 @@ export default async function KabinetPage() {
             className="inline-flex h-9 items-center gap-1.5 rounded-md border border-brand-soft px-4 text-sm font-semibold text-navy hover:border-coral hover:text-coral"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden />
-            Chiqish
+            Çiqiş
           </button>
         </form>
       </div>

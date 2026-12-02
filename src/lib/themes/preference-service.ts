@@ -105,7 +105,7 @@ export async function setDraftTheme(key: unknown): Promise<ThemeWriteResult> {
 
   if (error) {
     console.error("[dizayn] qoralama saqlanmadi:", error.message);
-    return { ok: false, error: "Tanlovni saqlab bo'lmadi." };
+    return { ok: false, error: "Tanlovni saqlab bölmadi." };
   }
   return { ok: true };
 }
@@ -126,7 +126,7 @@ export async function publishDraftTheme(): Promise<ThemeWriteResult> {
 
   const current = await loadThemeSelection(resolved.owned.candidateId);
   if (current.draft === null) {
-    return { ok: false, error: "Nashr qilinadigan tanlov yo'q." };
+    return { ok: false, error: "Naşr qilinadigan tanlov yöq." };
   }
 
   /*
@@ -157,7 +157,7 @@ export async function publishDraftTheme(): Promise<ThemeWriteResult> {
 
   if (error) {
     console.error("[dizayn] nashr qilinmadi:", error.message);
-    return { ok: false, error: "Nashr qilib bo'lmadi." };
+    return { ok: false, error: "Naşr qilib bölmadi." };
   }
 
   await recordAudit("profile.theme.published", {
@@ -186,7 +186,7 @@ export async function discardDraftTheme(): Promise<ThemeWriteResult> {
 
   if (error) {
     console.error("[dizayn] qoralama tashlanmadi:", error.message);
-    return { ok: false, error: "Bekor qilib bo'lmadi." };
+    return { ok: false, error: "Bekor qilib bölmadi." };
   }
   return { ok: true };
 }
@@ -218,7 +218,7 @@ export async function resetToDefaultTheme(): Promise<ThemeWriteResult> {
 
   if (error) {
     console.error("[dizayn] standartga qaytarilmadi:", error.message);
-    return { ok: false, error: "Standart dizaynga qaytarib bo'lmadi." };
+    return { ok: false, error: "Standart dizaynga qaytarib bölmadi." };
   }
 
   await recordAudit("profile.theme.reset", {
@@ -237,7 +237,7 @@ export async function resetToDefaultTheme(): Promise<ThemeWriteResult> {
  * Qator bo'lmasa yaratiladi; dizayn tanlovi o'zgarmaydi.
  */
 export async function setHideSiteHeader(hidden: unknown): Promise<ThemeWriteResult> {
-  if (typeof hidden !== "boolean") return { ok: false, error: "Qiymat noto'g'ri." };
+  if (typeof hidden !== "boolean") return { ok: false, error: "Qiymat notöğri." };
 
   const entitled = await requireEntitlement("profile.premium_themes");
   if (!entitled.ok) return { ok: false, error: entitled.error };
@@ -254,7 +254,7 @@ export async function setHideSiteHeader(hidden: unknown): Promise<ThemeWriteResu
     );
   if (error) {
     console.error("[dizayn] header sozlamasi saqlanmadi:", error.message);
-    return { ok: false, error: "Sozlamani saqlab bo'lmadi." };
+    return { ok: false, error: "Sozlamani saqlab bölmadi." };
   }
 
   await recordAudit("profile.theme.published", {

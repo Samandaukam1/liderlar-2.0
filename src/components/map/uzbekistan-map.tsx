@@ -68,7 +68,7 @@ export function UzbekistanMap({
   selectedSlug = null,
   onSelect,
   onHover,
-  ariaLabel = "O‘zbekiston hududlari xaritasi",
+  ariaLabel = "Özbekiston hududlari xaritasi",
   className,
 }: UzbekistanMapProps) {
   const [hovered, setHovered] = React.useState<string | null>(null);
@@ -143,7 +143,7 @@ export function UzbekistanMap({
 /** Rang legendasi — matn bilan, chunki rang yagona belgi bo‘la olmaydi. */
 export const MAP_STATE_LABELS: Record<MapState, string> = {
   neutral: "Belgilanmagan",
-  no_data: "Ma’lumot yo‘q",
+  no_data: "Ma’lumot yöq",
   below_target: "Talabdan past",
   near_target: "Talabga yaqin",
   target_met: "Talab darajasida",

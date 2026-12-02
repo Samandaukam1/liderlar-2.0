@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 export const metadata: Metadata = {
   title: "TOP 100 lider",
-  description: "O'zbekistonning eng yuqori umumiy reytingdagi 100 nafar yosh lideri.",
+  description: "Özbekistonning eng yuqori umumiy reytingdagi 100 nafar yoş lideri.",
 };
 
 export const dynamic = "force-dynamic";
@@ -21,11 +21,11 @@ export default async function Top100Page() {
       <Breadcrumbs items={[{ label: "TOP 100" }]} />
       <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">TOP 100 lider</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        Barcha vaqt davomidagi umumiy reyting bo&apos;yicha eng yuqori 100 nafar tasdiqlangan yosh lider.
+        Barça vaqt davomidagi umumiy reyting böyiça eng yuqori 100 nafar tasdiqlangan yoş lider.
       </p>
 
       {rows.length === 0 ? (
-        <EmptyState className="mt-10" title="Hozircha TOP 100 ro'yxati bo'sh" />
+        <EmptyState className="mt-10" title="Hozirça TOP 100 röyxati böş" />
       ) : (
         <>
           <div className="mt-12">

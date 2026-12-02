@@ -105,7 +105,7 @@ export function CandidateAdabiyotXRow({
         <div className="pointer-events-none absolute inset-x-2 top-[9.5rem] z-10 hidden -translate-y-1/2 items-center justify-between md:flex">
           <button
             type="button"
-            aria-label="Oldingi AdabiyotX materiallarini ko‘rish"
+            aria-label="Oldingi AdabiyotX materiallarini köriş"
             disabled={scrollState.atStart}
             onClick={() => scroll(-1)}
             className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-navy-dark/90 text-white shadow-lg backdrop-blur transition hover:bg-electric-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-liderlar-blue focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-30"
@@ -114,7 +114,7 @@ export function CandidateAdabiyotXRow({
           </button>
           <button
             type="button"
-            aria-label="Keyingi AdabiyotX materiallarini ko‘rish"
+            aria-label="Keyingi AdabiyotX materiallarini köriş"
             disabled={scrollState.atEnd}
             onClick={() => scroll(1)}
             className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-navy-dark/90 text-white shadow-lg backdrop-blur transition hover:bg-electric-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-liderlar-blue focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-30"

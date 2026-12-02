@@ -32,7 +32,7 @@ export function normalizeCode(raw: string): string | null {
 }
 
 export const CERTIFICATE_ROLE_LABEL: Readonly<Record<string, string>> = {
-  participant: "Ishtirokchi",
-  co_organizer: "Hamkor tashkilotchi",
-  organizer: "Tashkilotchi",
+  participant: "Iştirokçi",
+  co_organizer: "Hamkor taşkilotçi",
+  organizer: "Taşkilotçi",
 };

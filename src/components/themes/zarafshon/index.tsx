@@ -269,7 +269,7 @@ function Path({ profile }: ThemeProps) {
     <section>
       <Ornament />
       <h2 className="mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.3em]" style={{ color: TURQUOISE }}>
-        Hayot yo&apos;li
+        Hayot yöli
       </h2>
 
       <ol className="space-y-4">

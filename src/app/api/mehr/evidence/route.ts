@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
 
   const form = await request.formData().catch(() => null);
   if (!form) {
-    return NextResponse.json({ ok: false, error: "So'rov formati noto'g'ri." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Sörov formati notöğri." }, { status: 400 });
   }
 
   const rawPayload = form.get("payload");
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
   try {
     parsedJson = JSON.parse(rawPayload);
   } catch {
-    return NextResponse.json({ ok: false, error: "Ma'lumot formati noto'g'ri." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Ma'lumot formati notöğri." }, { status: 400 });
   }
 
   const parsed = payloadSchema.safeParse(parsedJson);
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
 
   if (photos.length > MAX_EVIDENCE_PHOTOS) {
     return NextResponse.json(
-      { ok: false, error: `Eng ko'pi ${MAX_EVIDENCE_PHOTOS} ta rasm yuklash mumkin.` },
+      { ok: false, error: `Eng köpi ${MAX_EVIDENCE_PHOTOS} ta rasm yuklaş mumkin.` },
       { status: 400 },
     );
   }
@@ -112,13 +112,13 @@ export async function POST(request: NextRequest) {
   }
   if (activity.organizer_profile_id !== user.id) {
     return NextResponse.json(
-      { ok: false, error: "Bu tadbir sizga tegishli emas." },
+      { ok: false, error: "Bu tadbir sizga tegişli emas." },
       { status: 403 },
     );
   }
   if (!canSubmit(activity.status as ActivityStatus)) {
     return NextResponse.json(
-      { ok: false, error: "Bu tadbir allaqachon yuborilgan yoki ko'rib chiqilgan." },
+      { ok: false, error: "Bu tadbir allaqaçon yuborilgan yoki körib çiqilgan." },
       { status: 409 },
     );
   }
@@ -142,7 +142,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        error: `Quyidagilar yetishmayapti: ${verdict.missing.join(", ")}`,
+        error: `Quyidagilar yetişmayapti: ${verdict.missing.join(", ")}`,
         missing: verdict.missing,
       },
       { status: 400 },
@@ -172,7 +172,7 @@ export async function POST(request: NextRequest) {
     const url = await upload(coverFile);
     if (!url) {
       return NextResponse.json(
-        { ok: false, error: "Muqova rasmini yuklab bo'lmadi. Qaytadan urinib ko'ring." },
+        { ok: false, error: "Muqova rasmini yuklab bölmadi. Qaytadan urinib köring." },
         { status: 500 },
       );
     }
@@ -192,7 +192,7 @@ export async function POST(request: NextRequest) {
    */
   if (photos.length > 0 && photoUrls.length === 0 && (existingPhotos ?? 0) === 0) {
     return NextResponse.json(
-      { ok: false, error: "Rasmlarni yuklab bo'lmadi. Qaytadan urinib ko'ring." },
+      { ok: false, error: "Rasmlarni yuklab bölmadi. Qaytadan urinib köring." },
       { status: 500 },
     );
   }
@@ -233,12 +233,12 @@ export async function POST(request: NextRequest) {
 
   if (error) {
     console.error("MEHR_EVIDENCE_SUBMIT_FAILED", { code: error.code, message: error.message });
-    return NextResponse.json({ ok: false, error: "Saqlashda xatolik." }, { status: 500 });
+    return NextResponse.json({ ok: false, error: "Saqlaşda xatolik." }, { status: 500 });
   }
 
   if (!updated) {
     return NextResponse.json(
-      { ok: false, error: "Tadbir holati o'zgargan — sahifani yangilang." },
+      { ok: false, error: "Tadbir holati özgargan — sahifani yangilang." },
       { status: 409 },
     );
   }

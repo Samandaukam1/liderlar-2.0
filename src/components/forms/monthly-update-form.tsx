@@ -24,11 +24,11 @@ function monthOptions() {
 }
 
 const SECTIONS = [
-  { key: "books", label: "O'qigan kitoblar", tone: "bg-gradient-blue" },
+  { key: "books", label: "Öqigan kitoblar", tone: "bg-gradient-blue" },
   { key: "achievements", label: "Yutuqlar", tone: "bg-gradient-coral" },
   { key: "events", label: "Tadbirlar", tone: "bg-gradient-violet" },
   { key: "projects", label: "Loyihalar", tone: "bg-gradient-mint" },
-  { key: "other", label: "Boshqa ma'lumot", tone: "bg-gradient-peach" },
+  { key: "other", label: "Boşqa ma'lumot", tone: "bg-gradient-peach" },
   { key: "files", label: "Fayllar", tone: "bg-gradient-blue" },
 ] as const;
 
@@ -119,8 +119,8 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
       setSubmitted(true);
     } catch (err) {
       push({
-        title: "Yuborishda xatolik",
-        description: err instanceof Error ? err.message : "Qayta urinib ko'ring.",
+        title: "Yuborişda xatolik",
+        description: err instanceof Error ? err.message : "Qayta urinib köring.",
         variant: "error",
       });
     }
@@ -134,8 +134,8 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
         </span>
         <h2 className="font-display text-2xl font-bold text-navy">Rahmat! Ma&apos;lumotlaringiz yuborildi</h2>
         <p className="max-w-md text-ink-soft">
-          Yuborilgan ma&apos;lumot avval tahririyat tomonidan ko&apos;rib chiqiladi, so&apos;ngra profilingizga
-          qo&apos;shiladi.
+          Yuborilgan ma&apos;lumot avval tahririyat tomonidan körib çiqiladi, söngra profilingizga
+          qöşiladi.
         </p>
       </div>
     );
@@ -145,7 +145,7 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
     <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-6">
       <div className="sticky top-16 z-10 rounded-full border border-brand-soft bg-paper/95 p-3 shadow-card backdrop-blur">
         <div className="flex items-center justify-between px-2 text-xs font-semibold text-ink-soft">
-          <span>To&apos;ldirilgan qismlar</span>
+          <span>Töldirilgan qismlar</span>
           <span>{autosaveNote}</span>
         </div>
         <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-navy/8 px-2">
@@ -154,7 +154,7 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
       </div>
 
       <section className="rounded-xl border border-brand-soft bg-paper p-6 shadow-card">
-        <label className="mb-1.5 block text-sm font-medium text-navy">Qaysi oy uchun yuborilmoqda?</label>
+        <label className="mb-1.5 block text-sm font-medium text-navy">Qaysi oy uçun yuborilmoqda?</label>
         <Select {...register("periodMonth")} className="max-w-xs">
           {monthOptions().map((m) => (
             <option key={m.value} value={m.value}>
@@ -166,8 +166,8 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
 
       <DynamicListSection
         tone="bg-gradient-blue"
-        title="O'qigan kitoblaringiz"
-        addLabel="Kitob qo'shish"
+        title="Öqigan kitoblaringiz"
+        addLabel="Kitob qöşiş"
         fields={books.fields}
         onAdd={() => books.append({ title: "", detail: "" })}
         onRemove={books.remove}
@@ -180,13 +180,13 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
 
       <DynamicListSection
         tone="bg-gradient-coral"
-        title="Erishgan yutuqlaringiz"
-        addLabel="Yutuq qo'shish"
+        title="Erişgan yutuqlaringiz"
+        addLabel="Yutuq qöşiş"
         fields={achievements.fields}
         onAdd={() => achievements.append({ title: "", detail: "" })}
         onRemove={achievements.remove}
         titlePlaceholder="Yutuq nomi"
-        detailPlaceholder="Qisqacha tavsif"
+        detailPlaceholder="Qisqaça tavsif"
         registerTitle={(i) => register(`achievements.${i}.title` as const)}
         registerDetail={(i) => register(`achievements.${i}.detail` as const)}
         error={errors.achievements}
@@ -194,8 +194,8 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
 
       <DynamicListSection
         tone="bg-gradient-violet"
-        title="Qatnashgan tadbirlaringiz"
-        addLabel="Tadbir qo'shish"
+        title="Qatnaşgan tadbirlaringiz"
+        addLabel="Tadbir qöşiş"
         fields={events.fields}
         onAdd={() => events.append({ title: "", detail: "" })}
         onRemove={events.remove}
@@ -208,13 +208,13 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
 
       <DynamicListSection
         tone="bg-gradient-mint"
-        title="Boshlagan loyihalaringiz"
-        addLabel="Loyiha qo'shish"
+        title="Boşlagan loyihalaringiz"
+        addLabel="Loyiha qöşiş"
         fields={projects.fields}
         onAdd={() => projects.append({ title: "", detail: "" })}
         onRemove={projects.remove}
         titlePlaceholder="Loyiha nomi"
-        detailPlaceholder="Qisqacha tavsif"
+        detailPlaceholder="Qisqaça tavsif"
         registerTitle={(i) => register(`projects.${i}.title` as const)}
         registerDetail={(i) => register(`projects.${i}.detail` as const)}
         error={errors.projects}
@@ -222,23 +222,23 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
 
       <section className="rounded-xl border border-brand-soft bg-paper p-6 shadow-card">
         <span className="mb-4 inline-flex h-8 items-center rounded-full bg-gradient-peach px-3 text-xs font-bold text-white">
-          Boshqa ma&apos;lumot
+          Boşqa ma&apos;lumot
         </span>
         <div className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-navy">Volontyorlik ishlari</label>
+            <label className="mb-1.5 block text-sm font-medium text-navy">Volontyorlik işlari</label>
             <Textarea {...register("volunteering")} rows={3} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-navy">Yangi ish yoki ta&apos;lim ma&apos;lumotlari</label>
+            <label className="mb-1.5 block text-sm font-medium text-navy">Yangi iş yoki ta&apos;lim ma&apos;lumotlari</label>
             <Textarea {...register("newRolesOrEducation")} rows={3} />
           </div>
           <div>
             <label className="mb-1.5 block text-sm font-medium text-navy">Podcast yoki intervyular</label>
-            <Textarea {...register("mediaAppearances")} rows={3} placeholder="Havola yoki qisqacha ma'lumot" />
+            <Textarea {...register("mediaAppearances")} rows={3} placeholder="Havola yoki qisqaça ma'lumot" />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-navy">Liderlar Online jurnali uchun material</label>
+            <label className="mb-1.5 block text-sm font-medium text-navy">Liderlar Online jurnali uçun material</label>
             <Textarea {...register("journalSubmission")} rows={4} />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -253,18 +253,18 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-navy">YouTube yoki boshqa video havolalari</label>
+            <label className="mb-1.5 block text-sm font-medium text-navy">YouTube yoki boşqa video havolalari</label>
             <div className="space-y-2">
               {videoLinks.fields.map((field, i) => (
                 <div key={field.id} className="flex gap-2">
                   <Input {...register(`videoLinks.${i}.url` as const)} placeholder="https://youtube.com/..." />
-                  <IconButton aria-label="O'chirish" variant="ghost" onClick={() => videoLinks.remove(i)}>
+                  <IconButton aria-label="Öçiriş" variant="ghost" onClick={() => videoLinks.remove(i)}>
                     <Trash2 className="h-4 w-4 text-coral" aria-hidden />
                   </IconButton>
                 </div>
               ))}
               <Button type="button" variant="ghost" size="sm" onClick={() => videoLinks.append({ url: "" })}>
-                <Plus className="h-3.5 w-3.5" aria-hidden /> Havola qo&apos;shish
+                <Plus className="h-3.5 w-3.5" aria-hidden /> Havola qöşiş
               </Button>
             </div>
           </div>
@@ -277,7 +277,7 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
         </span>
         <label className="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-brand-soft p-8 text-center hover:border-liderlar-blue">
           <UploadCloud className="h-8 w-8 text-liderlar-blue" aria-hidden />
-          <span className="text-sm font-semibold text-navy">Fayllarni tanlash uchun bosing</span>
+          <span className="text-sm font-semibold text-navy">Fayllarni tanlaş uçun bosing</span>
           <span className="text-xs text-ink-soft">JPG, PNG, WEBP yoki PDF — har biri maks. 20 MB</span>
           <input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" className="hidden" onChange={onFilesSelected} />
         </label>
@@ -290,7 +290,7 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
                   type="button"
                   onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
                   className="text-coral"
-                  aria-label="Faylni olib tashlash"
+                  aria-label="Faylni olib taşlaş"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden />
                 </button>
@@ -302,12 +302,12 @@ export function MonthlyUpdateForm({ token }: { token: string }) {
 
       <label className="flex items-start gap-3 text-sm text-ink-soft">
         <Checkbox {...register("consentToPublish")} className="mt-0.5" />
-        Yuborilgan materiallarni qayta ishlash va e&apos;lon qilishga roziman.
+        Yuborilgan materiallarni qayta işlaş va e&apos;lon qilişga roziman.
       </label>
       {errors.consentToPublish && <p className="text-xs text-coral">{errors.consentToPublish.message}</p>}
 
       <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
-        {isSubmitting ? "Yuborilmoqda..." : "Yuborish"}
+        {isSubmitting ? "Yuborilmoqda..." : "Yuboriş"}
       </Button>
     </form>
   );
@@ -347,7 +347,7 @@ function DynamicListSection({
           <div key={field.id} className="flex flex-col gap-2 rounded-lg border border-brand-soft/70 p-3 sm:flex-row">
             <Input {...registerTitle(i)} placeholder={titlePlaceholder} />
             <Input {...registerDetail(i)} placeholder={detailPlaceholder} />
-            <IconButton aria-label="O'chirish" variant="ghost" onClick={() => onRemove(i)} className="shrink-0">
+            <IconButton aria-label="Öçiriş" variant="ghost" onClick={() => onRemove(i)} className="shrink-0">
               <Trash2 className="h-4 w-4 text-coral" aria-hidden />
             </IconButton>
           </div>

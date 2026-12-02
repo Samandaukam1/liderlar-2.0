@@ -60,7 +60,7 @@ export function RankingMiniCard({
         </p>
       ) : (
         <p className="mt-1 text-sm text-ink-soft">
-          {hasRow ? "O'rin hali shakllanmagan" : "Reyting hisoblanmoqda"}
+          {hasRow ? "Örin hali şakllanmagan" : "Reyting hisoblanmoqda"}
         </p>
       )}
 

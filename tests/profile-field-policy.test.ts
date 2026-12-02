@@ -355,7 +355,7 @@ test("ko'rikka ketgan o'zgarish 'joylandi' deb AYTILMAYDI", () => {
   });
 
   const message = saveMessage(result);
-  assert.match(message, /tekshiruvga/i);
+  assert.match(message, /tekşiruvga/i);
   assert.equal(/joylandi/.test(message), false);
 });
 
@@ -378,7 +378,7 @@ test("aralash holatda ikkisi ham aytiladi", () => {
 
   const message = saveMessage(result);
   assert.match(message, /joylandi/);
-  assert.match(message, /tekshiruvga/);
+  assert.match(message, /tekşiruvga/);
 });
 
 test("o'zgarish bo'lmasa shu aytiladi", () => {

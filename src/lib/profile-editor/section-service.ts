@@ -120,10 +120,10 @@ export async function createSection(input: SectionInput): Promise<SectionResult>
 
   if (countError) {
     console.error("[profil] bo'limlar soni o'qilmadi:", countError.message);
-    return { ok: false, error: "Bo'limni saqlab bo'lmadi." };
+    return { ok: false, error: "Bölimni saqlab bölmadi." };
   }
   if ((count ?? 0) >= SECTION_LIMIT) {
-    return { ok: false, error: `Ko'pi bilan ${SECTION_LIMIT} ta bo'lim bo'lishi mumkin.` };
+    return { ok: false, error: `Köpi bilan ${SECTION_LIMIT} ta bölim bölişi mumkin.` };
   }
 
   /*
@@ -151,7 +151,7 @@ export async function createSection(input: SectionInput): Promise<SectionResult>
 
   if (error) {
     console.error("[profil] bo'lim qo'shilmadi:", error.message);
-    return { ok: false, error: "Bo'limni saqlab bo'lmadi." };
+    return { ok: false, error: "Bölimni saqlab bölmadi." };
   }
 
   await recordAudit("profile.section.created", {
@@ -199,9 +199,9 @@ export async function updateSection(
 
   if (previousError) {
     console.error("[profil] bo'lim o'qilmadi:", previousError.message);
-    return { ok: false, error: "O'zgarishni saqlab bo'lmadi." };
+    return { ok: false, error: "Özgarişni saqlab bölmadi." };
   }
-  if (!previous) return { ok: false, error: "Bo'lim topilmadi." };
+  if (!previous) return { ok: false, error: "Bölim topilmadi." };
 
   /*
    * O'ZGARISH DARHOL OMMAVIY SAHIFADA.
@@ -238,14 +238,14 @@ export async function updateSection(
 
   if (error) {
     console.error("[profil] bo'lim o'zgartirilmadi:", error.message);
-    return { ok: false, error: "O'zgarishni saqlab bo'lmadi." };
+    return { ok: false, error: "Özgarişni saqlab bölmadi." };
   }
   /*
    * Qator topilmadi: yoki yo'q, yoki BOSHQA nomzodga tegishli.
    * Ikkisini ajratib aytmaymiz — "sizga tegishli emas" degan javob
    * bo'limning mavjudligini oshkor qilardi.
    */
-  if (!data) return { ok: false, error: "Bo'lim topilmadi." };
+  if (!data) return { ok: false, error: "Bölim topilmadi." };
 
   await recordAudit("profile.section.updated", {
     actorId: resolved.owned.profileId,
@@ -285,9 +285,9 @@ export async function deleteSection(sectionId: string): Promise<SectionResult> {
 
   if (error) {
     console.error("[profil] bo'lim o'chirilmadi:", error.message);
-    return { ok: false, error: "Bo'limni o'chirib bo'lmadi." };
+    return { ok: false, error: "Bölimni öçirib bölmadi." };
   }
-  if (!data) return { ok: false, error: "Bo'lim topilmadi." };
+  if (!data) return { ok: false, error: "Bölim topilmadi." };
 
   /*
    * O'CHIRILGAN MATN JURNALDA QOLADI.
@@ -329,7 +329,7 @@ export async function reorderSections(orderedIds: readonly string[]): Promise<Se
   if (!resolved.ok) return { ok: false, error: resolved.error };
 
   if (orderedIds.length === 0) return { ok: true };
-  if (orderedIds.length > SECTION_LIMIT) return { ok: false, error: "Juda ko'p bo'lim." };
+  if (orderedIds.length > SECTION_LIMIT) return { ok: false, error: "Juda köp bölim." };
 
   const admin = createAdminClient();
 
@@ -348,7 +348,7 @@ export async function reorderSections(orderedIds: readonly string[]): Promise<Se
 
     if (error) {
       console.error("[profil] bo'lim tartibi saqlanmadi:", error.message);
-      return { ok: false, error: "Tartibni saqlab bo'lmadi." };
+      return { ok: false, error: "Tartibni saqlab bölmadi." };
     }
   }
 

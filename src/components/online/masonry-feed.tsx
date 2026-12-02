@@ -143,10 +143,10 @@ export function MasonryFeed({ initial, initialCursor }: { initial: OnlineCard[];
         {loading && "Yuklanmoqda…"}
         {failed && (
           <button type="button" onClick={() => void loadMore()} className="font-semibold text-liderlar-blue underline">
-            Yuklab bo‘lmadi — qayta urinish
+            Yuklab bölmadi — qayta uriniş
           </button>
         )}
-        {!cursor && items.length > 0 && "Barcha maqolalar ko‘rsatildi."}
+        {!cursor && items.length > 0 && "Barça maqolalar körsatildi."}
       </div>
     </div>
   );

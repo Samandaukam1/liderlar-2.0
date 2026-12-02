@@ -22,7 +22,7 @@ export function TelegramLinkButton({ linked }: { linked: boolean }) {
     return (
       <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-600">
         <Check className="h-4 w-4" aria-hidden />
-        Telegram bog&apos;langan
+        Telegram boğlangan
       </p>
     );
   }
@@ -43,7 +43,7 @@ export function TelegramLinkButton({ linked }: { linked: boolean }) {
         className="inline-flex h-9 items-center gap-1.5 rounded-md border border-brand-soft px-4 text-sm font-semibold text-navy transition hover:border-liderlar-blue hover:text-liderlar-blue disabled:opacity-50"
       >
         <Send className="h-3.5 w-3.5" aria-hidden />
-        {pending ? "Havola tayyorlanmoqda…" : "Telegramni bog'lash"}
+        {pending ? "Havola tayyorlanmoqda…" : "Telegramni boğlaş"}
       </button>
 
       {link && (
@@ -54,14 +54,14 @@ export function TelegramLinkButton({ linked }: { linked: boolean }) {
             rel="noopener noreferrer"
             className="font-semibold text-liderlar-blue hover:underline"
           >
-            Telegram botini ochish →
+            Telegram botini oçiş →
           </a>
           {/*
             Muddat ochiq aytiladi: odam havolani saqlab qo'yib,
             ertaga bosganda "nega ishlamadi" deb o'ylamasin.
           */}
           <p className="mt-1 text-xs text-ink-soft">
-            Havola 10 daqiqa amal qiladi va faqat bir marta ishlaydi.
+            Havola 10 daqiqa amal qiladi va faqat bir marta işlaydi.
           </p>
         </div>
       )}

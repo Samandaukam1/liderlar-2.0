@@ -30,7 +30,7 @@ const CONTENT_TYPE_DETAILS: Record<
     gradient: "from-[#123c60] via-[#287e9f] to-[#91dfed]",
   },
   poem: {
-    label: "She’r",
+    label: "Şe’r",
     Icon: Feather,
     gradient: "from-[#302f6f] via-[#6878c9] to-[#6ed8e7]",
   },
@@ -87,7 +87,7 @@ function CandidateAdabiyotXCover({
       ) : (
         <div
           role="img"
-          aria-label={`${item.title} — ${label.toLowerCase()} uchun muqova`}
+          aria-label={`${item.title} — ${label.toLowerCase()} uçun muqova`}
           className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br ${gradient}`}
         >
           <span
@@ -135,14 +135,14 @@ function CandidateAdabiyotXCardContent({
           {item.title}
         </h3>
         <p className="mt-2 line-clamp-2 min-h-8 text-xs leading-4 text-ink-soft">
-          {item.authorName ?? "Muallif ko‘rsatilmagan"}
+          {item.authorName ?? "Muallif körsatilmagan"}
         </p>
         <span
           className={`mt-4 flex items-center gap-1.5 border-t border-border-soft pt-3 text-[0.68rem] font-bold ${
             hasLink ? "text-electric-blue" : "text-ink-soft"
           }`}
         >
-          {hasLink ? "AdabiyotX’da o‘qish" : "Havola mavjud emas"}
+          {hasLink ? "AdabiyotX’da öqiş" : "Havola mavjud emas"}
           {hasLink && <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />}
         </span>
       </div>
@@ -162,7 +162,7 @@ export function CandidateAdabiyotXCard({
   if (!externalUrl) {
     return (
       <article
-        aria-label={`${item.title}. Tashqi havola mavjud emas`}
+        aria-label={`${item.title}. Taşqi havola mavjud emas`}
         className={className}
       >
         <CandidateAdabiyotXCardContent item={item} hasLink={false} />
@@ -175,7 +175,7 @@ export function CandidateAdabiyotXCard({
       href={externalUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${item.title} — AdabiyotX’da yangi oynada o‘qish`}
+      aria-label={`${item.title} — AdabiyotX’da yangi oynada öqiş`}
       className={`${className} hover:-translate-y-1 hover:border-liderlar-blue/55 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-liderlar-blue focus-visible:ring-offset-2 focus-visible:ring-offset-ice`}
     >
       <CandidateAdabiyotXCardContent item={item} hasLink />

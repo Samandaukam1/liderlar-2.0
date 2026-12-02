@@ -103,7 +103,7 @@ export async function createEntry(
   input: EntryInput,
 ): Promise<EntryResult & { reviewNeeded?: boolean }> {
   if (!isEntryKind(kindInput)) {
-    return { ok: false, error: "Bo'lim tanlanmagan." };
+    return { ok: false, error: "Bölim tanlanmagan." };
   }
   const kind = kindInput;
 
@@ -139,7 +139,7 @@ export async function createEntry(
 
   if (error) {
     console.error("[profil] yozuv qo'shilmadi:", { kind, message: error.message });
-    return { ok: false, error: "Yozuvni saqlab bo'lmadi." };
+    return { ok: false, error: "Yozuvni saqlab bölmadi." };
   }
 
   await recordAudit("profile.entry.created", {
@@ -161,7 +161,7 @@ export async function updateEntry(
   entryId: string,
   input: EntryInput,
 ): Promise<EntryResult & { reviewNeeded?: boolean }> {
-  if (!isEntryKind(kindInput)) return { ok: false, error: "Bo'lim tanlanmagan." };
+  if (!isEntryKind(kindInput)) return { ok: false, error: "Bölim tanlanmagan." };
   const kind = kindInput;
 
   const entitled = await requireEntitlement("profile.self_edit");
@@ -205,7 +205,7 @@ export async function updateEntry(
 
   if (previousError) {
     console.error("[profil] yozuv o'qilmadi:", { kind, message: previousError.message });
-    return { ok: false, error: "O'zgarishni saqlab bo'lmadi." };
+    return { ok: false, error: "Özgarişni saqlab bölmadi." };
   }
   if (!previous) return { ok: false, error: "Yozuv topilmadi." };
 
@@ -232,7 +232,7 @@ export async function updateEntry(
 
   if (error) {
     console.error("[profil] yozuv o'zgartirilmadi:", { kind, message: error.message });
-    return { ok: false, error: "O'zgarishni saqlab bo'lmadi." };
+    return { ok: false, error: "Özgarişni saqlab bölmadi." };
   }
   if (!data) {
     /*
@@ -265,7 +265,7 @@ export async function deleteEntry(
   kindInput: unknown,
   entryId: string,
 ): Promise<EntryResult> {
-  if (!isEntryKind(kindInput)) return { ok: false, error: "Bo'lim tanlanmagan." };
+  if (!isEntryKind(kindInput)) return { ok: false, error: "Bölim tanlanmagan." };
   const kind = kindInput;
 
   const entitled = await requireEntitlement("profile.self_edit");
@@ -286,7 +286,7 @@ export async function deleteEntry(
 
   if (error) {
     console.error("[profil] yozuv o'chirilmadi:", { kind, message: error.message });
-    return { ok: false, error: "Yozuvni o'chirib bo'lmadi." };
+    return { ok: false, error: "Yozuvni öçirib bölmadi." };
   }
   if (!data) return { ok: false, error: "Yozuv topilmadi." };
 
@@ -327,7 +327,7 @@ export async function reorderEntries(
   kindInput: unknown,
   orderedIds: readonly string[],
 ): Promise<EntryResult> {
-  if (!isEntryKind(kindInput)) return { ok: false, error: "Bo'lim tanlanmagan." };
+  if (!isEntryKind(kindInput)) return { ok: false, error: "Bölim tanlanmagan." };
   const kind = kindInput;
 
   const entitled = await requireEntitlement("profile.self_edit");
@@ -338,7 +338,7 @@ export async function reorderEntries(
 
   if (orderedIds.length === 0) return { ok: true };
   if (orderedIds.length > 200) {
-    return { ok: false, error: "Juda ko'p yozuv." };
+    return { ok: false, error: "Juda köp yozuv." };
   }
 
   const admin = createAdminClient();
@@ -359,7 +359,7 @@ export async function reorderEntries(
 
     if (error) {
       console.error("[profil] tartib saqlanmadi:", { kind, message: error.message });
-      return { ok: false, error: "Tartibni saqlab bo'lmadi." };
+      return { ok: false, error: "Tartibni saqlab bölmadi." };
     }
   }
 

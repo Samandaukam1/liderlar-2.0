@@ -149,7 +149,7 @@ export function rankingDisplay(
         ? null
         : view.kind === "pending"
           ? "Reyting hisoblanmoqda"
-          : "O‘rin hali shakllanmagan",
+          : "Örin hali şakllanmagan",
     label: "Umumiy reyting",
     rankLabel: "Umumiy reytingda",
   };

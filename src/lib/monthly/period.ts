@@ -65,7 +65,7 @@ export function deriveStatus(
 }
 
 export const MONTHLY_STATUS_LABEL: Readonly<Record<MonthlyLinkStatus, string>> = {
-  active: "Ochish mumkin",
+  active: "Oçiş mumkin",
   used: "Yuborilgan",
   revoked: "Bekor qilingan",
   expired: "Muddati tugagan",

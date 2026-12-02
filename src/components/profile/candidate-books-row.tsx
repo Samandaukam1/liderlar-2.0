@@ -68,8 +68,8 @@ export function CandidateBooksRow({ title, books }: CandidateBooksRowProps) {
         <HorizontalScrollControls
           scrollerRef={scrollerRef}
           itemSelector="[data-book-card]"
-          previousLabel={`${title}: oldingi kitoblarni ko‘rish`}
-          nextLabel={`${title}: keyingi kitoblarni ko‘rish`}
+          previousLabel={`${title}: oldingi kitoblarni köriş`}
+          nextLabel={`${title}: keyingi kitoblarni köriş`}
           className="top-[9rem]"
         />
       </div>

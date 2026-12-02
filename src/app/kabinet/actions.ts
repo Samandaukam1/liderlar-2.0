@@ -58,7 +58,7 @@ export async function requestEdit(note: string): Promise<EditRequestResult> {
   });
 
   if (error) {
-    return { ok: false, error: "So'rovni yuborishda xatolik yuz berdi." };
+    return { ok: false, error: "Sörovni yuborişda xatolik yuz berdi." };
   }
   return { ok: true };
 }
@@ -91,7 +91,7 @@ export async function createTelegramLink(): Promise<TelegramLinkResult> {
 
   const botUsername = process.env.NEXT_PUBLIC_MEMBER_BOT_USERNAME?.trim();
   if (!botUsername) {
-    return { ok: false, error: "Bot hali sozlanmagan. Keyinroq urinib ko'ring." };
+    return { ok: false, error: "Bot hali sozlanmagan. Keyinroq urinib köring." };
   }
 
   const admin = createAdminClient();
@@ -122,7 +122,7 @@ export async function createTelegramLink(): Promise<TelegramLinkResult> {
 
   if (error) {
     console.error("TELEGRAM_LINK_ISSUE_FAILED", { code: error.code, message: error.message });
-    return { ok: false, error: "Havola yaratilmadi. Qaytadan urinib ko'ring." };
+    return { ok: false, error: "Havola yaratilmadi. Qaytadan urinib köring." };
   }
 
   const deepLink = telegramDeepLink(botUsername, issued.token);
@@ -158,7 +158,7 @@ export type MonthlyLinkResult =
  */
 export async function openMonthlyLink(period: string): Promise<MonthlyLinkResult> {
   if (!/^\d{4}-\d{2}$/.test(period)) {
-    return { ok: false, error: "Davr noto'g'ri." };
+    return { ok: false, error: "Davr notöğri." };
   }
 
   const supabase = await createServerSupabase();
@@ -198,7 +198,7 @@ export async function openMonthlyLink(period: string): Promise<MonthlyLinkResult
 
   if (error) {
     console.error("MONTHLY_LINK_OPEN_FAILED", { code: error.code, message: error.message });
-    return { ok: false, error: "Havolani ochib bo'lmadi." };
+    return { ok: false, error: "Havolani oçib bölmadi." };
   }
 
   if (!data) {

@@ -47,7 +47,7 @@ export async function signIn(input: unknown): Promise<AuthResult> {
    * begona odamga qaysi loginlar mavjudligini tergib ko'rish
    * imkonini berardi.
    */
-  const failure: AuthResult = { ok: false, error: "Login yoki parol noto'g'ri." };
+  const failure: AuthResult = { ok: false, error: "Login yoki parol notöğri." };
 
   const email = await resolveAuthEmail(identifier);
   if (!email) return failure;

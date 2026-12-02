@@ -112,9 +112,9 @@ function Hero({ profile, quote, hasBio }: { profile: ThemeProfile; quote: string
   const firstLine = name.primary.join(" ");
   const roles = (profile.description_items ?? []).slice(0, 2);
   const meta: { icon: LucideIcon; value: string; label: string }[] = [
-    { icon: MapPin, value: profile.current_location ?? "", label: "Yashash hududi" },
-    { icon: GraduationCap, value: profile.category?.name ?? "", label: "Yo‘nalish" },
-    { icon: CalendarDays, value: profile.birth_year_display ?? "", label: "Tug‘ilgan yili" },
+    { icon: MapPin, value: profile.current_location ?? "", label: "Yaşaş hududi" },
+    { icon: GraduationCap, value: profile.category?.name ?? "", label: "Yönaliş" },
+    { icon: CalendarDays, value: profile.birth_year_display ?? "", label: "Tuğilgan yili" },
   ].filter((item) => item.value.trim());
 
   return (
@@ -208,7 +208,7 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
             {delta !== 0 && <small className={delta < 0 ? "down" : undefined}>{delta > 0 ? `↑ +${delta}` : `↓ ${delta}`}</small>}
           </>
         ) : (
-          <i>{ranking.kind === "pending" ? "hisoblanmoqda" : "hali shakllanmagan"}</i>
+          <i>{ranking.kind === "pending" ? "hisoblanmoqda" : "hali şakllanmagan"}</i>
         ),
     },
     {
@@ -222,7 +222,7 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
         </>
       ),
     },
-    { icon: Eye, label: "Profil ko‘rishlari", value: formatNumber(profile.view_count) },
+    { icon: Eye, label: "Profil körişlari", value: formatNumber(profile.view_count) },
   ];
   const counts: [LucideIcon, number, string][] = [
     // A'zoning o'z maqolalari ham sanaladi — ular ham uning maqolalari.
@@ -257,9 +257,9 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
 
 function QuickInfo({ profile }: { profile: ThemeProfile }) {
   const facts: { icon: LucideIcon; label: string; value: string | null }[] = [
-    { icon: CalendarDays, label: "Tug‘ilgan yili", value: profile.birth_year_display },
-    { icon: MapPin, label: "Tug‘ilgan joyi", value: profile.birth_place },
-    { icon: Target, label: "Yashash hududi", value: profile.current_location },
+    { icon: CalendarDays, label: "Tuğilgan yili", value: profile.birth_year_display },
+    { icon: MapPin, label: "Tuğilgan joyi", value: profile.birth_place },
+    { icon: Target, label: "Yaşaş hududi", value: profile.current_location },
     { icon: GraduationCap, label: "Ta’lim", value: profile.education_summary },
     { icon: Briefcase, label: "Faoliyat sohasi", value: profile.activity_field },
     { icon: Globe, label: "Tillar", value: (profile.languages ?? []).join(", ") || null },
@@ -348,7 +348,7 @@ function biography(profile: ThemeProfile, quotes: { id: string; text: string }[]
     id: "biografiya",
     label: "Biografiya",
     title: "Men haqimda",
-    note: story.length > 0 ? `${minutes} daqiqa o‘qish` : undefined,
+    note: story.length > 0 ? `${minutes} daqiqa öqiş` : undefined,
     body: (
       <div className="se-prose" lang="uz">
         {story.map((part, partIndex) => (
@@ -389,7 +389,7 @@ function path(profile: ThemeProfile): Section | null {
     body: (
       <div className={`se-cols${both ? " se-cols--two" : ""}`}>
         {education.length > 0 && <Steps label={both ? "Ta’lim" : null} items={education} />}
-        {work.length > 0 && <Steps label={both ? "Ish tajribasi" : null} items={work} />}
+        {work.length > 0 && <Steps label={both ? "Iş tajribasi" : null} items={work} />}
       </div>
     ),
   };
@@ -521,11 +521,11 @@ function books(profile: ThemeProfile): Section | null {
     title: own.length > 0 ? "Ijod va kitoblar" : "Kitoblar",
     body: (
       <div className="se-cols">
-        {own.length > 0 && <Shelf label="Ijodiy ishlari" items={own} />}
-        {read.length > 0 && <Shelf label="O‘qigan kitoblari" items={read} />}
+        {own.length > 0 && <Shelf label="Ijodiy işlari" items={own} />}
+        {read.length > 0 && <Shelf label="Öqigan kitoblari" items={read} />}
         {manual.length > 0 && (
           <div>
-            <h3 className="se-sub">{read.length > 0 ? "Boshqa o‘qigan kitoblari" : "O‘qigan kitoblari"}</h3>
+            <h3 className="se-sub">{read.length > 0 ? "Boşqa öqigan kitoblari" : "Öqigan kitoblari"}</h3>
             <ul className="se-rows">
               {manual.map((book) => (
                 <li key={String(book.id)} className="se-row">

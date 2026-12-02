@@ -75,8 +75,8 @@ export default async function RankingPage({
 
       {rows.length === 0 ? (
         <MehrEmpty
-          title="Bu davr uchun reyting bo'sh"
-          text="Tasdiqlangan faoliyat paydo bo'lgach, reyting avtomatik shakllanadi."
+          title="Bu davr uçun reyting böş"
+          text="Tasdiqlangan faoliyat paydo bölgaç, reyting avtomatik şakllanadi."
         />
       ) : (
         <div
@@ -88,7 +88,7 @@ export default async function RankingPage({
             <thead>
               <tr style={{ background: MEHR_COLORS.surfaceSoft, color: MEHR_COLORS.inkSoft }}>
                 <th scope="col" className="w-16 px-4 py-3 text-xs font-bold uppercase tracking-wide">
-                  O&apos;rin
+                  Örin
                 </th>
                 <th scope="col" className="px-4 py-3 text-xs font-bold uppercase tracking-wide">
                   Volontyor

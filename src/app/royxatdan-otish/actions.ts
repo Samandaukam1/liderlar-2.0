@@ -26,9 +26,9 @@ export async function signUp(input: unknown): Promise<SignupResult> {
 
   if (error) {
     if (error.message.toLowerCase().includes("already registered")) {
-      return { ok: false, error: "Bu email allaqachon ro'yxatdan o'tgan." };
+      return { ok: false, error: "Bu email allaqaçon röyxatdan ötgan." };
     }
-    return { ok: false, error: "Ro'yxatdan o'tishda xatolik yuz berdi. Birozdan so'ng qayta urinib ko'ring." };
+    return { ok: false, error: "Röyxatdan ötişda xatolik yuz berdi. Birozdan söng qayta urinib köring." };
   }
 
   return { ok: true, needsEmailConfirmation: !data.session };

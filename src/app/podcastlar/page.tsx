@@ -9,7 +9,7 @@ import { LinkButton } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Podcastlar",
-  description: "Liderlar.uz podcastlari — yosh liderlar ishtirokidagi suhbatlar va efirlar.",
+  description: "Liderlar.uz podcastlari — yoş liderlar iştirokidagi suhbatlar va efirlar.",
 };
 
 export default async function PodcastsPage() {
@@ -22,17 +22,17 @@ export default async function PodcastsPage() {
           <Breadcrumbs items={[{ label: "Podcastlar" }]} />
           <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Podcastlar</h1>
           <p className="mt-2 max-w-2xl text-ink-soft">
-            Yosh liderlar ishtirokidagi suhbatlar, efirlar va yozib olingan chiqishlar.
+            Yoş liderlar iştirokidagi suhbatlar, efirlar va yozib olingan çiqişlar.
           </p>
         </div>
         <LinkButton href="/podcastlar/taqvim" variant="secondary">
           <CalendarRange className="h-4 w-4" aria-hidden />
-          Taqvim ko&apos;rinishi
+          Taqvim körinişi
         </LinkButton>
       </div>
 
       {podcasts.length === 0 ? (
-        <EmptyState className="mt-10" title="Hozircha podcastlar qo'shilmagan" />
+        <EmptyState className="mt-10" title="Hozirça podcastlar qöşilmagan" />
       ) : (
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {podcasts.map((p) => (
@@ -42,7 +42,7 @@ export default async function PodcastsPage() {
       )}
 
       <p className="mt-10 text-center text-sm text-ink-soft">
-        Barcha chiqishlarni <Link href="/podcastlar/taqvim" className="font-semibold text-liderlar-blue">taqvim ko&apos;rinishida</Link> ham ko&apos;rishingiz mumkin.
+        Barça çiqişlarni <Link href="/podcastlar/taqvim" className="font-semibold text-liderlar-blue">taqvim körinişida</Link> ham körişingiz mumkin.
       </p>
     </div>
   );

@@ -6,9 +6,9 @@ import type { CabinetData } from "@/lib/kabinet/cabinet-data";
 const fmt = new Intl.NumberFormat("uz-UZ", { maximumFractionDigits: 2 });
 
 const STATUS_TEXT: Record<string, string> = {
-  published: "Chop etilgan",
+  published: "Çop etilgan",
   draft: "Tayyorlanmoqda",
-  pending: "Tekshiruvda",
+  pending: "Tekşiruvda",
   archived: "Arxivda",
 };
 
@@ -19,7 +19,7 @@ const STATUS_TEXT: Record<string, string> = {
  */
 export function CabinetHero({ data }: { data: CabinetData }) {
   const { candidate, profile, ranking, vip } = data;
-  const name = candidate?.fullName ?? profile.fullName ?? "Foydalanuvchi";
+  const name = candidate?.fullName ?? profile.fullName ?? "Foydalanuvçi";
   const vipActive = vip.status === "active";
 
   return (
@@ -36,7 +36,7 @@ export function CabinetHero({ data }: { data: CabinetData }) {
           )}
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-liderlar-blue">Shaxsiy kabinet</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-liderlar-blue">Şaxsiy kabinet</p>
           <h1 className="mt-1 font-display text-2xl font-bold leading-tight sm:text-3xl">{name}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
             {candidate && (
@@ -63,9 +63,9 @@ export function CabinetHero({ data }: { data: CabinetData }) {
             Reyting
           </p>
           <p className="mt-1 font-display text-xl font-bold">
-            {ranking?.position && ranking.totalScore > 0 ? `${fmt.format(ranking.position)}-o‘rin` : "—"}
+            {ranking?.position && ranking.totalScore > 0 ? `${fmt.format(ranking.position)}-örin` : "—"}
           </p>
-          {ranking && ranking.totalScore <= 0 && <p className="text-[0.68rem] text-white/60">hali shakllanmagan</p>}
+          {ranking && ranking.totalScore <= 0 && <p className="text-[0.68rem] text-white/60">hali şakllanmagan</p>}
         </div>
         <div className="rounded-2xl bg-white/10 px-4 py-3">
           <p className="text-[0.68rem] uppercase tracking-wide text-white/70">Umumiy ball</p>
@@ -78,7 +78,7 @@ export function CabinetHero({ data }: { data: CabinetData }) {
           href={`/liderlar/${candidate.slug}`}
           className="relative mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-navy transition hover:bg-liderlar-blue hover:text-white"
         >
-          Ommaviy profilni ko‘rish
+          Ommaviy profilni köriş
           <ExternalLink className="h-4 w-4" aria-hidden />
         </Link>
       )}

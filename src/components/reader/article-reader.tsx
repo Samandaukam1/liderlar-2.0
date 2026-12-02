@@ -131,7 +131,7 @@ export function ArticleReader({
       {/* ---------------------------------------------------------------- MATN */}
       <div className="mx-auto mt-10 grid max-w-6xl gap-x-10 px-4 sm:mt-14 sm:px-6 lg:grid-cols-[4rem_minmax(0,42rem)_4rem] lg:justify-center xl:grid-cols-[minmax(4rem,1fr)_minmax(0,42rem)_minmax(4rem,1fr)]">
         {/* Chap ustun: ulashish va matn o'lchami. */}
-        <aside data-reader-chrome aria-label="O'qish asboblari" className="hidden lg:block lg:justify-self-end">
+        <aside data-reader-chrome aria-label="Öqiş asboblari" className="hidden lg:block lg:justify-self-end">
           <div className="sticky top-28 flex flex-col items-center gap-4">
             <ReaderShare url={shareUrl} title={title} orientation="vertical" />
             <span aria-hidden className="h-px w-6 bg-border-soft" />
@@ -164,7 +164,7 @@ export function ArticleReader({
             className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-brand-soft bg-white/70 px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left"
           >
             <p className="text-sm font-semibold text-navy">
-              Maqola yoqdimi? <span className="font-normal text-ink-soft">Do&apos;stlaringiz bilan ulashing.</span>
+              Maqola yoqdimi? <span className="font-normal text-ink-soft">Döstlaringiz bilan ulaşing.</span>
             </p>
             <ReaderShare url={shareUrl} title={title} orientation="horizontal" />
           </div>
@@ -315,7 +315,7 @@ export function ReaderAuthorCard({
                 href={moreHref}
                 className="inline-flex items-center rounded-full border border-brand-soft bg-white px-4 py-2 text-xs font-semibold text-navy transition hover:border-liderlar-blue/50"
               >
-                Barcha maqolalari
+                Barça maqolalari
               </Link>
             )}
           </div>

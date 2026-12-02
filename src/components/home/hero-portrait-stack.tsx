@@ -74,7 +74,7 @@ function OrbitCard({
         {candidate ? (
           <Link
             href={`/liderlar/${candidate.slug}`}
-            aria-label={`${candidate.full_name} profilini ko'rish`}
+            aria-label={`${candidate.full_name} profilini köriş`}
             className="group relative block h-full cursor-pointer overflow-hidden rounded-[1.15rem] border border-white/90 bg-sand shadow-[0_18px_55px_rgba(8,88,126,0.15)] transition-shadow duration-500 hover:shadow-[0_28px_72px_rgba(4,151,198,0.3)]"
           >
             {candidate.avatar_url ? (
@@ -175,7 +175,7 @@ export function HeroPortraitStack({ candidates }: { candidates: CandidateCardDat
         pointerRef.current.moved = false;
       }}
       className="relative h-[19.5rem] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing md:h-[30rem] [perspective:1200px]"
-      aria-label="Liderlar 3D karuseli. Sichqoncha yoki barmoq bilan suring."
+      aria-label="Liderlar 3D karuseli. Siçqonça yoki barmoq bilan suring."
     >
       <div
         aria-hidden

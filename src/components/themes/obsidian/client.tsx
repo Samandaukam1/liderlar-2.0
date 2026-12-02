@@ -282,7 +282,7 @@ export function ObShare({ name }: { name: string }) {
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
         <path d="M10 2.5v10M6.5 6L10 2.5 13.5 6M4.5 10v5.5A1.5 1.5 0 006 17h8a1.5 1.5 0 001.5-1.5V10" />
       </svg>
-      {done ? "Nusxalandi" : "Ulashish"}
+      {done ? "Nusxalandi" : "Ulaşiş"}
     </button>
   );
 }
@@ -305,7 +305,7 @@ export function ObPromo({ code }: { code: string }) {
   return (
     <p className="ob-promo">
       <span>Promo kod</span>
-      <button type="button" onClick={copy} aria-label={`Promo kodni nusxalash: ${code}`}>
+      <button type="button" onClick={copy} aria-label={`Promo kodni nusxalaş: ${code}`}>
         {code}
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
           {copied ? <path d="M3 8.5l3 3 7-7" /> : <path d="M5.5 5.5h8v8h-8zM10.5 3H3v7.5" />}

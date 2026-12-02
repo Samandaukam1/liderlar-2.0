@@ -60,7 +60,7 @@ export function ActivityCard({ activity }: { activity: PublicActivityCard }) {
         </h3>
 
         <p className="mt-1.5 text-xs" style={{ color: MEHR_COLORS.inkSoft }}>
-          {activity.organizerName ?? "Tashkilotchi ko'rsatilmagan"}
+          {activity.organizerName ?? "Taşkilotçi körsatilmagan"}
           {activity.startsAt ? ` · ${formatDateUz(activity.startsAt)}` : ""}
         </p>
 
@@ -73,7 +73,7 @@ export function ActivityCard({ activity }: { activity: PublicActivityCard }) {
           )}
           <span className="inline-flex items-center gap-1">
             <Users className="h-3.5 w-3.5" aria-hidden />
-            {activity.participantCount} ishtirokchi
+            {activity.participantCount} iştirokçi
           </span>
           {activity.beneficiaryCount !== null && activity.beneficiaryCount > 0 && (
             <span className="inline-flex items-center gap-1">

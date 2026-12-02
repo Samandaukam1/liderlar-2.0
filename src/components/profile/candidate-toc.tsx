@@ -92,7 +92,7 @@ export function CandidateToc({ items }: { items: CandidateTocItem[] }) {
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
-        aria-label="Sahifa mundarijasini ochish"
+        aria-label="Sahifa mundarijasini oçiş"
         className="fixed bottom-5 left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-brand-soft bg-paper/90 text-navy shadow-card-hover backdrop-blur-xl transition-transform active:scale-95 lg:hidden"
       >
         <List className="h-5 w-5" aria-hidden />

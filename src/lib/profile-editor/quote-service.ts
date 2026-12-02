@@ -57,8 +57,8 @@ export async function submitQuote(text: string): Promise<{ ok: boolean; message:
   if (!resolved.ok) return { ok: false, message: resolved.error };
 
   const clean = (text ?? "").trim().replace(/\s+/g, " ");
-  if (clean.length < QUOTE_MIN) return { ok: false, message: `Iqtibos kamida ${QUOTE_MIN} belgi bo'lsin.` };
-  if (clean.length > QUOTE_MAX) return { ok: false, message: `Iqtibos ${QUOTE_MAX} belgidan oshmasin.` };
+  if (clean.length < QUOTE_MIN) return { ok: false, message: `Iqtibos kamida ${QUOTE_MIN} belgi bölsin.` };
+  if (clean.length > QUOTE_MAX) return { ok: false, message: `Iqtibos ${QUOTE_MAX} belgidan oşmasin.` };
 
   const { candidateId, profileId } = resolved.owned;
   const admin = createAdminClient();
@@ -69,7 +69,7 @@ export async function submitQuote(text: string): Promise<{ ok: boolean; message:
     .eq("candidate_id", candidateId)
     .eq("status", "draft");
   if ((count ?? 0) >= MAX_DRAFTS) {
-    return { ok: false, message: "Tekshiruvda iqtiboslar ko'p. Avvalgilari ko'rib chiqilishini kuting." };
+    return { ok: false, message: "Tekşiruvda iqtiboslar köp. Avvalgilari körib çiqilişini kuting." };
   }
 
   const { data: candidate } = await admin.from("candidates").select("full_name").eq("id", candidateId).maybeSingle();
@@ -82,7 +82,7 @@ export async function submitQuote(text: string): Promise<{ ok: boolean; message:
     .single();
   if (error || !data) {
     console.error("[profil] iqtibos yozilmadi:", error?.message);
-    return { ok: false, message: "Iqtibosni saqlab bo'lmadi." };
+    return { ok: false, message: "Iqtibosni saqlab bölmadi." };
   }
 
   await recordAudit("profile.entry.created", {
@@ -90,7 +90,7 @@ export async function submitQuote(text: string): Promise<{ ok: boolean; message:
     entityId: candidateId,
     metadata: { kind: "quotes", entry_id: data.id as string, review: true },
   });
-  return { ok: true, message: "Iqtibos tahririyat tekshiruviga yuborildi." };
+  return { ok: true, message: "Iqtibos tahririyat tekşiruviga yuborildi." };
 }
 
 export async function deleteOwnQuote(quoteId: string): Promise<{ ok: boolean; message: string }> {
@@ -111,8 +111,8 @@ export async function deleteOwnQuote(quoteId: string): Promise<{ ok: boolean; me
     .eq("status", "draft")
     .select("id")
     .maybeSingle();
-  if (error) return { ok: false, message: "O'chirib bo'lmadi." };
-  if (!data) return { ok: false, message: "Faqat tekshiruvdagi iqtibosni o'chirish mumkin." };
+  if (error) return { ok: false, message: "Öçirib bölmadi." };
+  if (!data) return { ok: false, message: "Faqat tekşiruvdagi iqtibosni öçiriş mumkin." };
 
   await recordAudit("profile.entry.deleted", {
     actorId: profileId,
@@ -120,5 +120,5 @@ export async function deleteOwnQuote(quoteId: string): Promise<{ ok: boolean; me
     metadata: { kind: "quotes", entry_id: quoteId },
   });
   expireCandidateProfile(candidateId);
-  return { ok: true, message: "Iqtibos o'chirildi." };
+  return { ok: true, message: "Iqtibos öçirildi." };
 }

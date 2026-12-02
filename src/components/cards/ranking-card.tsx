@@ -28,7 +28,7 @@ export function RankingCard({ row }: { row: RankingRow }) {
           {row.candidate.is_verified && <VerifiedBadge className="hidden sm:inline-flex" />}
         </div>
         <p className="truncate text-xs text-ink-soft">
-          {row.candidate.short_bio ?? "Faoliyat ko'rsatilmagan"}
+          {row.candidate.short_bio ?? "Faoliyat körsatilmagan"}
           {row.candidate.region && ` · ${row.candidate.region.name}`}
         </p>
       </div>

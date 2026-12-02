@@ -97,7 +97,7 @@ export function ReaderToc({ items, variant }: { items: OutlineItem[]; variant: "
           <ListOrdered className="h-4 w-4 text-liderlar-blue" aria-hidden />
           Mundarija
         </span>
-        <span className="text-xs font-normal text-ink-soft group-open:hidden">{items.length} bo&apos;lim</span>
+        <span className="text-xs font-normal text-ink-soft group-open:hidden">{items.length} bölim</span>
       </summary>
       <nav aria-label="Mundarija" className="mt-3">
         {list}

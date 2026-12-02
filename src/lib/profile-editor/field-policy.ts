@@ -90,7 +90,7 @@ export const CANDIDATE_FIELDS: Readonly<Record<string, FieldRule>> = {
      * qilingan fakt jimgina boshqasiga aylanardi.
      */
     policy: "review",
-    label: "Tug'ilgan sana",
+    label: "Tuğilgan sana",
   },
   region_id: {
     policy: "review",
@@ -98,7 +98,7 @@ export const CANDIDATE_FIELDS: Readonly<Record<string, FieldRule>> = {
   },
   category_id: {
     policy: "review",
-    label: "Yo'nalish",
+    label: "Yönaliş",
   },
   phone: {
     /*
@@ -133,22 +133,22 @@ export const CANDIDATE_FIELDS: Readonly<Record<string, FieldRule>> = {
      * Manzil (slug) O'ZGARMAYDI — eski havolalar ishlayveradi.
      */
     policy: "review",
-    label: "To'liq ism",
+    label: "Töliq ism",
     maxLength: 200,
   },
   birth_year: {
     policy: "review",
-    label: "Tug'ilgan yil",
+    label: "Tuğilgan yil",
     maxLength: 20,
   },
   birth_place: {
     policy: "review",
-    label: "Tug'ilgan joy",
+    label: "Tuğilgan joy",
     maxLength: 200,
   },
   education_summary: {
     policy: "review",
-    label: "Ta'lim (qisqacha)",
+    label: "Ta'lim (qisqaça)",
     maxLength: 1000,
   },
   current_location: {
@@ -217,10 +217,10 @@ export interface EntryKindRule {
  */
 export const ENTRY_RULES: Readonly<Record<EntryKind, EntryKindRule>> = {
   education: { policy: "review", label: "Ta'lim", hasDates: true },
-  work_experiences: { policy: "review", label: "Ish tajribasi", hasDates: true },
+  work_experiences: { policy: "review", label: "Iş tajribasi", hasDates: true },
   achievements: { policy: "review", label: "Yutuqlar", hasDates: true },
   events: { policy: "review", label: "Tadbirlar", hasDates: true },
-  books_read: { policy: "direct", label: "O'qilgan kitoblar", hasDates: false },
+  books_read: { policy: "direct", label: "Öqilgan kitoblar", hasDates: false },
   social_links: { policy: "direct", label: "Ijtimoiy tarmoqlar", hasDates: false },
 };
 
@@ -262,7 +262,7 @@ export function checkEntry(kind: EntryKind, input: EntryInput): EntryCheck {
   } else if (title.length < ENTRY_TITLE_MIN) {
     errors.push("Nomi juda qisqa.");
   } else if (title.length > ENTRY_TITLE_MAX) {
-    errors.push(`Nomi ${ENTRY_TITLE_MAX} belgidan oshmasin.`);
+    errors.push(`Nomi ${ENTRY_TITLE_MAX} belgidan oşmasin.`);
   } else {
     value.title = title;
   }
@@ -278,7 +278,7 @@ export function checkEntry(kind: EntryKind, input: EntryInput): EntryCheck {
      * Havola ommaviy profilda `href` bo'lib chiqadi — ya'ni
      * tekshirilmagan sxema saqlangan XSS bo'lardi.
      */
-    errors.push("Havola faqat https:// bilan boshlanishi kerak.");
+    errors.push("Havola faqat https:// bilan boşlanişi kerak.");
   } else {
     value.url = url;
   }
@@ -287,8 +287,8 @@ export function checkEntry(kind: EntryKind, input: EntryInput): EntryCheck {
     const from = asDate(input.date_from);
     const to = asDate(input.date_to);
 
-    if (input.date_from != null && from === null) errors.push("Boshlanish sanasi noto'g'ri.");
-    if (input.date_to != null && to === null) errors.push("Tugash sanasi noto'g'ri.");
+    if (input.date_from != null && from === null) errors.push("Boşlaniş sanasi notöğri.");
+    if (input.date_to != null && to === null) errors.push("Tugaş sanasi notöğri.");
 
     /*
      * TUGASH BOSHLANISHDAN OLDIN BO'LMASIN.
@@ -297,7 +297,7 @@ export function checkEntry(kind: EntryKind, input: EntryInput): EntryCheck {
      * saqlanib, ommaviy profilda "2020–2015" ko'rinardi.
      */
     if (from && to && to < from) {
-      errors.push("Tugash sanasi boshlanishdan oldin bo'lmasin.");
+      errors.push("Tugaş sanasi boşlanişdan oldin bölmasin.");
     }
 
     value.date_from = from;
@@ -419,10 +419,10 @@ export function checkSection(input: SectionInput): SectionCheck {
     errors.push("Sarlavha yoki matn kiritilsin.");
   }
   if (title.length > SECTION_TITLE_MAX) {
-    errors.push(`Sarlavha ${SECTION_TITLE_MAX} belgidan oshmasin.`);
+    errors.push(`Sarlavha ${SECTION_TITLE_MAX} belgidan oşmasin.`);
   }
   if (content.length > SECTION_CONTENT_MAX) {
-    errors.push(`Matn ${SECTION_CONTENT_MAX} belgidan oshmasin.`);
+    errors.push(`Matn ${SECTION_CONTENT_MAX} belgidan oşmasin.`);
   }
 
   return { ok: errors.length === 0, value: { title, content }, errors };
@@ -549,20 +549,20 @@ function validate(rule: FieldRule, value: unknown): string | null {
   if (value === null) return null;
 
   if (rule.list) {
-    if (!Array.isArray(value)) return `${rule.label}: ro'yxat bo'lishi kerak.`;
+    if (!Array.isArray(value)) return `${rule.label}: röyxat bölişi kerak.`;
     if (value.length > rule.list.maxItems) {
-      return `${rule.label}: ko'pi bilan ${rule.list.maxItems} ta.`;
+      return `${rule.label}: köpi bilan ${rule.list.maxItems} ta.`;
     }
     const long = value.find((item) => typeof item !== "string" || item.length > rule.list!.maxItemLength);
-    if (long !== undefined) return `${rule.label}: har biri ${rule.list.maxItemLength} belgidan oshmasin.`;
+    if (long !== undefined) return `${rule.label}: har biri ${rule.list.maxItemLength} belgidan oşmasin.`;
     return null;
   }
 
   if (typeof value !== "string") {
-    return `${rule.label}: qiymat matn bo'lishi kerak.`;
+    return `${rule.label}: qiymat matn bölişi kerak.`;
   }
   if (rule.maxLength !== undefined && value.length > rule.maxLength) {
-    return `${rule.label}: ${rule.maxLength} belgidan oshmasin.`;
+    return `${rule.label}: ${rule.maxLength} belgidan oşmasin.`;
   }
   return null;
 }
@@ -582,7 +582,7 @@ export type EditState = (typeof EDIT_STATES)[number];
 
 export const EDIT_STATE_TEXT: Record<EditState, string> = {
   draft: "Qoralama",
-  pending_review: "Tekshiruvda",
+  pending_review: "Tekşiruvda",
   published: "Profilga joylandi",
   rejected: "Qaytarildi",
 };
@@ -599,9 +599,9 @@ export function saveMessage(result: FilterResult): string {
   const review = result.review.length;
 
   if (direct > 0 && review > 0) {
-    return `${direct} o'zgarish profilga joylandi, ${review} tasi tekshiruvga yuborildi.`;
+    return `${direct} özgariş profilga joylandi, ${review} tasi tekşiruvga yuborildi.`;
   }
-  if (review > 0) return "O'zgarishlar tekshiruvga yuborildi.";
-  if (direct > 0) return "O'zgarishlar profilga joylandi.";
-  return "O'zgarish kiritilmadi.";
+  if (review > 0) return "Özgarişlar tekşiruvga yuborildi.";
+  if (direct > 0) return "Özgarişlar profilga joylandi.";
+  return "Özgariş kiritilmadi.";
 }

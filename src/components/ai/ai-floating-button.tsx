@@ -164,7 +164,7 @@ export function AIFloatingButton({ initialSettings }: { initialSettings?: AiAssi
                 >
                   <button
                     onClick={() => setOpen(false)}
-                    aria-label="Yopish"
+                    aria-label="Yopiş"
                     className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
                   >
                     <X className="h-4 w-4" aria-hidden />

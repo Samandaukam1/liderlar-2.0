@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { MonthlyUpdateForm } from "@/components/forms/monthly-update-form";
 
 export const metadata: Metadata = {
-  title: "Oylik ma'lumot yangilash",
+  title: "Oylik ma'lumot yangilaş",
   robots: { index: false, follow: false },
 };
 
@@ -26,8 +26,8 @@ export default async function MonthlyUpdateTokenPage({ params }: { params: Promi
         </span>
         <h1 className="mt-4 font-display text-2xl font-bold text-navy">Havola yaroqsiz yoki muddati tugagan</h1>
         <p className="mt-2 text-ink-soft">
-          Ushbu oylik yangilanish havolasi endi amal qilmaydi. Yangi havola olish uchun tahririyat bilan
-          bog&apos;laning.
+          Uşbu oylik yangilaniş havolasi endi amal qilmaydi. Yangi havola oliş uçun tahririyat bilan
+          boğlaning.
         </p>
       </div>
     );
@@ -38,9 +38,9 @@ export default async function MonthlyUpdateTokenPage({ params }: { params: Promi
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      <h1 className="font-display text-3xl font-bold text-navy sm:text-4xl">Oylik ma&apos;lumot yangilash</h1>
+      <h1 className="font-display text-3xl font-bold text-navy sm:text-4xl">Oylik ma&apos;lumot yangilaş</h1>
       <p className="mt-2 text-ink-soft">
-        Salom, {name}! Shu oy davomida erishgan yutuqlaringiz, o&apos;qigan kitoblaringiz va boshqa
+        Salom, {name}! Şu oy davomida erişgan yutuqlaringiz, öqigan kitoblaringiz va boşqa
         faoliyatingizni quyidagi forma orqali yuboring.
       </p>
       <MonthlyUpdateForm token={token} />

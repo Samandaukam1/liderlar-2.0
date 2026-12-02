@@ -29,8 +29,8 @@ export type TrustLevel = (typeof TRUST_LEVELS)[number];
  * o'quvchi da'voni platforma tekshirgan deb o'ylardi.
  */
 export const TRUST_BADGE: Record<TrustLevel, string> = {
-  pending_review: "Tekshiruvda",
-  user_entered: "Foydalanuvchi kiritgan",
+  pending_review: "Tekşiruvda",
+  user_entered: "Foydalanuvçi kiritgan",
   verified: "Tasdiqlangan",
   rejected: "Qaytarildi",
 };
@@ -148,7 +148,7 @@ export function checkCertificate(input: CertificateInput): CertificateCheck {
 
   const url = asText(input.credentialUrl, CERT_LIMITS.credentialUrl);
   if (url !== null && !isSafeUrl(url)) {
-    errors.push("Tekshirish havolasi https:// bilan boshlanishi kerak.");
+    errors.push("Tekşiriş havolasi https:// bilan boşlanişi kerak.");
   } else {
     value.credential_url = url;
   }
@@ -157,10 +157,10 @@ export function checkCertificate(input: CertificateInput): CertificateCheck {
   const expires = asDate(input.expiresOn);
 
   if (input.issuedOn != null && input.issuedOn !== "" && issued === null) {
-    errors.push("Berilgan sana noto'g'ri.");
+    errors.push("Berilgan sana notöğri.");
   }
   if (input.expiresOn != null && input.expiresOn !== "" && expires === null) {
-    errors.push("Amal qilish muddati noto'g'ri.");
+    errors.push("Amal qiliş muddati notöğri.");
   }
 
   /*
@@ -170,7 +170,7 @@ export function checkCertificate(input: CertificateInput): CertificateCheck {
    * baza xatosi foydalanuvchiga ko'rsatilmaydi (§55).
    */
   if (issued && expires && expires < issued) {
-    errors.push("Amal qilish muddati berilgan sanadan oldin bo'lmasin.");
+    errors.push("Amal qiliş muddati berilgan sanadan oldin bölmasin.");
   }
 
   value.issued_on = issued;
@@ -204,5 +204,5 @@ export function isExpired(expiresOn: string | null, now: Date): boolean {
  * §22: ko'rikka ketgan narsani "profilga joylandi" deb aytish yolg'on.
  */
 export function submitMessage(): string {
-  return "Sertifikat tekshiruvga yuborildi. Tasdiqlangandan keyin profilingizda ko'rinadi.";
+  return "Sertifikat tekşiruvga yuborildi. Tasdiqlangandan keyin profilingizda körinadi.";
 }

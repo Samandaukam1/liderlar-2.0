@@ -25,23 +25,23 @@ export function RankingExplainer({ rules, todayIso }: { rules: RankingRules; tod
       title: "Yutuqlar",
       weight: weights.achievements,
       counts: ["Tahririyat TASDIQLAGAN yutuq hodisalari (har biriga tahririyat ball belgilaydi)."],
-      limits: "Kategoriya ichida ko‘pi bilan 100 ball.",
+      limits: "Kategoriya içida köpi bilan 100 ball.",
     },
     {
       title: "Oylik faollik",
       weight: weights.monthlyActivity,
       counts: ["Tahririyat TASDIQLAGAN oylik faoliyat hodisalari."],
-      limits: "Kategoriya ichida ko‘pi bilan 100 ball.",
+      limits: "Kategoriya içida köpi bilan 100 ball.",
     },
     {
       title: "Faol liderlik",
       weight: weights.activeLeadership,
       counts: [
         "Tahririyat tasdiqlagan liderlik hodisalari.",
-        "Podkast mehmoni bo‘lish: har biri 5 ball, ko‘pi bilan 15.",
-        "Jurnalda chop etilgan maqola: har biri 5 ball, ko‘pi bilan 15.",
+        "Podkast mehmoni böliş: har biri 5 ball, köpi bilan 15.",
+        "Jurnalda çop etilgan maqola: har biri 5 ball, köpi bilan 15.",
       ],
-      limits: "Kategoriya ichida ko‘pi bilan 100 ball.",
+      limits: "Kategoriya içida köpi bilan 100 ball.",
     },
   ];
 
@@ -51,21 +51,21 @@ export function RankingExplainer({ rules, todayIso }: { rules: RankingRules; tod
    */
   const directPoints = [
     views?.enabled
-      ? `Profil sahifasining sanalgan ko‘rishlari: har ${fmt.format(views.viewsPerPoint)} ko‘rish = 1 ball.`
-      : "Profil ko‘rishlari hozir reytingga qo‘shilmaydi.",
-    "Shaxsiy promo kod bilan kelib, to‘lov qilgan va ensiklopediyaga chiqqan har nomzod: 1 ball.",
-    "VIP panelda chop etilgan har maqola: 3 ball.",
-    "AdabiyotX’da o‘z kitobi: 10 ball, o‘z maqolasi: 2 ball.",
+      ? `Profil sahifasining sanalgan körişlari: har ${fmt.format(views.viewsPerPoint)} köriş = 1 ball.`
+      : "Profil körişlari hozir reytingga qöşilmaydi.",
+    "Şaxsiy promo kod bilan kelib, tölov qilgan va ensiklopediyaga çiqqan har nomzod: 1 ball.",
+    "VIP panelda çop etilgan har maqola: 3 ball.",
+    "AdabiyotX’da öz kitobi: 10 ball, öz maqolasi: 2 ball.",
     "Tahririyat tasdiqlagan har yutuq: 2 ball.",
   ];
 
   return (
     <section className="rounded-2xl border border-brand-soft bg-paper p-5 shadow-card sm:p-6">
-      <h2 className="font-display text-xl font-bold text-navy">Reyting qanday shakllanadi</h2>
+      <h2 className="font-display text-xl font-bold text-navy">Reyting qanday şakllanadi</h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-        Liderlar.uz reytingi platformadagi tasdiqlangan faoliyat va natijalar asosida shakllanadi. Uch
-        yo‘nalish bo‘yicha ball yig‘iladi va og‘irliklar bilan umumiy ballga aylanadi (ko‘pi bilan 100). Unga
-        quyidagi to‘g‘ridan-to‘g‘ri ballar chegarasiz qo‘shiladi.
+        Liderlar.uz reytingi platformadagi tasdiqlangan faoliyat va natijalar asosida şakllanadi. Uç
+        yönaliş böyiça ball yiğiladi va oğirliklar bilan umumiy ballga aylanadi (köpi bilan 100). Unga
+        quyidagi töğridan-töğri ballar çegarasiz qöşiladi.
       </p>
 
       <div className="mt-5 grid gap-3 md:grid-cols-3">
@@ -91,7 +91,7 @@ export function RankingExplainer({ rules, todayIso }: { rules: RankingRules; tod
       </div>
 
       <div className="mt-4 rounded-xl border border-brand-soft bg-white p-4">
-        <h3 className="text-sm font-semibold text-navy">To‘g‘ridan-to‘g‘ri ballar (chegarasiz)</h3>
+        <h3 className="text-sm font-semibold text-navy">Töğridan-töğri ballar (çegarasiz)</h3>
         <ul className="mt-2 grid gap-2 text-sm text-ink sm:grid-cols-2">
           {directPoints.map((line) => (
             <li key={line} className="flex gap-2">
@@ -103,13 +103,13 @@ export function RankingExplainer({ rules, todayIso }: { rules: RankingRules; tod
       </div>
 
       <div className="mt-4 rounded-xl border border-brand-soft bg-white p-4">
-        <h3 className="text-sm font-semibold text-navy">Reytingga qo‘shilmaydi</h3>
+        <h3 className="text-sm font-semibold text-navy">Reytingga qöşilmaydi</h3>
         <ul className="mt-2 grid gap-2 text-sm text-ink sm:grid-cols-2">
           {[
             "Tasdiqlanmagan yutuq va hodisalar",
-            "Bot, skript va o‘z profilingizni ko‘rish",
-            "Bitta tashrif buyuruvchining kuniga bittadan ortiq ko‘rishi",
-            "VIP obuna, Premium Challenge g‘alabasi va promo-kod VIP kunlari",
+            "Bot, skript va öz profilingizni köriş",
+            "Bitta taşrif buyuruvçining kuniga bittadan ortiq körişi",
+            "VIP obuna, Premium Challenge ğalabasi va promo-kod VIP kunlari",
           ].map((line) => (
             <li key={line} className="flex gap-2">
               <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" aria-hidden />
@@ -124,12 +124,12 @@ export function RankingExplainer({ rules, todayIso }: { rules: RankingRules; tod
         <span>
           Umumiy ball = (yutuqlar × {fmt.format(weights.achievements)}% + oylik faollik ×{" "}
           {fmt.format(weights.monthlyActivity)}% + faol liderlik × {fmt.format(weights.activeLeadership)}%) +
-          to‘g‘ridan-to‘g‘ri ballar. Reyting har soatda qayta hisoblanadi. Teng ballda tartib o‘zgarmas ichki identifikator bo‘yicha.
+          töğridan-töğri ballar. Reyting har soatda qayta hisoblanadi. Teng ballda tartib özgarmas içki identifikator böyiça.
           {period && (
             <>
               {" "}Joriy davr: {period.name} ({formatDay(period.startsOn)} — {formatDay(period.endsOn)}).
               {periodEnded &&
-                " Davr yakunlangan: tahririyat hodisalari yangi davr ochilganda hisoblanadi; to‘g‘ridan-to‘g‘ri ballar davrga bog‘liq emas."}
+                " Davr yakunlangan: tahririyat hodisalari yangi davr oçilganda hisoblanadi; töğridan-töğri ballar davrga boğliq emas."}
             </>
           )}
         </span>

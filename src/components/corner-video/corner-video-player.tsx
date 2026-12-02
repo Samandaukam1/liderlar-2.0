@@ -230,7 +230,7 @@ export function CornerVideoPlayer({
             <button
               type="button"
               onClick={expand}
-              aria-label="Videoni kattalashtirib, ovoz bilan ko'rish"
+              aria-label="Videoni kattalaştirib, ovoz bilan köriş"
               className="absolute inset-0 cursor-pointer rounded-[inherit] transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-liderlar-blue"
             />
           )}
@@ -239,7 +239,7 @@ export function CornerVideoPlayer({
             <button
               type="button"
               onClick={collapse}
-              aria-label="Orqaga qaytish"
+              aria-label="Orqaga qaytiş"
               className="absolute left-2 top-2 z-10 flex items-center gap-1.5 rounded-full bg-navy/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:bg-navy"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Orqaga
@@ -250,7 +250,7 @@ export function CornerVideoPlayer({
             <button
               type="button"
               onClick={dismiss}
-              aria-label="Videoni yopish"
+              aria-label="Videoni yopiş"
               className={cn(
                 "absolute z-10 flex items-center justify-center rounded-full bg-navy/70 text-white shadow-md backdrop-blur-md transition-colors hover:bg-navy",
                 expanded ? "right-2 top-2 h-9 w-9" : "-right-2 -top-2 h-7 w-7"

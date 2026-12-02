@@ -53,7 +53,7 @@ export async function ensureReferralCode(
 
   if (readError) {
     console.error("[referral] kod o'qilmadi:", readError.message);
-    return { ok: false, error: "Kodni o'qib bo'lmadi." };
+    return { ok: false, error: "Kodni öqib bölmadi." };
   }
   if (existing) return { ok: true, code: existing.code as string };
 
@@ -82,7 +82,7 @@ export async function ensureReferralCode(
      */
     if (error.code !== "23505") {
       console.error("[referral] kod yozilmadi:", error.message);
-      return { ok: false, error: "Kodni yaratib bo'lmadi." };
+      return { ok: false, error: "Kodni yaratib bölmadi." };
     }
 
     const { data: raced, error: racedError } = await admin
@@ -93,7 +93,7 @@ export async function ensureReferralCode(
 
     if (racedError) {
       console.error("[referral] kod qayta o'qilmadi:", racedError.message);
-      return { ok: false, error: "Kodni o'qib bo'lmadi." };
+      return { ok: false, error: "Kodni öqib bölmadi." };
     }
     if (raced) return { ok: true, code: raced.code as string };
     // Kod band edi — keyingi urinish boshqa tasodif bilan ketadi.
@@ -104,7 +104,7 @@ export async function ensureReferralCode(
    * jim qolish "kodsiz akkaunt" holatini tushunarsiz qilardi.
    */
   console.error("[referral] kod yaratilmadi, urinishlar tugadi:", { profileId });
-  return { ok: false, error: "Kodni yaratib bo'lmadi. Keyinroq urinib ko'ring." };
+  return { ok: false, error: "Kodni yaratib bölmadi. Keyinroq urinib köring." };
 }
 
 /* ========================================================================= *
@@ -141,7 +141,7 @@ export async function resolveReferralCode(input: string | null | undefined): Pro
 
   if (error) {
     console.error("[referral] kod yechilmadi:", error.message);
-    return { ok: false, error: "Kodni hozir tekshirib bo'lmadi.", unavailable: true };
+    return { ok: false, error: "Kodni hozir tekşirib bölmadi.", unavailable: true };
   }
 
   const ownerProfileId = (data as string | null) ?? null;

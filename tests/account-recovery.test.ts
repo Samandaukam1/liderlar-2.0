@@ -97,7 +97,7 @@ test("boshqa token mos kelmaydi va 'topilmadi' deyiladi (tafsilot oshkor qilinma
 test("parol: kamida 8, ko'pi bilan 72, ikki nusxa bir xil", () => {
   assert.match(checkNewPassword("qisqa", "qisqa") ?? "", /kamida 8/);
   assert.match(checkNewPassword("x".repeat(73), "x".repeat(73)) ?? "", /uzun/);
-  assert.match(checkNewPassword("        ", "        ") ?? "", /bo'sh/);
+  assert.match(checkNewPassword("        ", "        ") ?? "", /böş/);
   assert.match(checkNewPassword("Yaxshi-parol1", "Yaxshi-parol2") ?? "", /bir xil emas/);
   assert.equal(checkNewPassword("Yaxshi-parol1", "Yaxshi-parol1"), null);
 });

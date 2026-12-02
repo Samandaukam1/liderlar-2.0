@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   return {
     title: `Sertifikat ${code} — MEHR 365+`,
-    description: "MEHR 365+ sertifikatining haqiqiyligini tekshirish.",
+    description: "MEHR 365+ sertifikatining haqiqiyligini tekşiriş.",
     // Har bir sertifikat sahifasi qidiruvga tushmasligi kerak:
     // ular shaxsga oid va indekslash uchun mo'ljallanmagan.
     robots: { index: false, follow: false },
@@ -57,7 +57,7 @@ export default async function CertificatePage({ params }: Props) {
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <div className="mb-6 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">MEHR 365+</p>
-        <p className="mt-1 text-sm text-ink-soft">Sertifikat tekshiruvi</p>
+        <p className="mt-1 text-sm text-ink-soft">Sertifikat tekşiruvi</p>
       </div>
 
       <div className={`rounded-2xl border-2 p-6 text-center ${theme.wrap}`}>
@@ -77,7 +77,7 @@ export default async function CertificatePage({ params }: Props) {
 
         {result.state === "not_found" && (
           <p className="mt-2 text-sm text-slate-600">
-            Bu kod bo&apos;yicha sertifikat mavjud emas. Kodni qaytadan tekshiring.
+            Bu kod böyiça sertifikat mavjud emas. Kodni qaytadan tekşiring.
           </p>
         )}
       </div>
@@ -86,7 +86,7 @@ export default async function CertificatePage({ params }: Props) {
         <dl className="mt-6 divide-y divide-brand-soft rounded-2xl border border-brand-soft bg-paper">
           <Row label="Egasi" value={result.recipientName} />
           <Row label="Roli" value={result.roleLabel} />
-          <Row label="Ezgulik ishi" value={result.activityTitle} />
+          <Row label="Ezgulik işi" value={result.activityTitle} />
           <Row label="Hudud" value={result.regionName} />
           <Row
             label="Tadbir sanasi"
@@ -113,7 +113,7 @@ export default async function CertificatePage({ params }: Props) {
             href={`/mehr365/ezgulik/${result.activitySlug}`}
             className="text-sm font-semibold text-liderlar-blue hover:underline"
           >
-            Ezgulik ishi haqida batafsil →
+            Ezgulik işi haqida batafsil →
           </Link>
         </div>
       )}

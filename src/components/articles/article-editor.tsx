@@ -165,7 +165,7 @@ export function ArticleEditor({ article }: { article: ArticleDetail }) {
             />
           </Field>
 
-          <Field label="Kichik sarlavha (ixtiyoriy)">
+          <Field label="Kiçik sarlavha (ixtiyoriy)">
             <input
               type="text"
               value={subtitle}
@@ -184,7 +184,7 @@ export function ArticleEditor({ article }: { article: ArticleDetail }) {
               rows={2}
               maxLength={600}
               className={inputClass}
-              placeholder="Ro'yxatda ko'rinadigan qisqa matn"
+              placeholder="Röyxatda körinadigan qisqa matn"
             />
           </Field>
 
@@ -237,7 +237,7 @@ export function ArticleEditor({ article }: { article: ArticleDetail }) {
               onClick={save}
               className="rounded-md border border-brand-soft px-4 py-2 text-sm font-semibold text-ink transition hover:bg-ice/50 disabled:opacity-50"
             >
-              {pending ? "Saqlanmoqda…" : "Saqlash"}
+              {pending ? "Saqlanmoqda…" : "Saqlaş"}
             </button>
 
             <button
@@ -247,13 +247,13 @@ export function ArticleEditor({ article }: { article: ArticleDetail }) {
               className="inline-flex items-center gap-1.5 rounded-md bg-liderlar-blue px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-40"
             >
               <Send className="h-4 w-4" aria-hidden />
-              Tekshiruvga yuborish
+              Tekşiruvga yuboriş
             </button>
           </div>
 
           <p className="mt-2 text-[11px] text-ink-soft">
-            Yuborilgandan keyin maqola tahririyatga o&apos;tadi va siz uni
-            tahrirlay olmaysiz. Tahririyat tuzatish so&apos;rasa, maqola yana
+            Yuborilgandan keyin maqola tahririyatga ötadi va siz uni
+            tahrirlay olmaysiz. Tahririyat tuzatiş sörasa, maqola yana
             sizga qaytadi.
           </p>
         </>
@@ -297,10 +297,10 @@ function StateBanner({
       {reviewNote && <p className="mt-1 text-xs leading-relaxed">{reviewNote}</p>}
 
       {state === "submitted" && (
-        <p className="mt-1 text-xs">Tahririyat tez orada ko&apos;rib chiqadi.</p>
+        <p className="mt-1 text-xs">Tahririyat tez orada körib çiqadi.</p>
       )}
       {state === "approved" && (
-        <p className="mt-1 text-xs">Tasdiqlandi — nashr qilinishini kuting.</p>
+        <p className="mt-1 text-xs">Tasdiqlandi — naşr qilinişini kuting.</p>
       )}
     </div>
   );
@@ -371,7 +371,7 @@ function HeroBlock({
       dims = { width: bitmap.width, height: bitmap.height };
       bitmap.close();
     } catch {
-      setError("Rasmni o‘qib bo‘lmadi. JPG, PNG yoki WebP yuklang.");
+      setError("Rasmni öqib bölmadi. JPG, PNG yoki WebP yuklang.");
       return;
     }
     const check = checkHeroDimensions(dims.width, dims.height);
@@ -391,7 +391,7 @@ function HeroBlock({
 
     const saved = await uploadHero(article.id, uploaded.url, dims);
     if (!saved.ok) {
-      setError(saved.error ?? "Bannerni saqlab bo'lmadi.");
+      setError(saved.error ?? "Bannerni saqlab bölmadi.");
       return;
     }
     router.refresh();
@@ -424,7 +424,7 @@ function HeroBlock({
                 className="h-full w-full object-cover"
               />
             </span>
-            <figcaption className="mt-1 text-[11px] text-ink-soft">Maqola sahifasi (16:9 — chetlari qirqilishi mumkin)</figcaption>
+            <figcaption className="mt-1 text-[11px] text-ink-soft">Maqola sahifasi (16:9 — çetlari qirqilişi mumkin)</figcaption>
           </figure>
           <figure>
             <span
@@ -446,7 +446,7 @@ function HeroBlock({
       ) : (
         <p className="rounded-md border border-dashed border-brand-soft bg-paper px-3 py-6 text-center text-xs text-ink-soft">
           Banner rasmi yuklanmagan. U maqola tepasida va Liderlar Online
-          ro&apos;yxatida ko&apos;rinadi.
+          röyxatida körinadi.
         </p>
       )}
 
@@ -472,21 +472,21 @@ function HeroBlock({
         {progress
           ? PROGRESS_TEXT[progress.stage]
           : article.heroUrl
-            ? "Bannerni almashtirish"
-            : "Banner yuklash"}
+            ? "Bannerni almaştiriş"
+            : "Banner yuklaş"}
       </button>
 
       {article.heroUrl && (
         <label className="mt-2 block">
           <span className="mb-1 block text-[11px] font-semibold text-navy">
-            Rasm tavsifi (ko&apos;rish imkoni cheklangan o&apos;quvchilar uchun)
+            Rasm tavsifi (köriş imkoni çeklangan öquvçilar uçun)
           </span>
           <input
             type="text"
             value={heroAlt}
             onChange={(e) => onAltChange(e.target.value)}
             className={inputClass}
-            placeholder="Rasmda nima ko'rinadi"
+            placeholder="Rasmda nima körinadi"
           />
         </label>
       )}

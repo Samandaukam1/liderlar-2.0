@@ -24,7 +24,7 @@ import { BrandLogo } from "@/components/layout/brand-logo";
 import { cn } from "@/lib/utils";
 
 const MAIN_NAV = [
-  { label: "Bosh sahifa", href: "/" },
+  { label: "Boş sahifa", href: "/" },
   { label: "Liderlar", href: "/liderlar" },
   { label: "Reyting", href: "/reyting" },
   /*
@@ -51,7 +51,7 @@ const MEDIA_NAV: MenuEntry[] = [
   },
   {
     label: "Liderlar Online",
-    description: "Jurnal va maxsus nashrlar",
+    description: "Jurnal va maxsus naşrlar",
     href: "/jurnal",
     icon: BookOpenText,
   },
@@ -65,14 +65,14 @@ const MEDIA_NAV: MenuEntry[] = [
 
 const PLATFORM_NAV: MenuEntry[] = [
   {
-    label: "Yo'nalishlar",
-    description: "Faoliyat sohalari bo'yicha",
+    label: "Yönalişlar",
+    description: "Faoliyat sohalari böyiça",
     href: "/yonalishlar",
     icon: Compass,
   },
   {
     label: "TOP 100",
-    description: "Eng kuchli liderlar ro'yxati",
+    description: "Eng kuçli liderlar röyxati",
     href: "/top-100",
     icon: Medal,
   },
@@ -257,10 +257,10 @@ export function SiteHeader({ onlineEnabled = false }: { onlineEnabled?: boolean 
             <span className="hidden xl:inline">Jaxongir AI</span>
           </LinkButton>
           <LinkButton href={signedIn ? "/kabinet" : "/kirish"} variant="secondary" size="sm" className="px-4">
-            {signedIn ? "Kabinet" : "Kirish"}
+            {signedIn ? "Kabinet" : "Kiriş"}
           </LinkButton>
           <LinkButton href="/ariza" variant="primary" size="sm" className="px-4">
-            Ariza topshirish
+            Ariza topşiriş
           </LinkButton>
         </div>
       </div>

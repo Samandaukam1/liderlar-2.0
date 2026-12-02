@@ -15,13 +15,13 @@ import { getCornerVideoSettings } from "@/lib/data/corner-video-settings";
 
 const manrope = Manrope({
   variable: "--font-manrope",
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   display: "swap",
 });
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   weight: "variable",
   style: ["normal", "italic"],
   display: "swap",
@@ -46,32 +46,32 @@ export async function generateMetadata(): Promise<Metadata> {
   metadataBase: new URL(SITE_URL),
   icons: buildIconsMetadata(branding),
   title: {
-    default: `${SITE_NAME} — O‘zbekiston yetakchi yoshlari ensiklopediyasi`,
+    default: `${SITE_NAME} — Özbekiston yetakçi yoşlari ensiklopediyasi`,
     template: `%s — ${SITE_NAME}`,
   },
   description:
-    "Liderlar.uz — O‘zbekistonning faol, iqtidorli va yetakchi yoshlarini birlashtiruvchi raqamli ensiklopediya, reyting platformasi va media markaz.",
+    "Liderlar.uz — Özbekistonning faol, iqtidorli va yetakçi yoşlarini birlaştiruvçi raqamli ensiklopediya, reyting platformasi va media markaz.",
   keywords: [
     "Liderlar.uz",
-    "O'zbekiston yoshlari",
+    "Özbekiston yoşlari",
     "liderlar reytingi",
-    "yosh liderlar",
+    "yoş liderlar",
     "Liderlar Online",
   ],
   openGraph: {
     type: "website",
     locale: "uz_UZ",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — O‘zbekiston yetakchi yoshlari ensiklopediyasi`,
+    title: `${SITE_NAME} — Özbekiston yetakçi yoşlari ensiklopediyasi`,
     description:
-      "O‘zbekistonning faol, iqtidorli va yetakchi yoshlarini birlashtiruvchi raqamli ensiklopediya va media markaz.",
+      "Özbekistonning faol, iqtidorli va yetakçi yoşlarini birlaştiruvçi raqamli ensiklopediya va media markaz.",
     url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME}`,
     description:
-      "O‘zbekistonning faol, iqtidorli va yetakchi yoshlarini birlashtiruvchi raqamli ensiklopediya.",
+      "Özbekistonning faol, iqtidorli va yetakçi yoşlarini birlaştiruvçi raqamli ensiklopediya.",
   },
   robots: {
     index: true,

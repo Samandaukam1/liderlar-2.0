@@ -10,8 +10,8 @@ export type ReferralStatus = "applied" | "reviewing" | "published";
 
 export const REFERRAL_STATUS_LABEL: Record<ReferralStatus, string> = {
   applied: "Ariza yuborildi",
-  reviewing: "Tekshiruvda",
-  published: "Maqola chop etildi",
+  reviewing: "Tekşiruvda",
+  published: "Maqola çop etildi",
 };
 
 /** Promo-kod VIP kampaniyasi: har chop etilgan tavsiya +10 kun, ko'pi bilan 30. */

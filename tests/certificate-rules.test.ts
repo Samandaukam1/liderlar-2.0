@@ -77,7 +77,7 @@ test("'Tasdiqlangan' so'zi FAQAT verified da ishlatiladi", () => {
 });
 
 test("user_entered belgisi da'vo egasini aytadi", () => {
-  assert.match(TRUST_BADGE.user_entered, /Foydalanuvchi/);
+  assert.match(TRUST_BADGE.user_entered, /Foydalanuvçi/);
 });
 
 /* ------------------------------------------------------------------ *

@@ -155,7 +155,7 @@ export async function createArticle(
    * ko'rsatilmaydi (§55).
    */
   if (clean.length < 5) {
-    return { ok: false, error: "Sarlavha kamida 5 belgidan bo'lsin." };
+    return { ok: false, error: "Sarlavha kamida 5 belgidan bölsin." };
   }
 
   const admin = createAdminClient();
@@ -177,7 +177,7 @@ export async function createArticle(
 
   if (error) {
     console.error("[maqola] yaratilmadi:", error.message);
-    return { ok: false, error: "Maqolani yaratib bo'lmadi." };
+    return { ok: false, error: "Maqolani yaratib bölmadi." };
   }
 
   return { ok: true, id: data.id as string };
@@ -234,14 +234,14 @@ export async function saveArticle(
       ok: false,
       error:
         existing.state === "in_review" || existing.state === "submitted"
-          ? "Maqola tahririyatda — hozir tahrirlab bo'lmaydi."
-          : "Bu maqolani tahrirlab bo'lmaydi.",
+          ? "Maqola tahririyatda — hozir tahrirlab bölmaydi."
+          : "Bu maqolani tahrirlab bölmaydi.",
     };
   }
 
   const title = text(input.title, TITLE_MAX_LENGTH);
   if (title === null || title.length < 5) {
-    return { ok: false, error: "Sarlavha kamida 5 belgidan bo'lsin." };
+    return { ok: false, error: "Sarlavha kamida 5 belgidan bölsin." };
   }
 
   const admin = createAdminClient();
@@ -270,7 +270,7 @@ export async function saveArticle(
 
   if (error) {
     console.error("[maqola] saqlanmadi:", error.message);
-    return { ok: false, error: "Maqolani saqlab bo'lmadi." };
+    return { ok: false, error: "Maqolani saqlab bölmadi." };
   }
 
   await writeRevision(articleId, patch, resolved.owned.profileId, autosave);
@@ -354,7 +354,7 @@ export async function setArticleHero(
    * yoki yo'qolishi mumkin.
    */
   if (!isStoredHeroUrl(heroUrl)) {
-    return { ok: false, error: "Banner rasmi noto'g'ri." };
+    return { ok: false, error: "Banner rasmi notöğri." };
   }
 
   /*
@@ -390,7 +390,7 @@ export async function setArticleHero(
 
   if (error) {
     console.error("[maqola] banner saqlanmadi:", error.message);
-    return { ok: false, error: "Bannerni saqlab bo'lmadi." };
+    return { ok: false, error: "Bannerni saqlab bölmadi." };
   }
   if (!data) {
     return { ok: false, error: "Maqola topilmadi yoki hozir tahrirlanmaydi." };
@@ -417,7 +417,7 @@ export async function submitArticle(
   if (!article) return { ok: false, error: "Maqola topilmadi." };
 
   if (!authorCanSubmit(article.state)) {
-    return { ok: false, error: "Bu maqola allaqachon yuborilgan." };
+    return { ok: false, error: "Bu maqola allaqaçon yuborilgan." };
   }
 
   const check = checkSubmittable({
@@ -461,7 +461,7 @@ export async function submitArticle(
 
   if (error) {
     console.error("[maqola] yuborilmadi:", error.message);
-    return { ok: false, error: "Yuborib bo'lmadi." };
+    return { ok: false, error: "Yuborib bölmadi." };
   }
 
   /*
@@ -470,7 +470,7 @@ export async function submitArticle(
    * "yuborildi" deb qaytardi.
    */
   if (!submitted) {
-    return { ok: false, error: "Maqola holati o'zgargan. Sahifani yangilang." };
+    return { ok: false, error: "Maqola holati özgargan. Sahifani yangilang." };
   }
 
   await recordAudit("article.submitted", {
@@ -505,7 +505,7 @@ export async function setArticleProfileVisibility(
   articleId: string,
   visible: boolean,
 ): Promise<{ ok: boolean; error?: string }> {
-  if (typeof visible !== "boolean") return { ok: false, error: "Noto'g'ri qiymat." };
+  if (typeof visible !== "boolean") return { ok: false, error: "Notöğri qiymat." };
 
   const resolved = await resolveOwnCandidate();
   if (!resolved.ok) return { ok: false, error: resolved.error };
@@ -521,7 +521,7 @@ export async function setArticleProfileVisibility(
 
   if (error) {
     console.error("[maqola] profil ko'rinishi saqlanmadi:", error.message);
-    return { ok: false, error: "O'zgarishni saqlab bo'lmadi." };
+    return { ok: false, error: "Özgarişni saqlab bölmadi." };
   }
   /*
    * Topilmadi: yoki yo'q, yoki BOSHQA nomzodniki. Ikkisi bir xil

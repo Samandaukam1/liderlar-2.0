@@ -239,7 +239,7 @@ function Hero({
   const languages = (profile.languages ?? []).join(", ");
   const allCards: { key: string; icon: LucideIcon; value: string | null; label: string }[] = [
     { key: "edu", icon: GraduationCap, value: education, label: "Ta’lim" },
-    { key: "born", icon: CalendarDays, value: profile.birth_year_display, label: "Tug‘ilgan yili" },
+    { key: "born", icon: CalendarDays, value: profile.birth_year_display, label: "Tuğilgan yili" },
     { key: "lang", icon: Globe, value: languages, label: "Tillar" },
     { key: "place", icon: MapPin, value: place, label: "Hudud" },
   ];
@@ -479,7 +479,7 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
       key: "rank",
       tint: "lavender",
       icon: Trophy,
-      value: ranking.kind === "position" ? `#${ranking.value}` : <span className="au-stat__soft">{ranking.kind === "pending" ? "Hisoblanmoqda" : "Shakllanmoqda"}</span>,
+      value: ranking.kind === "position" ? `#${ranking.value}` : <span className="au-stat__soft">{ranking.kind === "pending" ? "Hisoblanmoqda" : "Şakllanmoqda"}</span>,
       label: (
         <>
           Umumiy reytingda
@@ -499,7 +499,7 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
       tint: "pink",
       icon: Eye,
       value: compact(profile.view_count),
-      label: "Profil ko‘rishlari",
+      label: "Profil körişlari",
     },
     ...(articles > 0
       ? [{ key: "articles", tint: "cyan", icon: FileText, value: formatNumber(articles), label: "Maqolalari" }]
@@ -513,7 +513,7 @@ function Stats({ profile, extras }: { profile: ThemeProfile; extras: ThemeExtras
   ];
 
   return (
-    <section className="au-stats" aria-label="Ko‘rsatkichlar">
+    <section className="au-stats" aria-label="Körsatkiçlar">
       <div className="au-wrap">
         <ul className="au-stats__row au-glass au-lens au-lens--wide" style={{ "--au-cols": items.length } as Vars}>
           {items.map(({ key, tint, icon: Icon, value, label }) => (
@@ -578,7 +578,7 @@ function Section({ section, index, next, scenes }: { section: Section; index: nu
         <Heading section={section} index={index} />
         <div className="au-sec__body">{section.body}</div>
         {guide && (
-          <ul className="au-guide" aria-label="Keyingi bo‘limlar">
+          <ul className="au-guide" aria-label="Keyingi bölimlar">
             {next.map((item, i) => (
               <li key={item.id}>
                 <a
@@ -636,8 +636,8 @@ function biography(profile: ThemeProfile): Section | null {
   return {
     id: "biografiya",
     kicker: "Biografiya",
-    title: "Hayot yo‘li",
-    meta: `${minutes} daqiqa o‘qish`,
+    title: "Hayot yöli",
+    meta: `${minutes} daqiqa öqiş`,
     layout: "split",
     body: (
       <div className="au-story" lang="uz">
@@ -646,7 +646,7 @@ function biography(profile: ThemeProfile): Section | null {
           /* To'liq matn yig'ilgan: sahifa havodor qoladi. Skriptsiz ishlaydi. */
           <details className="au-more">
             <summary className="au-btn au-btn--glass">
-              Batafsil o‘qish
+              Batafsil öqiş
               <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                 <path d="M2 7h10M8 3l4 4-4 4" />
               </svg>
@@ -684,7 +684,7 @@ function path(profile: ThemeProfile): Section | null {
   return {
     id: "yol",
     kicker: work.length > 0 && education.length > 0 ? "Ta’lim va faoliyat" : work.length > 0 ? "Faoliyat" : "Ta’lim",
-    title: work.length > 0 ? "Kasbiy yo‘l" : "Bilim yo‘li",
+    title: work.length > 0 ? "Kasbiy yöl" : "Bilim yöli",
     meta: `${all.length} ta yozuv`,
     layout: "split",
     body: (
@@ -828,7 +828,7 @@ function media(profile: ThemeProfile, extras: ThemeExtras | undefined): Section 
   return {
     id: "maqolalar",
     kicker: "Maqolalar va media",
-    title: "Nashrlar",
+    title: "Naşrlar",
     meta: `${cards.length} ta material`,
     // 1–2 ta material — sarlavha yonida; ko'p bo'lsa — keng qator.
     layout: cards.length <= 2 ? "split" : "stack",
@@ -868,8 +868,8 @@ function books(profile: ThemeProfile): Section | null {
     layout: "stack",
     body: (
       <div className="au-library">
-        {own.length > 0 && <Shelf label="Ijodiy ishlari" items={own} />}
-        {read.length > 0 && <Shelf label="O‘qigan kitoblari" items={read} />}
+        {own.length > 0 && <Shelf label="Ijodiy işlari" items={own} />}
+        {read.length > 0 && <Shelf label="Öqigan kitoblari" items={read} />}
         {manual.length > 0 && (
           <ul className="au-list au-glass">
             {manual.map((book) => (
@@ -968,7 +968,7 @@ function sayings(quotes: { id: string; text: string }[]): Section | null {
   return {
     id: "iqtiboslar",
     kicker: "Iqtiboslar",
-    title: "O‘z so‘zlari",
+    title: "Öz sözlari",
     layout: "split",
     body: (
       <ul className="au-sayings">
@@ -1012,7 +1012,7 @@ function Outro({ profile }: { profile: ThemeProfile }) {
           <div className="au-outro__end">
             {links.length > 0 && <Socials links={links} />}
             <Link href="/liderlar" className="au-btn au-btn--aurora">
-              Barcha liderlar
+              Barça liderlar
               <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                 <path d="M2 7h10M8 3l4 4-4 4" />
               </svg>

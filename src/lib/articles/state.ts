@@ -27,10 +27,10 @@ export type ArticleState = (typeof ARTICLE_STATES)[number];
 export const STATE_TEXT: Record<ArticleState, string> = {
   draft: "Qoralama",
   submitted: "Yuborilgan",
-  in_review: "Ko'rilmoqda",
-  changes_requested: "Tuzatish kerak",
+  in_review: "Körilmoqda",
+  changes_requested: "Tuzatiş kerak",
   approved: "Tasdiqlangan",
-  published: "Nashr qilindi",
+  published: "Naşr qilindi",
   rejected: "Rad etilgan",
   archived: "Arxivlangan",
 };
@@ -165,9 +165,9 @@ export interface ArticleDraft {
 export type SubmitProblem = "title" | "hero" | "content";
 
 export const SUBMIT_PROBLEM_TEXT: Record<SubmitProblem, string> = {
-  title: `Sarlavha kamida ${TITLE_MIN_LENGTH} belgidan bo'lsin.`,
-  hero: "Maqolaga banner rasmi yuklang — u ro'yxatda va maqola tepasida ko'rinadi.",
-  content: `Maqola matni kamida ${CONTENT_MIN_LENGTH} belgidan bo'lsin.`,
+  title: `Sarlavha kamida ${TITLE_MIN_LENGTH} belgidan bölsin.`,
+  hero: "Maqolaga banner rasmi yuklang — u röyxatda va maqola tepasida körinadi.",
+  content: `Maqola matni kamida ${CONTENT_MIN_LENGTH} belgidan bölsin.`,
 };
 
 /**

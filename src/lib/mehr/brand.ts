@@ -40,8 +40,8 @@ export const MEHR_GRADIENT =
 
 /** MEHR bo'limining ichki navigatsiyasi. */
 export const MEHR_NAV = [
-  { href: "/mehr365", label: "Bosh sahifa" },
-  { href: "/mehr365/ezgulik-ishlari", label: "Ezgulik ishlari" },
+  { href: "/mehr365", label: "Boş sahifa" },
+  { href: "/mehr365/ezgulik-ishlari", label: "Ezgulik işlari" },
   { href: "/mehr365/volontyorlar", label: "Volontyorlar" },
   { href: "/mehr365/reyting", label: "Reyting" },
   { href: "/mehr365/haqida", label: "MEHR haqida" },
@@ -54,11 +54,11 @@ export const MEHR_NAV = [
  * foydalanuvchi ularni boshqa-boshqa narsa deb o'ylaydi.
  */
 export const MEHR_TERMS = {
-  participant: "Ishtirokchi",
-  coOrganizer: "Hamtashkilotchi",
-  organizer: "Tashkilotchi",
-  activity: "Ezgulik ishi",
-  activities: "Ezgulik ishlari",
+  participant: "Iştirokçi",
+  coOrganizer: "Hamtaşkilotçi",
+  organizer: "Taşkilotçi",
+  activity: "Ezgulik işi",
+  activities: "Ezgulik işlari",
   volunteer: "Volontyor",
   points: "Ball",
   certificate: "Sertifikat",

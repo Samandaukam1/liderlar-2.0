@@ -62,27 +62,27 @@ export default async function HomePage() {
           <div className="animate-fade-in">
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-border-soft bg-paper/80 px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-liderlar-blue shadow-sm backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              O&apos;zbekiston yetakchilari platformasi
+              Özbekiston yetakçilari platformasi
             </span>
 
             <p className="font-display text-4xl font-medium italic leading-none text-navy sm:text-5xl lg:text-6xl">
-              Yangi avlodni kashf eting,
+              Yangi avlodni kaşf eting,
             </p>
             <h1 className="mx-auto mt-1 max-w-5xl text-balance text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] text-navy sm:text-5xl lg:text-7xl">
-              {heroTitle ?? "O'zbekiston kelajagini yaratayotgan liderlar"}
+              {heroTitle ?? "Özbekiston kelajagini yaratayotgan liderlar"}
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-balance text-sm leading-7 text-ink-soft sm:text-base">
               {heroSubtitle ??
-                "Faol, iqtidorli va yetakchi yoshlarning tekshirilgan profillari, shaffof reytingi va ilhomlantiruvchi hikoyalari bir makonda."}
+                "Faol, iqtidorli va yetakçi yoşlarning tekşirilgan profillari, şaffof reytingi va ilhomlantiruvçi hikoyalari bir makonda."}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <LinkButton href="/liderlar" size="lg" className="group px-7">
-                Liderlarni kashf etish
+                Liderlarni kaşf etiş
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
               </LinkButton>
               <LinkButton href="/ariza" size="lg" variant="ghost" className="px-6">
-                Ariza topshirish
+                Ariza topşiriş
               </LinkButton>
             </div>
 
@@ -93,7 +93,7 @@ export default async function HomePage() {
               </span>
               <span className="flex items-center gap-1.5 font-medium">
                 <Compass className="h-4 w-4 text-liderlar-blue" aria-hidden />
-                Ochiq va izohlanadigan reyting
+                Oçiq va izohlanadigan reyting
               </span>
             </div>
           </div>
@@ -107,13 +107,13 @@ export default async function HomePage() {
           {[
             {
               icon: ShieldCheck,
-              title: "Tekshirilgan profillar",
-              text: "Har bir lider haqidagi ma'lumot ishonchli manbalar asosida tasdiqlanadi.",
+              title: "Tekşirilgan profillar",
+              text: "Har bir lider haqidagi ma'lumot işonçli manbalar asosida tasdiqlanadi.",
             },
             {
               icon: Trophy,
-              title: "Shaffof reyting",
-              text: "Yutuq, faollik va liderlik ko'rsatkichlari yagona mezonda baholanadi.",
+              title: "Şaffof reyting",
+              text: "Yutuq, faollik va liderlik körsatkiçlari yagona mezonda baholanadi.",
             },
             {
               icon: BookOpenText,
@@ -148,8 +148,8 @@ export default async function HomePage() {
             <>
               <StatCard value={stats.candidates} label="Tasdiqlangan liderlar" icon={<Users className="h-5 w-5" />} gradientClassName="bg-gradient-blue" />
               <StatCard value={stats.regions} label="Qamrab olingan hududlar" icon={<MapPin className="h-5 w-5" />} gradientClassName="bg-gradient-peach" />
-              <StatCard value={stats.directions} label="Faoliyat yo'nalishlari" icon={<Compass className="h-5 w-5" />} gradientClassName="bg-gradient-violet" />
-              <StatCard value={stats.podcasts} label="O'tkazilgan podcastlar" icon={<Radio className="h-5 w-5" />} gradientClassName="bg-gradient-mint" />
+              <StatCard value={stats.directions} label="Faoliyat yönalişlari" icon={<Compass className="h-5 w-5" />} gradientClassName="bg-gradient-violet" />
+              <StatCard value={stats.podcasts} label="Ötkazilgan podcastlar" icon={<Radio className="h-5 w-5" />} gradientClassName="bg-gradient-mint" />
             </>
           )}
         </div>
@@ -160,15 +160,15 @@ export default async function HomePage() {
         <SectionHeader
           eyebrow="Reyting"
           title="Eng yuqori reytingdagi liderlar"
-          description="Umumiy reyting yutuqlar, oylik faollik va faol liderlik ko'rsatkichlari asosida shakllanadi."
+          description="Umumiy reyting yutuqlar, oylik faollik va faol liderlik körsatkiçlari asosida şakllanadi."
           action="To'liq reytingni ko'rish"
           actionHref="/reyting"
           className="mb-8"
         />
         {top.length === 0 ? (
           <EmptyState
-            title="Hozircha reyting ma'lumotlari yo'q"
-            description="Supabase migratsiyalari qo'llanilgach va nomzodlar qo'shilgach, bu yerda eng yuqori reytingdagi liderlar ko'rinadi."
+            title="Hozirça reyting ma'lumotlari yöq"
+            description="Supabase migratsiyalari qöllanilgaç va nomzodlar qöşilgaç, bu yerda eng yuqori reytingdagi liderlar körinadi."
           />
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -183,14 +183,14 @@ export default async function HomePage() {
       <section className="bg-sand/35 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
-            eyebrow="Yangi qo'shilganlar"
-            title="Shu oyning faol va yangi liderlari"
+            eyebrow="Yangi qöşilganlar"
+            title="Şu oyning faol va yangi liderlari"
             action="Barcha liderlar"
             actionHref="/liderlar"
             className="mb-8"
           />
           {recent.length === 0 ? (
-            <EmptyState title="Hozircha yangi liderlar yo'q" />
+            <EmptyState title="Hozirça yangi liderlar yöq" />
           ) : (
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {recent.map((c) => (
@@ -204,7 +204,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- DIRECTIONS */}
       {directions.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-          <SectionHeader eyebrow="Yo'nalishlar" title="Faoliyat yo'nalishlari bo'yicha" action="Barchasi" actionHref="/yonalishlar" className="mb-8" />
+          <SectionHeader eyebrow="Yönalişlar" title="Faoliyat yönalişlari böyiça" action="Barchasi" actionHref="/yonalishlar" className="mb-8" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {directions.slice(0, 8).map((d) => (
               <Link
@@ -228,9 +228,9 @@ export default async function HomePage() {
       <section className="bg-linen/70 py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <div>
-            <SectionHeader eyebrow="Media" title="Yaqinlashayotgan podcast" action="Barcha podcastlar" actionHref="/podcastlar" className="mb-6" />
+            <SectionHeader eyebrow="Media" title="Yaqinlaşayotgan podcast" action="Barcha podcastlar" actionHref="/podcastlar" className="mb-6" />
             {podcasts.length === 0 ? (
-              <EmptyState title="Yaqin orada podcast rejalashtirilmagan" />
+              <EmptyState title="Yaqin orada podcast rejalaştirilmagan" />
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {podcasts.slice(0, 2).map((p) => (
@@ -240,13 +240,13 @@ export default async function HomePage() {
             )}
           </div>
           <div>
-            <SectionHeader eyebrow="Nashr" title="Liderlar Online — so'nggi son" action="Jurnal arxivi" actionHref="/jurnal" className="mb-6" />
+            <SectionHeader eyebrow="Naşr" title="Liderlar Online — sönggi son" action="Jurnal arxivi" actionHref="/jurnal" className="mb-6" />
             {journal ? (
               <div className="mx-auto max-w-xs">
                 <JournalCard journal={journal} />
               </div>
             ) : (
-              <EmptyState title="Hozircha nashr etilgan son yo'q" />
+              <EmptyState title="Hozirça naşr etilgan son yöq" />
             )}
           </div>
         </div>
@@ -255,7 +255,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- ARTICLES */}
       {articles.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-          <SectionHeader eyebrow="Ensiklopediya" title="Mashhur biografik maqolalar" className="mb-8" />
+          <SectionHeader eyebrow="Ensiklopediya" title="Maşhur biografik maqolalar" className="mb-8" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {articles.map((a) => (
               <ArticleCard key={a.id} article={a} />
@@ -275,7 +275,7 @@ export default async function HomePage() {
             className="mb-8 [&_h2]:text-white [&_p]:text-white/70 [&_a]:text-cyan-light"
           />
           {quotes.length === 0 ? (
-            <EmptyState title="Hozircha iqtiboslar yo'q" className="border-white/15 bg-white/5" />
+            <EmptyState title="Hozirça iqtiboslar yöq" className="border-white/15 bg-white/5" />
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {quotes.map((q) => (
@@ -293,15 +293,15 @@ export default async function HomePage() {
           <div className="absolute -right-4 -top-16 h-44 w-44 rounded-full border border-white/10" aria-hidden />
           <div>
             <h2 className="font-display text-3xl font-semibold leading-none sm:text-4xl">
-              Siz ham O&apos;zbekiston kelajagini yaratayotgan yoshlar qatorida bo&apos;lishni xohlaysizmi?
+              Siz ham Özbekiston kelajagini yaratayotgan yoşlar qatorida bölişni xohlaysizmi?
             </h2>
             <p className="mt-3 text-white/85">
-              Ensiklopediyaga qo&apos;shiling, o&apos;z yutuqlaringizni ko&apos;rsating va reytingda o&apos;rningizni egallang.
+              Ensiklopediyaga qöşiling, öz yutuqlaringizni körsating va reytingda örningizni egallang.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:items-end">
             <LinkButton href="/ariza" variant="secondary" size="lg" className="w-full sm:w-auto">
-              Ariza topshirish
+              Ariza topşiriş
             </LinkButton>
             <LinkButton href="/loyiha-haqida" variant="ghost" size="lg" className="w-full text-white hover:bg-white/10 sm:w-auto">
               Loyiha haqida batafsil

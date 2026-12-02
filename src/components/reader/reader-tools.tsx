@@ -99,8 +99,8 @@ export function ReaderTools({
       type="button"
       onClick={() => change(-1)}
       disabled={size === "sm"}
-      aria-label="Matnni kichraytirish"
-      title="Matnni kichraytirish"
+      aria-label="Matnni kiçraytiriş"
+      title="Matnni kiçraytiriş"
       className={`${button} text-[0.82rem]`}
     >
       A<span className="text-[0.62rem]">−</span>
@@ -112,8 +112,8 @@ export function ReaderTools({
       type="button"
       onClick={() => change(1)}
       disabled={size === "lg"}
-      aria-label="Matnni kattalashtirish"
-      title="Matnni kattalashtirish"
+      aria-label="Matnni kattalaştiriş"
+      title="Matnni kattalaştiriş"
       className={`${button} text-[1.05rem]`}
     >
       A<span className="text-[0.7rem]">+</span>
@@ -123,7 +123,7 @@ export function ReaderTools({
   return (
     <div className={stack}>
       {/* Ustunda "katta" tepada, qatorda "kichik" chapda — har ikkisida tabiiy tartib. */}
-      <div role="group" aria-label="Matn o'lchami" className={stack}>
+      <div role="group" aria-label="Matn ölçami" className={stack}>
         {vertical ? [larger, smaller] : [smaller, larger]}
       </div>
 
@@ -131,8 +131,8 @@ export function ReaderTools({
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          aria-label="Sahifa boshiga"
-          title="Sahifa boshiga"
+          aria-label="Sahifa boşiga"
+          title="Sahifa boşiga"
           tabIndex={showTop ? 0 : -1}
           className={`${button} mt-2 transition-opacity ${showTop ? "opacity-100" : "pointer-events-none opacity-0"}`}
         >

@@ -11,7 +11,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 export const metadata: Metadata = {
   title: "Liderlar katalogi",
   description:
-    "O'zbekistonning faol, iqtidorli va yetakchi yoshlari katalogi. Hudud, yo'nalish va reyting bo'yicha qidiring.",
+    "Özbekistonning faol, iqtidorli va yetakçi yoşlari katalogi. Hudud, yönaliş va reyting böyiça qidiring.",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -65,7 +65,7 @@ export default async function LiderlarPage({
       <Breadcrumbs items={[{ label: "Liderlar" }]} />
       <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Liderlar katalogi</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        O&apos;zbekistonning faol, iqtidorli va yetakchi yoshlari — hudud, yo&apos;nalish va reyting bo&apos;yicha qidiring.
+        Özbekistonning faol, iqtidorli va yetakçi yoşlari — hudud, yönaliş va reyting böyiça qidiring.
       </p>
 
       <div className="mt-8">
@@ -78,8 +78,8 @@ export default async function LiderlarPage({
 
         {items.length === 0 ? (
           <EmptyState
-            title="Hech narsa topilmadi"
-            description="Filtrlarni o'zgartirib ko'ring yoki Supabase ma'lumotlar bazasi hali to'ldirilmagan bo'lishi mumkin."
+            title="Heç narsa topilmadi"
+            description="Filtrlarni özgartirib köring yoki Supabase ma'lumotlar bazasi hali töldirilmagan bölişi mumkin."
           />
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">

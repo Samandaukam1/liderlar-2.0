@@ -66,7 +66,7 @@ export function ReaderShare({
   return (
     <div className={vertical ? "flex flex-col items-center gap-2" : "flex flex-wrap items-center gap-2"}>
       {canNativeShare && (
-        <button type="button" onClick={nativeShare} aria-label="Ulashish" title="Ulashish" className={button}>
+        <button type="button" onClick={nativeShare} aria-label="Ulaşiş" title="Ulaşiş" className={button}>
           <Share2 className="h-4 w-4" aria-hidden />
         </button>
       )}
@@ -76,7 +76,7 @@ export function ReaderShare({
           href={network.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${network.label}da ulashish`}
+          aria-label={`${network.label}da ulaşiş`}
           title={network.label}
           className={button}
         >
@@ -86,8 +86,8 @@ export function ReaderShare({
       <button
         type="button"
         onClick={copy}
-        aria-label="Havolani nusxalash"
-        title={copied ? "Nusxalandi" : "Havolani nusxalash"}
+        aria-label="Havolani nusxalaş"
+        title={copied ? "Nusxalandi" : "Havolani nusxalaş"}
         className={`${button} ${copied ? "border-emerald-300 text-emerald-600" : ""}`}
       >
         {copied ? <Check className="h-4 w-4" aria-hidden /> : <Link2 className="h-4 w-4" aria-hidden />}

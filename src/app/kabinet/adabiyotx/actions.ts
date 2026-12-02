@@ -47,8 +47,8 @@ export async function createAdabiyotXLink(): Promise<AdabiyotXLinkIssue> {
     return {
       ok: false,
       error: /relation|does not exist|schema cache/i.test(error.message)
-        ? "Bog‘lash hali sozlanmagan (baza migratsiyasi qo‘llanmagan)."
-        : "Kod yaratilmadi. Qaytadan urinib ko‘ring.",
+        ? "Boğlaş hali sozlanmagan (baza migratsiyasi qöllanmagan)."
+        : "Kod yaratilmadi. Qaytadan urinib köring.",
     };
   }
 
@@ -98,8 +98,8 @@ export async function unlinkAdabiyotX(): Promise<AdabiyotXActionResult> {
     // Admin API yetib bormasa ham a'zo uza olishi kerak: bog'lanish bu yerda o'chiriladi.
     const admin = createAdminClient();
     const { error } = await admin.from("adabiyotx_account_links").delete().eq("user_id", user.id);
-    if (error) return { ok: false, error: "Uzib bo‘lmadi. Qaytadan urinib ko‘ring." };
-    return { ok: true, message: "AdabiyotX hisobi uzildi. Ilovada ham yangilanishi bir necha daqiqa olishi mumkin." };
+    if (error) return { ok: false, error: "Uzib bölmadi. Qaytadan urinib köring." };
+    return { ok: true, message: "AdabiyotX hisobi uzildi. Ilovada ham yangilanişi bir neça daqiqa olişi mumkin." };
   }
   return { ok: true, message: "AdabiyotX hisobi uzildi." };
 }
@@ -114,10 +114,10 @@ export async function refreshAdabiyotXLibrary(): Promise<AdabiyotXActionResult> 
 
   const result = await adminApi("/api/public/adabiyotx/refresh", { liderlar_user_id: user.id });
   if (!result.ok) {
-    const message = typeof result.payload?.error === "string" ? result.payload.error : "AdabiyotX bilan bog‘lanib bo‘lmadi.";
+    const message = typeof result.payload?.error === "string" ? result.payload.error : "AdabiyotX bilan boğlanib bölmadi.";
     return { ok: false, error: message };
   }
   const works = Number(result.payload?.works ?? 0);
   const reads = Number(result.payload?.reads ?? 0);
-  return { ok: true, message: `Yangilandi: ${works} ta yozgan, ${reads} ta o‘qigan kitob.` };
+  return { ok: true, message: `Yangilandi: ${works} ta yozgan, ${reads} ta öqigan kitob.` };
 }

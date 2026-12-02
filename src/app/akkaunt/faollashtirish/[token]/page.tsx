@@ -10,7 +10,7 @@ import { ActivationForm } from "./activation-form";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Akkauntni faollashtirish",
+  title: "Akkauntni faollaştiriş",
   /*
    * Havola tokenni o'z ichiga oladi — bu sahifa qidiruvga
    * tushmasligi va referrer orqali tarqamasligi kerak.
@@ -63,7 +63,7 @@ export default async function ActivationPage({ params }: Props) {
       <div className="rounded-2xl border border-brand-soft bg-paper p-8 shadow-card">
         <div className="flex items-center gap-2 text-liderlar-blue">
           <ShieldCheck className="h-5 w-5" aria-hidden />
-          <span className="text-xs font-bold uppercase tracking-wide">Akkauntni faollashtirish</span>
+          <span className="text-xs font-bold uppercase tracking-wide">Akkauntni faollaştiriş</span>
         </div>
 
         <div className="mt-5 flex items-center gap-4">
@@ -99,16 +99,16 @@ export default async function ActivationPage({ params }: Props) {
         </div>
 
         <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-          Siz Liderlar.uz ensiklopediyasidagi profilingiz uchun shaxsiy akkauntni
-          faollashtirmoqdasiz. Parolni <strong>o&apos;zingiz</strong> tanlaysiz va u{" "}
-          <strong>faqat sizda</strong> qoladi — Liderlar administratorlari uni ko&apos;ra
+          Siz Liderlar.uz ensiklopediyasidagi profilingiz uçun şaxsiy akkauntni
+          faollaştirmoqdasiz. Parolni <strong>özingiz</strong> tanlaysiz va u{" "}
+          <strong>faqat sizda</strong> qoladi — Liderlar administratorlari uni köra
           olmaydi.
         </p>
 
         <ul className="mt-3 space-y-1 text-xs text-ink-soft">
-          <li>• Yangi nomzod sahifasi yaratilmaydi — mavjud profilingiz o&apos;zgarmaydi.</li>
-          <li>• Telegramni keyinroq, kabinetdan ulashingiz mumkin.</li>
-          <li>• MEHR 365+ imkoniyatlari bosqichma-bosqich ochiladi.</li>
+          <li>• Yangi nomzod sahifasi yaratilmaydi — mavjud profilingiz özgarmaydi.</li>
+          <li>• Telegramni keyinroq, kabinetdan ulaşingiz mumkin.</li>
+          <li>• MEHR 365+ imkoniyatlari bosqiçma-bosqiç oçiladi.</li>
         </ul>
 
         <div className="mt-6">
@@ -128,7 +128,7 @@ function Failure({ message }: { message: string }) {
     <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
       <div className="rounded-2xl border border-amber-300 bg-amber-50 p-8 text-center">
         <AlertCircle className="mx-auto h-10 w-10 text-amber-600" aria-hidden />
-        <h1 className="mt-3 font-display text-xl font-bold text-navy">Havola ishlamadi</h1>
+        <h1 className="mt-3 font-display text-xl font-bold text-navy">Havola işlamadi</h1>
         <p className="mt-2 text-sm text-ink-soft">{message}</p>
 
         <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -136,13 +136,13 @@ function Failure({ message }: { message: string }) {
             href="/kirish"
             className="rounded-md bg-liderlar-blue px-4 py-2 text-sm font-semibold text-white"
           >
-            Kirish
+            Kiriş
           </Link>
           <Link
             href="/"
             className="rounded-md border border-brand-soft px-4 py-2 text-sm font-semibold text-navy"
           >
-            Bosh sahifa
+            Boş sahifa
           </Link>
         </div>
       </div>

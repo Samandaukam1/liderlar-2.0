@@ -45,11 +45,11 @@ export type UsernameProblem =
 
 export const USERNAME_PROBLEM_TEXT: Record<UsernameProblem, string> = {
   empty: "Login yozing.",
-  too_short: `Login kamida ${USERNAME_MIN_LENGTH} belgidan bo'lsin.`,
-  too_long: `Login ${USERNAME_MAX_LENGTH} belgidan oshmasin.`,
+  too_short: `Login kamida ${USERNAME_MIN_LENGTH} belgidan bölsin.`,
+  too_long: `Login ${USERNAME_MAX_LENGTH} belgidan oşmasin.`,
   shape:
-    "Loginda faqat lotin harflari, raqamlar, _ va . bo'lsin. Bo'shliq va boshqa belgi bo'lmaydi.",
-  reserved: "Bu login band. Boshqa login tanlang.",
+    "Loginda faqat lotin harflari, raqamlar, _ va . bölsin. Böşliq va boşqa belgi bölmaydi.",
+  reserved: "Bu login band. Boşqa login tanlang.",
 };
 
 export interface UsernameCheck {

@@ -65,22 +65,22 @@ export interface MemberMehrData {
 
 export const MEHR_CATEGORY_LABEL: Readonly<Record<string, string>> = {
   ijtimoiy_tasir: "Ijtimoiy ta'sir",
-  yetakchilik: "Yetakchilik",
+  yetakchilik: "Yetakçilik",
   intellektual: "Intellektual faoliyat",
   yutuqlar: "Yutuqlar",
   jamiyatga_hissa: "Jamiyatga hissa",
 };
 
 export const MEHR_ROLE_LABEL: Readonly<Record<string, string>> = {
-  participant: "Ishtirokchi",
-  co_organizer: "Hamkor tashkilotchi",
-  organizer: "Tashkilotchi",
+  participant: "Iştirokçi",
+  co_organizer: "Hamkor taşkilotçi",
+  organizer: "Taşkilotçi",
 };
 
 export const MEHR_STATUS_LABEL: Readonly<Record<string, string>> = {
   draft: "Qoralama",
-  submitted: "Tekshiruvda",
-  changes_requested: "Tuzatish so'ralgan",
+  submitted: "Tekşiruvda",
+  changes_requested: "Tuzatiş söralgan",
   approved: "Tasdiqlangan",
   rejected: "Rad etilgan",
 };

@@ -95,7 +95,7 @@ export default async function JournalIssuePage({ params }: { params: Promise<{ s
                 rel="noopener noreferrer"
               >
                 <Download className="h-4 w-4" aria-hidden />
-                PDF yuklab olish
+                PDF yuklab oliş
               </LinkButton>
             )}
 
@@ -111,7 +111,7 @@ export default async function JournalIssuePage({ params }: { params: Promise<{ s
 
       {journalArticles.length > 0 && (
         <div className="mt-12">
-          <h2 className="font-display text-xl font-bold text-navy">Ushbu sondagi maqolalar</h2>
+          <h2 className="font-display text-xl font-bold text-navy">Uşbu sondagi maqolalar</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {journalArticles
               .sort((a, b) => a.sort_order - b.sort_order)

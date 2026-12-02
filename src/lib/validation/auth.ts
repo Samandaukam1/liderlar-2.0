@@ -15,15 +15,15 @@ import { z } from "zod";
  */
 export const loginSchema = z.object({
   identifier: z.string().trim().min(3, "Login yoki emailni kiriting"),
-  password: z.string().min(6, "Parol kamida 6 belgidan iborat bo'lishi kerak"),
+  password: z.string().min(6, "Parol kamida 6 belgidan iborat bölişi kerak"),
 });
 export type LoginInput = z.infer<typeof loginSchema>;
 
 export const signupSchema = z
   .object({
-    fullName: z.string().trim().min(3, "To'liq ism-familiyangizni kiriting").max(160),
-    email: z.string().trim().email("Email manzilini to'g'ri kiriting"),
-    password: z.string().min(6, "Parol kamida 6 belgidan iborat bo'lishi kerak"),
+    fullName: z.string().trim().min(3, "Töliq ism-familiyangizni kiriting").max(160),
+    email: z.string().trim().email("Email manzilini töğri kiriting"),
+    password: z.string().min(6, "Parol kamida 6 belgidan iborat bölişi kerak"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {

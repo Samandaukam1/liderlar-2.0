@@ -19,33 +19,33 @@ export function ProfileStatsPanel({ stats }: { stats: ProfileStats }) {
     <section className="rounded-xl border border-brand-soft bg-paper p-6 shadow-card">
       <div className="flex items-center gap-2">
         <TrendingUp className="h-5 w-5 text-liderlar-blue" aria-hidden />
-        <h2 className="font-display text-lg font-bold text-navy">Profil ko&apos;rsatkichlari</h2>
+        <h2 className="font-display text-lg font-bold text-navy">Profil körsatkiçlari</h2>
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
           icon={Eye}
-          label="Jami ko'rishlar"
+          label="Jami körişlar"
           value={stats.totalViews.toLocaleString("uz-UZ")}
         />
         <Stat
           icon={Eye}
-          label="Shu oy"
+          label="Şu oy"
           value={stats.monthViews.toLocaleString("uz-UZ")}
         />
         <Stat
           icon={TrendingUp}
-          label="Ko'rishlardan ball"
+          label="Körişlardan ball"
           value={stats.viewPointsEnabled ? stats.viewPoints.toLocaleString("uz-UZ") : "—"}
           hint={
             stats.viewPointsEnabled
-              ? `${stats.viewsPerPoint} ko'rish = 1 ball`
-              : "hozircha hisobga olinmaydi"
+              ? `${stats.viewsPerPoint} köriş = 1 ball`
+              : "hozirça hisobga olinmaydi"
           }
         />
         <Stat
           icon={Trophy}
-          label="Reytingdagi o'rin"
+          label="Reytingdagi örin"
           /*
            * O'rin YO'Q bo'lsa "—" ko'rsatiladi, nol emas.
            * "0-o'rin" degan narsa yo'q va u chalg'itardi.
@@ -61,8 +61,8 @@ export function ProfileStatsPanel({ stats }: { stats: ProfileStats }) {
       </div>
 
       <p className="mt-3 text-xs text-ink-soft">
-        Ko&apos;rishlar kuniga bir marta hisoblanadi: sahifani qayta yuklash yangi
-        ko&apos;rish bermaydi. O&apos;z sahifangizni ochganingiz ham hisobga
+        Körişlar kuniga bir marta hisoblanadi: sahifani qayta yuklaş yangi
+        köriş bermaydi. Öz sahifangizni oçganingiz ham hisobga
         olinmaydi.
       </p>
     </section>

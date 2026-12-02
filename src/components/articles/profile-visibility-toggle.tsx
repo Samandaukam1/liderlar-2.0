@@ -35,7 +35,7 @@ export function ProfileVisibilityToggle({
       const result = await setProfileVisibility(articleId, next);
       if (!result.ok) {
         setVisible(!next);
-        setError(result.error ?? "Saqlab bo'lmadi.");
+        setError(result.error ?? "Saqlab bölmadi.");
       }
     });
   }
@@ -43,7 +43,7 @@ export function ProfileVisibilityToggle({
   if (!published) {
     return (
       <p className="text-[11px] text-ink-soft">
-        Nashr qilingandan keyin profilingizda avtomatik ko&apos;rinadi.
+        Naşr qilingandan keyin profilingizda avtomatik körinadi.
       </p>
     );
   }
@@ -63,10 +63,10 @@ export function ProfileVisibilityToggle({
         }`}
       >
         {visible ? <Eye className="h-3.5 w-3.5" aria-hidden /> : <EyeOff className="h-3.5 w-3.5" aria-hidden />}
-        {visible ? "Profilda ko'rinadi" : "Profilda yashirilgan"}
+        {visible ? "Profilda körinadi" : "Profilda yaşirilgan"}
       </button>
       <span className="text-[11px] text-ink-soft">
-        {visible ? "Bosing — profildan yashirish" : "Bosing — profilda ko'rsatish"}
+        {visible ? "Bosing — profildan yaşiriş" : "Bosing — profilda körsatiş"}
       </span>
       {error && <span className="w-full text-[11px] font-semibold text-rose-600">{error}</span>}
     </div>

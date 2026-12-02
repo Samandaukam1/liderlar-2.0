@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description:
       activity.purpose?.slice(0, 160) ??
       activity.description?.slice(0, 160) ??
-      "Tasdiqlangan ezgulik ishi.",
+      "Tasdiqlangan ezgulik işi.",
     alternates: { canonical: `/mehr365/ezgulik-ishlari/${activity.slug ?? activity.id}` },
     openGraph: {
       title: activity.title,
@@ -58,7 +58,7 @@ export default async function ActivityDetailPage({ params }: Props) {
         className="text-sm font-semibold"
         style={{ color: MEHR_COLORS.blue }}
       >
-        ← Ezgulik ishlari
+        ← Ezgulik işlari
       </Link>
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -105,7 +105,7 @@ export default async function ActivityDetailPage({ params }: Props) {
         )}
         <span className="inline-flex items-center gap-1.5">
           <Users className="h-4 w-4" aria-hidden />
-          {activity.participantCount} ishtirokchi
+          {activity.participantCount} iştirokçi
         </span>
         {activity.beneficiaryCount !== null && activity.beneficiaryCount > 0 && (
           <span className="inline-flex items-center gap-1.5">
@@ -171,7 +171,7 @@ export default async function ActivityDetailPage({ params }: Props) {
       {/* ---------- ODAMLAR ---------- */}
       <section className="mt-12">
         <h2 className="font-display text-xl font-bold" style={{ color: MEHR_COLORS.ink }}>
-          Tashkilotchi va ishtirokchilar
+          Taşkilotçi va iştirokçilar
         </h2>
 
         <div className="mt-4 flex flex-wrap gap-2">

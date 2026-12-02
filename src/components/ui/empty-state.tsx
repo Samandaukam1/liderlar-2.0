@@ -34,7 +34,7 @@ export function EmptyState({
 
 export function ErrorState({
   title = "Nimadir xato ketdi",
-  description = "Ma'lumotlarni yuklab bo'lmadi. Birozdan so'ng qayta urinib ko'ring.",
+  description = "Ma'lumotlarni yuklab bölmadi. Birozdan söng qayta urinib köring.",
   action,
   className,
 }: {

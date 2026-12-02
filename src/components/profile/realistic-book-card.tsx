@@ -155,7 +155,7 @@ export function RealisticBookCard({
   if (!href) {
     return (
       <article
-        aria-label={`${book.title}. Tashqi havola mavjud emas`}
+        aria-label={`${book.title}. Taşqi havola mavjud emas`}
         className="flex h-full w-full flex-col opacity-90"
       >
         <BookBody book={book} priority={priority} />
@@ -172,12 +172,12 @@ export function RealisticBookCard({
     // fall back to the web page when it is not installed.
     <a
       href={href}
-      aria-label={`${book.title} — AdabiyotX’da o‘qish`}
+      aria-label={`${book.title} — AdabiyotX’da öqiş`}
       className="book3d-link flex h-full w-full flex-col rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-liderlar-blue focus-visible:ring-offset-4 focus-visible:ring-offset-ice"
     >
       <BookBody book={book} priority={priority} />
       <span className="mt-2 flex items-center gap-1 text-[0.66rem] font-bold text-electric-blue">
-        AdabiyotX’da o‘qing
+        AdabiyotX’da öqing
         <ExternalLink className="h-3 w-3 shrink-0" aria-hidden />
       </span>
     </a>

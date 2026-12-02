@@ -67,12 +67,12 @@ export const applicationSchema = z.object({
       z
         .string()
         .max(160, "Ism-familiya juda uzun")
-        .regex(NAME_PATTERN, "Ism va familiyani to'liq, lotin alifbosida va bosh harflarda yozing"),
+        .regex(NAME_PATTERN, "Ism va familiyani töliq, lotin alifbosida va boş harflarda yozing"),
     ),
   phone: z
     .string()
     .transform(normalizePhone)
-    .pipe(z.string().regex(PHONE_PATTERN, "Ishlaydigan telefon raqam kiriting, masalan +998 90 123 45 67")),
+    .pipe(z.string().regex(PHONE_PATTERN, "Işlaydigan telefon raqam kiriting, masalan +998 90 123 45 67")),
   telegram: z
     .string()
     .transform(normalizeTelegram)
@@ -81,11 +81,11 @@ export const applicationSchema = z.object({
         .string()
         .refine(
           (value) => USERNAME_PATTERN.test(value) || PHONE_PATTERN.test(value),
-          "Telegram username (@ bilan) yoki Telegramga ulangan ochiq telefon raqamni kiriting",
+          "Telegram username (@ bilan) yoki Telegramga ulangan oçiq telefon raqamni kiriting",
         ),
     ),
   gender: z.enum(["male", "female"], { error: "Jinsingizni tanlang" }),
-  ageRange: z.enum(AGE_RANGES, { error: "Yosh oralig'ini tanlang" }),
+  ageRange: z.enum(AGE_RANGES, { error: "Yoş oraliğini tanlang" }),
   /*
    * HUDUD — MAJBURIY.
    *
@@ -105,7 +105,7 @@ export const applicationSchema = z.object({
     .optional()
     .transform((value) => normalizePromoCode(value ?? ""))
     .pipe(z.string().max(PROMO_MAX_LENGTH, "Promo kod juda uzun")),
-  consent: z.literal(true, { error: "Davom etish uchun rozilikni tasdiqlang" }),
+  consent: z.literal(true, { error: "Davom etiş uçun rozilikni tasdiqlang" }),
 });
 
 export type ApplicationInput = z.infer<typeof applicationSchema>;

@@ -66,7 +66,7 @@ export const AUDIT_EVENTS = {
   },
   "vip.subscription.activated": {
     entity: "vip_subscription", severity: "info", actor: "admin",
-    label: "VIP obuna faollashtirildi",
+    label: "VIP obuna faollaştirildi",
   },
   "vip.subscription.extended": {
     entity: "vip_subscription", severity: "info", actor: "admin",
@@ -74,7 +74,7 @@ export const AUDIT_EVENTS = {
   },
   "vip.subscription.suspended": {
     entity: "vip_subscription", severity: "warning", actor: "admin",
-    label: "VIP obuna to‘xtatildi",
+    label: "VIP obuna töxtatildi",
   },
   "vip.subscription.cancelled": {
     entity: "vip_subscription", severity: "warning", actor: "admin",
@@ -86,7 +86,7 @@ export const AUDIT_EVENTS = {
   },
   "vip.subscription.grace_started": {
     entity: "vip_subscription", severity: "info", actor: "system",
-    label: "VIP obuna imtiyoz muddatiga o‘tdi",
+    label: "VIP obuna imtiyoz muddatiga ötdi",
   },
   "vip.subscription.expired": {
     entity: "vip_subscription", severity: "info", actor: "system",
@@ -110,7 +110,7 @@ export const AUDIT_EVENTS = {
    * ------------------------------------------------------------ */
   "feature_flag.updated": {
     entity: "feature_flag", severity: "critical", actor: "admin",
-    label: "Funksiya bayrog‘i o‘zgartirildi",
+    label: "Funksiya bayroği özgartirildi",
   },
 
   /* ------------------------------------------------------------ *
@@ -118,47 +118,47 @@ export const AUDIT_EVENTS = {
    * ------------------------------------------------------------ */
   "profile.fields.updated": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Profil maydonlari o‘zgartirildi",
+    label: "Profil maydonlari özgartirildi",
   },
   "profile.edit.submitted": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Profil o‘zgarishi tekshiruvga yuborildi",
+    label: "Profil özgarişi tekşiruvga yuborildi",
   },
   "profile.entry.created": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Profilga yozuv qo‘shildi",
+    label: "Profilga yozuv qöşildi",
   },
   "profile.entry.updated": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Profil yozuvi o‘zgartirildi",
+    label: "Profil yozuvi özgartirildi",
   },
   "profile.entry.deleted": {
     entity: "candidate", severity: "warning", actor: "member",
-    label: "Profil yozuvi o‘chirildi",
+    label: "Profil yozuvi öçirildi",
   },
   "profile.section.created": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Biografiya bo‘limi qo‘shildi",
+    label: "Biografiya bölimi qöşildi",
   },
   "profile.section.updated": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Biografiya bo‘limi o‘zgartirildi",
+    label: "Biografiya bölimi özgartirildi",
   },
   "profile.section.deleted": {
     entity: "candidate", severity: "warning", actor: "member",
-    label: "Biografiya bo‘limi o‘chirildi",
+    label: "Biografiya bölimi öçirildi",
   },
   "profile.certificate.created": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Sertifikat qo‘shildi",
+    label: "Sertifikat qöşildi",
   },
   "profile.certificate.updated": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Sertifikat o‘zgartirildi",
+    label: "Sertifikat özgartirildi",
   },
   "profile.certificate.deleted": {
     entity: "candidate", severity: "warning", actor: "member",
-    label: "Sertifikat o‘chirildi",
+    label: "Sertifikat öçirildi",
   },
   "profile.certificate.evidence_attached": {
     entity: "candidate", severity: "info", actor: "member",
@@ -166,7 +166,7 @@ export const AUDIT_EVENTS = {
   },
   "profile.certificate.evidence_removed": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Sertifikat dalili o‘chirildi",
+    label: "Sertifikat dalili öçirildi",
   },
   "profile.media.uploaded": {
     entity: "candidate", severity: "info", actor: "member",
@@ -174,15 +174,15 @@ export const AUDIT_EVENTS = {
   },
   "profile.media.removed": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Profildan rasm olib tashlandi",
+    label: "Profildan rasm olib taşlandi",
   },
   "profile.media.alt_updated": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Rasm tavsifi o‘zgartirildi",
+    label: "Rasm tavsifi özgartirildi",
   },
   "profile.theme.published": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Profil dizayni nashr qilindi",
+    label: "Profil dizayni naşr qilindi",
   },
   "profile.theme.reset": {
     entity: "candidate", severity: "info", actor: "member",
@@ -194,11 +194,11 @@ export const AUDIT_EVENTS = {
    * ------------------------------------------------------------ */
   "profile.edit.approved": {
     entity: "candidate", severity: "info", actor: "admin",
-    label: "Profil o‘zgarishi tasdiqlandi",
+    label: "Profil özgarişi tasdiqlandi",
   },
   "profile.edit.rejected": {
     entity: "candidate", severity: "info", actor: "admin",
-    label: "Profil o‘zgarishi qaytarildi",
+    label: "Profil özgarişi qaytarildi",
   },
   "profile.entry.approved": {
     entity: "candidate", severity: "info", actor: "admin",
@@ -210,15 +210,15 @@ export const AUDIT_EVENTS = {
   },
   "profile.section.approved": {
     entity: "candidate", severity: "info", actor: "admin",
-    label: "Biografiya bo‘limi tasdiqlandi",
+    label: "Biografiya bölimi tasdiqlandi",
   },
   "profile.section.rejected": {
     entity: "candidate", severity: "info", actor: "admin",
-    label: "Biografiya bo‘limi qaytarildi",
+    label: "Biografiya bölimi qaytarildi",
   },
   "profile.certificate.trust_set": {
     entity: "candidate", severity: "info", actor: "admin",
-    label: "Sertifikatga ishonch darajasi berildi",
+    label: "Sertifikatga işonç darajasi berildi",
   },
   /*
    * DALILNI OCHISH HAM YOZILADI.
@@ -229,7 +229,7 @@ export const AUDIT_EVENTS = {
    */
   "profile.certificate.evidence_viewed": {
     entity: "candidate", severity: "info", actor: "admin",
-    label: "Sertifikat dalili ochildi",
+    label: "Sertifikat dalili oçildi",
   },
 
   /* ------------------------------------------------------------ *
@@ -237,7 +237,7 @@ export const AUDIT_EVENTS = {
    * ------------------------------------------------------------ */
   "telegram.profile.bio_updated": {
     entity: "candidate", severity: "info", actor: "member",
-    label: "Qisqa ma’lumot Telegram orqali o‘zgartirildi",
+    label: "Qisqa ma’lumot Telegram orqali özgartirildi",
   },
   "telegram.profile.entry_submitted": {
     entity: "candidate", severity: "info", actor: "member",
@@ -253,7 +253,7 @@ export const AUDIT_EVENTS = {
    * ------------------------------------------------------------ */
   "account.username.set": {
     entity: "profile", severity: "info", actor: "member",
-    label: "Login o‘rnatildi",
+    label: "Login örnatildi",
   },
   /*
    * PAROLNI TIKLASH. Ikkalasi `warning`: hisobga kirish yo'li
@@ -262,11 +262,11 @@ export const AUDIT_EVENTS = {
    */
   "account.recovery.created": {
     entity: "profile", severity: "warning", actor: "admin",
-    label: "Parolni tiklash havolasi yaratildi",
+    label: "Parolni tiklaş havolasi yaratildi",
   },
   "account.recovery.completed": {
     entity: "profile", severity: "warning", actor: "member",
-    label: "Parol tiklash havolasi orqali yangilandi",
+    label: "Parol tiklaş havolasi orqali yangilandi",
   },
 
   /* ------------------------------------------------------------ *
@@ -274,19 +274,19 @@ export const AUDIT_EVENTS = {
    * ------------------------------------------------------------ */
   "article.profile_visibility_changed": {
     entity: "member_article", severity: "info", actor: "member",
-    label: "Maqolaning profilda ko‘rinishi o‘zgartirildi",
+    label: "Maqolaning profilda körinişi özgartirildi",
   },
   "article.submitted": {
     entity: "member_article", severity: "info", actor: "member",
-    label: "Maqola tekshiruvga yuborildi",
+    label: "Maqola tekşiruvga yuborildi",
   },
   "article.review_started": {
     entity: "member_article", severity: "info", actor: "admin",
-    label: "Maqola ko‘rib chiqila boshlandi",
+    label: "Maqola körib çiqila boşlandi",
   },
   "article.changes_requested": {
     entity: "member_article", severity: "info", actor: "admin",
-    label: "Maqolaga tuzatish so‘raldi",
+    label: "Maqolaga tuzatiş söraldi",
   },
   "article.approved": {
     entity: "member_article", severity: "info", actor: "admin",
@@ -294,7 +294,7 @@ export const AUDIT_EVENTS = {
   },
   "article.published": {
     entity: "member_article", severity: "info", actor: "admin",
-    label: "Maqola nashr qilindi",
+    label: "Maqola naşr qilindi",
   },
   "article.rejected": {
     entity: "member_article", severity: "info", actor: "admin",
@@ -306,7 +306,7 @@ export const AUDIT_EVENTS = {
   },
   "article.unpublished": {
     entity: "member_article", severity: "warning", actor: "admin",
-    label: "Maqola nashrdan olindi",
+    label: "Maqola naşrdan olindi",
   },
   "article.adabiyotx_synced": {
     entity: "member_article", severity: "info", actor: "system",
@@ -314,7 +314,7 @@ export const AUDIT_EVENTS = {
   },
   "article.adabiyotx_failed": {
     entity: "member_article", severity: "warning", actor: "system",
-    label: "Maqolani AdabiyotX’ga uzatib bo‘lmadi",
+    label: "Maqolani AdabiyotX’ga uzatib bölmadi",
   },
 
   /* ------------------------------------------------------------ *
@@ -322,7 +322,7 @@ export const AUDIT_EVENTS = {
    * ------------------------------------------------------------ */
   "referral.code.issued": {
     entity: "profile", severity: "info", actor: "member",
-    label: "Shaxsiy tavsiya kodi berildi",
+    label: "Şaxsiy tavsiya kodi berildi",
   },
   /*
    * FON VAZIFASI BITTA YIG'MA YOZUV QOLDIRADI, har kod uchun emas.
@@ -341,15 +341,15 @@ export const AUDIT_EVENTS = {
   },
   "referral.attribution.advanced": {
     entity: "referral_attribution", severity: "info", actor: "system",
-    label: "Tavsiya bosqichi oldinga siljidi",
+    label: "Tavsiya bosqiçi oldinga siljidi",
   },
   "referral.points.awarded": {
     entity: "referral_attribution", severity: "info", actor: "system",
-    label: "Tavsiya uchun ball berildi",
+    label: "Tavsiya uçun ball berildi",
   },
   "referral.milestone.awarded": {
     entity: "profile", severity: "info", actor: "system",
-    label: "Tavsiya bosqichi mukofoti berildi",
+    label: "Tavsiya bosqiçi mukofoti berildi",
   },
   "referral.points.reversed": {
     entity: "referral_attribution", severity: "warning", actor: "admin",
@@ -385,7 +385,7 @@ export function auditEventLabel(action: string): string {
 export const AUDIT_ENTITY_LABEL: Readonly<Record<AuditEntity, string>> = {
   candidate: "Nomzod profili",
   vip_subscription: "VIP obuna",
-  feature_flag: "Funksiya bayrog‘i",
+  feature_flag: "Funksiya bayroği",
   member_article: "A’zo maqolasi",
   referral_attribution: "Tavsiya",
   profile: "Akkaunt",

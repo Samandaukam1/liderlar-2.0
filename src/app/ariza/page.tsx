@@ -6,8 +6,8 @@ import { loadVipCodeSuggestions } from "@/lib/referral/code-service";
 import { normalizeCode } from "@/lib/referral/code";
 
 export const metadata: Metadata = {
-  title: "Ariza topshirish",
-  description: "Liderlar.uz ensiklopediyasiga qo'shilish uchun ariza topshiring.",
+  title: "Ariza topşiriş",
+  description: "Liderlar.uz ensiklopediyasiga qöşiliş uçun ariza topşiring.",
 };
 
 /**
@@ -57,12 +57,12 @@ export default async function ApplicationPage({
   if (regionsFailed || regions.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-        <Breadcrumbs items={[{ label: "Ariza topshirish" }]} />
+        <Breadcrumbs items={[{ label: "Ariza topşiriş" }]} />
         <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">
-          Ariza topshirish
+          Ariza topşiriş
         </h1>
         <p className="mt-4 rounded-xl border border-brand-soft bg-paper px-4 py-3 text-ink-soft">
-          Forma vaqtincha ochilmadi. Iltimos, birozdan so&apos;ng qayta urinib ko&apos;ring.
+          Forma vaqtinça oçilmadi. Iltimos, birozdan söng qayta urinib köring.
         </p>
       </div>
     );
@@ -81,11 +81,11 @@ function renderForm(
 ) {
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ label: "Ariza topshirish" }]} />
-      <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Ariza topshirish</h1>
+      <Breadcrumbs items={[{ label: "Ariza topşiriş" }]} />
+      <h1 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Ariza topşiriş</h1>
       <p className="mt-2 max-w-2xl text-ink-soft">
-        Quyidagi qisqa formani to&apos;ldiring — tahririyat arizangizni ko&apos;rib chiqib, siz bilan telefon yoki
-        Telegram orqali bog&apos;lanadi.
+        Quyidagi qisqa formani töldiring — tahririyat arizangizni körib çiqib, siz bilan telefon yoki
+        Telegram orqali boğlanadi.
       </p>
 
       <div className="mt-8">

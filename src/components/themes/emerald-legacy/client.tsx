@@ -155,7 +155,7 @@ export function ElPromo({ code, name }: { code: string; name: string }) {
   return (
     <div className="el-promo">
       <p className="el-promo__k">Promo kod</p>
-      <button type="button" onClick={copy} className="el-promo__code" aria-label={`Promo kodni nusxalash: ${code}`}>
+      <button type="button" onClick={copy} className="el-promo__code" aria-label={`Promo kodni nusxalaş: ${code}`}>
         <span>{code}</span>
         {copied ? (
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
@@ -200,7 +200,7 @@ export function ElShare({ name }: { name: string }) {
         <circle cx="15" cy="15.5" r="2.2" />
         <path d="M7 9l6-3.4M7 11l6 3.4" />
       </svg>
-      {done ? "Nusxalandi" : "Ulashish"}
+      {done ? "Nusxalandi" : "Ulaşiş"}
     </button>
   );
 }

@@ -32,7 +32,7 @@ export function QuotesSection({ quotes }: { quotes: QuoteItem[] }) {
       >
         <span>
           <span className="block font-semibold text-navy">Iqtiboslar</span>
-          <span className="mt-0.5 block text-xs text-ink-soft">O&apos;z fikr-so&apos;zlaringiz · tahririyat tekshiruvidan o&apos;tadi</span>
+          <span className="mt-0.5 block text-xs text-ink-soft">Öz fikr-sözlaringiz · tahririyat tekşiruvidan ötadi</span>
         </span>
         <ChevronDown className={`h-5 w-5 shrink-0 text-ink-soft transition ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
@@ -50,13 +50,13 @@ export function QuotesSection({ quotes }: { quotes: QuoteItem[] }) {
                         q.status === "published" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"
                       }`}
                     >
-                      {q.status === "published" ? "Profilda" : "Tekshiruvda"}
+                      {q.status === "published" ? "Profilda" : "Tekşiruvda"}
                     </span>
                     {q.status === "draft" && (
                       <button
                         type="button"
                         disabled={pending}
-                        aria-label="Iqtibosni o'chirish"
+                        aria-label="Iqtibosni öçiriş"
                         onClick={() =>
                           startTransition(async () => setMessage(await removeQuote(q.id).then((r) => ({ ok: r.ok, text: r.message }))))
                         }
@@ -76,7 +76,7 @@ export function QuotesSection({ quotes }: { quotes: QuoteItem[] }) {
             onChange={(e) => setText(e.target.value)}
             rows={3}
             maxLength={1000}
-            placeholder="Masalan: «Kelajak bugun boshlanadi.»"
+            placeholder="Masalan: «Kelajak bugun boşlanadi.»"
             className="w-full rounded-md border border-brand-soft bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-soft/60 focus:border-liderlar-blue focus:outline-none"
           />
           {message && (
@@ -94,7 +94,7 @@ export function QuotesSection({ quotes }: { quotes: QuoteItem[] }) {
             }
             className="mt-2 rounded-md bg-liderlar-blue px-3 py-2 text-xs font-semibold text-white transition disabled:opacity-50"
           >
-            {pending ? "Yuborilmoqda…" : "Tekshiruvga yuborish"}
+            {pending ? "Yuborilmoqda…" : "Tekşiruvga yuboriş"}
           </button>
         </div>
       )}

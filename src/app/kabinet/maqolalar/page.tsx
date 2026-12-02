@@ -37,7 +37,7 @@ export default async function ArticlesPage() {
           className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-liderlar-blue"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
-          Kabinetga qaytish
+          Kabinetga qaytiş
         </Link>
       </div>
     );
@@ -71,10 +71,10 @@ export default async function ArticlesPage() {
         Maqolalarim
       </h1>
       <p className="mt-2 text-sm text-ink-soft">
-        Tasdiqlangan maqolalar <b>Liderlar Online</b> bo&apos;limida va{" "}
+        Tasdiqlangan maqolalar <b>Liderlar Online</b> bölimida va{" "}
         <b>biografik sahifangizda</b>{" "}
-        avtomatik chiqadi. Sahifangizda
-        ko&apos;rsatishni xohlamagan maqolani pastdagi tugma bilan yashiring.
+        avtomatik çiqadi. Sahifangizda
+        körsatişni xohlamagan maqolani pastdagi tugma bilan yaşiring.
       </p>
 
       <div className="mt-5">
@@ -85,10 +85,10 @@ export default async function ArticlesPage() {
         <div className="mt-6 rounded-lg border border-brand-soft bg-white px-4 py-10 text-center">
           <FileText className="mx-auto h-8 w-8 text-ink-soft/40" aria-hidden />
           <p className="mt-2 text-sm font-semibold text-navy">
-            Birinchi maqolangizni yozishni boshlang.
+            Birinçi maqolangizni yozişni boşlang.
           </p>
           <p className="mt-1 text-xs text-ink-soft">
-            Sarlavha, banner rasmi va matn — tahririyat ko&apos;rib chiqadi.
+            Sarlavha, banner rasmi va matn — tahririyat körib çiqadi.
           </p>
         </div>
       ) : (
@@ -115,7 +115,7 @@ export default async function ArticlesPage() {
                   </span>
                 ) : (
                   <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded bg-paper text-[10px] text-ink-soft">
-                    banner yo&apos;q
+                    banner yöq
                   </span>
                 )}
 

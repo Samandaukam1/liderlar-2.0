@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/toast";
 import { JaxongirAiMedia } from "@/components/ai/jaxongir-ai-media";
+import { toNewUzbekAlphabet } from "@/lib/uzbek-alphabet";
 
 type Source = { label: string; href: string };
 type ChatMessage = {
@@ -18,14 +19,14 @@ type ChatMessage = {
 
 const DEFAULT_QUESTIONS = [
   "Reyting qanday hisoblanadi?",
-  "IT yo'nalishidagi liderlarni ko'rsat",
-  "Ariza qanday topshiraman?",
+  "IT yönalişidagi liderlarni körsat",
+  "Ariza qanday topşiraman?",
   "Yaqin orada qanday podcastlar bor?",
-  "Profilimni qanday yaxshilashim mumkin?",
+  "Profilimni qanday yaxşilaşim mumkin?",
 ];
 
 const DEFAULT_GREETING =
-  "Salom! Men Jaxongir AI — Liderlar.uz bo'yicha savollaringizga bazadagi tasdiqlangan ma'lumotlar asosida javob beraman: nomzodlar, reyting, podcastlar, jurnal va ariza jarayoni haqida so'rashingiz mumkin.";
+  "Salom! Men Jaxongir AI — Liderlar.uz böyiça savollaringizga bazadagi tasdiqlangan ma'lumotlar asosida javob beraman: nomzodlar, reyting, podcastlar, jurnal va ariza jarayoni haqida söraşingiz mumkin.";
 
 function parseSseBuffer(buffer: string, onEvent: (event: Record<string, unknown>) => void) {
   const parts = buffer.split("\n\n");
@@ -75,6 +76,8 @@ export function AIChatPanel({
   avatarImageUrl?: string | null;
   avatarVideoUrl?: string | null;
 }) {
+  const displayGreeting = toNewUzbekAlphabet(greeting);
+  const displayQuickQuestions = quickQuestions.map(toNewUzbekAlphabet);
   const { push } = useToast();
   const [messages, setMessages] = React.useState<ChatMessage[]>([]);
   const [input, setInput] = React.useState("");
@@ -185,8 +188,8 @@ export function AIChatPanel({
       if (autoSpeak) speak(finalText);
     } catch (err) {
       push({
-        title: "Ulanishda xatolik",
-        description: err instanceof Error ? err.message : "Qayta urinib ko'ring.",
+        title: "Ulanişda xatolik",
+        description: err instanceof Error ? err.message : "Qayta urinib köring.",
         variant: "error",
       });
     } finally {
@@ -209,13 +212,13 @@ export function AIChatPanel({
           </span>
           <div className="flex-1">
             <p className="font-display text-lg font-bold">{assistantName}</p>
-            <p className="text-xs text-white/75">Liderlar.uz rasmiy yordamchisi</p>
+            <p className="text-xs text-white/75">Liderlar.uz rasmiy yordamçisi</p>
           </div>
           {voiceEnabled && (
             <button
               type="button"
               onClick={() => setAutoSpeak((v) => !v)}
-              aria-label={autoSpeak ? "Ovozni o'chirish" : "Ovozni yoqish"}
+              aria-label={autoSpeak ? "Ovozni öçiriş" : "Ovozni yoqiş"}
               aria-pressed={autoSpeak}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/25"
             >
@@ -230,10 +233,10 @@ export function AIChatPanel({
           <div className="space-y-4">
             <div className="rounded-lg border border-brand-soft bg-liderlar-blue/5 p-4">
               <Quote className="mb-2 h-6 w-6 text-liderlar-blue" aria-hidden />
-              <p className="text-sm text-ink-soft">{greeting}</p>
+              <p className="text-sm text-ink-soft">{displayGreeting}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              {quickQuestions.map((q, i) => (
+              {displayQuickQuestions.map((q, i) => (
                 <button
                   key={q}
                   onClick={() => send(q)}
@@ -311,7 +314,7 @@ export function AIChatPanel({
           <button
             type="button"
             onClick={toggleListening}
-            aria-label={listening ? "Ovozli kiritishni to'xtatish" : "Ovozli kiritish"}
+            aria-label={listening ? "Ovozli kiritişni töxtatiş" : "Ovozli kiritiş"}
             aria-pressed={listening}
             className={cn(
               "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-colors",
@@ -326,7 +329,7 @@ export function AIChatPanel({
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          aria-label="Yuborish"
+          aria-label="Yuboriş"
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-blue text-white transition-transform disabled:opacity-50 active:scale-95"
         >
           <Send className="h-4.5 w-4.5" aria-hidden />
