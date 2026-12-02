@@ -58,7 +58,7 @@ export default async function HomePage() {
           <div className="absolute right-[7%] top-56 h-3 w-3 rounded-full bg-liderlar-blue/35 shadow-[0_0_0_10px_rgba(19,188,228,0.08)]" />
         </div>
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-7 pt-8 text-center sm:px-6 sm:pt-10 lg:pt-12">
+        <div className="relative mx-auto max-w-6xl px-4 pb-2 pt-8 text-center sm:px-6 sm:pb-7 sm:pt-10 lg:pt-12">
           <div className="animate-fade-in">
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-border-soft bg-paper/80 px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-liderlar-blue shadow-sm backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
@@ -99,7 +99,7 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="relative mt-2 sm:mt-4">
+        <div className="relative mt-0 sm:mt-4">
           <HeroPortraitStack candidates={heroCollage} />
         </div>
 
