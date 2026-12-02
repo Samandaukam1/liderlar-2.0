@@ -161,7 +161,7 @@ export default async function HomePage() {
           eyebrow="Reyting"
           title="Eng yuqori reytingdagi liderlar"
           description="Umumiy reyting yutuqlar, oylik faollik va faol liderlik körsatkiçlari asosida şakllanadi."
-          action="To'liq reytingni ko'rish"
+          action="Töliq reytingni köriş"
           actionHref="/reyting"
           className="mb-8"
         />
@@ -185,7 +185,7 @@ export default async function HomePage() {
           <SectionHeader
             eyebrow="Yangi qöşilganlar"
             title="Şu oyning faol va yangi liderlari"
-            action="Barcha liderlar"
+            action="Barça liderlar"
             actionHref="/liderlar"
             className="mb-8"
           />
@@ -204,7 +204,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------------------- DIRECTIONS */}
       {directions.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-          <SectionHeader eyebrow="Yönalişlar" title="Faoliyat yönalişlari böyiça" action="Barchasi" actionHref="/yonalishlar" className="mb-8" />
+          <SectionHeader eyebrow="Yönalişlar" title="Faoliyat yönalişlari böyiça" action="Barçasi" actionHref="/yonalishlar" className="mb-8" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {directions.slice(0, 8).map((d) => (
               <Link
@@ -228,7 +228,7 @@ export default async function HomePage() {
       <section className="bg-linen/70 py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <div>
-            <SectionHeader eyebrow="Media" title="Yaqinlaşayotgan podcast" action="Barcha podcastlar" actionHref="/podcastlar" className="mb-6" />
+            <SectionHeader eyebrow="Media" title="Yaqinlaşayotgan podcast" action="Barça podcastlar" actionHref="/podcastlar" className="mb-6" />
             {podcasts.length === 0 ? (
               <EmptyState title="Yaqin orada podcast rejalaştirilmagan" />
             ) : (
@@ -270,7 +270,7 @@ export default async function HomePage() {
           <SectionHeader
             eyebrow="Liderlar ovozi"
             title="Iqtiboslar"
-            action="Barcha iqtiboslar"
+            action="Barça iqtiboslar"
             actionHref="/iqtiboslar"
             className="mb-8 [&_h2]:text-white [&_p]:text-white/70 [&_a]:text-cyan-light"
           />

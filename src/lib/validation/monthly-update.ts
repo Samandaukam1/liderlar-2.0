@@ -17,7 +17,7 @@ export const monthlyUpdatePayloadSchema = z.object({
   journalSubmission: z.string().trim().max(4000).optional(),
   freeformTitle: z.string().trim().max(200).optional(),
   freeformContent: z.string().trim().max(4000).optional(),
-  videoLinks: z.array(z.object({ url: z.string().trim().url("To'g'ri havola kiriting") })).default([]),
+  videoLinks: z.array(z.object({ url: z.string().trim().url("Töğri havola kiriting") })).default([]),
   consentToPublish: z.literal(true, { error: "Rozilikni tasdiqlaşingiz kerak" }),
 });
 
