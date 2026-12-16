@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 import { parseRichText, type RichBlock, type RichInline } from "@/lib/articles/rich-text";
@@ -72,6 +73,21 @@ function Block({
   const gap = first ? undefined : "mt-[1.15em]";
 
   switch (block.type) {
+    case "image":
+      return block.url ? <figure className={cn("my-[1.6em]", first && "mt-0")}>
+        <Image src={block.url} alt={block.alt} width={1600} height={1200} unoptimized className="h-auto max-h-[42rem] w-full rounded-xl border border-border-soft object-contain" />
+        {block.caption && <figcaption className="mt-3 whitespace-pre-wrap text-center text-[0.78em] leading-relaxed text-ink-soft">{block.caption}</figcaption>}
+      </figure> : null;
+    case "table":
+      return <div className={cn("my-[1.6em] min-w-0 overflow-hidden rounded-xl border border-border-soft bg-white", first && "mt-0")}>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Jadval — yon tomonga surib ko‘ring">
+          <table className="w-full border-collapse text-[0.82em] leading-relaxed">
+            <thead className="bg-liderlar-blue/10"><tr>{block.headers.map((cell, i) => <th key={i} scope="col" className="min-w-28 border-b border-border-soft px-4 py-3 font-semibold text-navy" style={{ textAlign: block.align[i] }}><Inline nodes={cell} /></th>)}</tr></thead>
+            <tbody>{block.rows.map((row, i) => <tr key={i} className="even:bg-liderlar-blue/[0.035]">{row.map((cell, j) => <td key={j} className="min-w-28 border-b border-border-soft px-4 py-3 align-top [overflow-wrap:anywhere]" style={{ textAlign: block.align[j] }}><Inline nodes={cell} /></td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <p className="border-t border-border-soft bg-ice/40 px-3 py-2 text-[0.68em] leading-relaxed text-ink-soft sm:hidden">↔ Keng jadvalni yon tomonga surib ko‘ring</p>
+      </div>;
     case "heading":
       /*
        * `id` — mundarija havolasi shu yerga olib keladi; `scroll-mt`
