@@ -53,6 +53,7 @@ function Clause({ number, clause }: { number: string; clause: OfferClause }) {
     <li className="grid grid-cols-[2.6rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[3.25rem_minmax(0,1fr)]">
       <span className="pt-[0.2rem] text-sm font-semibold tabular-nums text-electric-blue">{number}</span>
       <div className="min-w-0">
+        {clause.title && <h3 className="mb-2 font-semibold text-navy">{clause.title}</h3>}
         <p>{clause.text}</p>
 
         {clause.items && (
@@ -165,6 +166,12 @@ export default async function PublicOfferPage() {
                 </dl>
                 <p className="mt-3 text-sm text-ink-soft">
                   Qisqacha mazmun tanishish uchun berilgan va Shartnoma matnining o‘rnini bosmaydi.
+                </p>
+                <p className="mt-2 text-sm text-ink">
+                  <strong>Pul qaytarilmaydimi?</strong> Badal va to‘lov tartibi haqida{" "}
+                  <a href="#tolov" className="font-semibold text-electric-blue underline underline-offset-2">
+                    to‘liq tanishish
+                  </a>
                 </p>
               </section>
 

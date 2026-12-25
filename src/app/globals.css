@@ -1153,6 +1153,12 @@ body:has([data-site-header] [aria-expanded="true"]) .phb-slot {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:has(section#tolov:target) {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

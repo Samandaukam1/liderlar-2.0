@@ -16,7 +16,7 @@ import { ANNUAL_FEE_UZS } from "@/lib/kabinet/annual-fee";
  * Shu tahrir e'lon qilingan payt. `legal_pages.oferta` undan KEYIN saqlangan
  * bo'lsa, sahifa admin panelda yozilgan matnni ko'rsatadi (`page.tsx`).
  */
-export const OFFER_REVISION_AT = "2026-11-06T12:00:00+05:00";
+export const OFFER_REVISION_AT = "2026-12-25T15:26:00+05:00";
 
 export const OFFER_BASE_FEE_UZS = 100_000;
 
@@ -29,6 +29,7 @@ export const OFFER_PAYMENT = {
 } as const;
 
 export type OfferClause = {
+  title?: string;
   text: string;
   /** Band ostidagi ro'yxat. */
   items?: string[];
@@ -218,6 +219,11 @@ export const OFFER_SECTIONS: OfferSection[] = [
       },
       {
         text: "To‘lovni qaytarish bilan bog‘liq masalalar O‘zbekiston Respublikasi qonunchiligiga muvofiq hal qilinadi.",
+      },
+      {
+        title: "Chegirma davrida to‘lov qilishning maxsus shartlari",
+        text: `Chegirma amal qilayotgan davrda yillik badal miqdori ${som(ANNUAL_FEE_UZS)}ni tashkil etadi. Nomzod ${som(OFFER_BASE_FEE_UZS)} miqdorida to‘lovni amalga oshirgan taqdirda, to‘lov summasidagi ${som(OFFER_BASE_FEE_UZS - ANNUAL_FEE_UZS)}lik farq qaytarilmaydi. Buning evaziga Nomzodga liderlar.uz platformasidan 4 oy davomida VIP maqomida foydalanish imkoniyati taqdim etiladi.`,
+        note: "Mazkur shartlar Nomzodga to‘lovni amalga oshirishdan oldin ma’lum qilinadi va uning roziligi asosida qo‘llaniladi. Qonunchilikda nazarda tutilgan pulni qaytarish hollari bundan mustasno.",
       },
     ],
   },
