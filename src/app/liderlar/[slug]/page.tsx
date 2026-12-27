@@ -37,9 +37,9 @@ import { getProfileHighlight } from "@/lib/data/profile-highlight";
 import { getPublicReferralCode } from "@/lib/referral/public-code";
 import { CandidateAdabiyotXSection } from "@/components/profile/candidate-adabiyotx-section";
 import { CandidateBooksRow } from "@/components/profile/candidate-books-row";
-import { CandidateToc } from "@/components/profile/candidate-toc";
-import { Timeline, type TimelineEntry } from "@/components/ui/timeline";
-import { MediaGallery } from "@/components/ui/media-gallery";
+import { publicCertificateImages } from "@/lib/data/certificate-images";
+import { AchievementSection, AchievementProvider, ProfileContents } from "@/components/profile/achievement-section";
+import type { TimelineEntry } from "@/components/ui/timeline";
 import { LeaderQuoteCard } from "@/components/cards/leader-quote-card";
 import { LeaderCard } from "@/components/cards/leader-card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -196,7 +196,11 @@ export default async function LeaderProfilePage({
    * taqsimot nomzod bilan birga, reyting sahifasi bilan bir xil
    * manbadan keladi (`candidate.ranking`).
    */
-  const [podcasts, journalArticles, similar, promoCode] = await Promise.all([
+  const [certificates, podcasts, journalArticles, similar, promoCode] = await Promise.all([
+    publicCertificateImages({ candidateId: candidate.id }).catch((error) => {
+      console.error("Certificate image lookup failed", error.message);
+      return [];
+    }),
     getCandidatePodcasts(candidate.id).catch(() => []),
     getCandidateJournalArticles(candidate.id).catch(() => []),
     getSimilarCandidates(candidate.id, candidate.category?.slug ?? null).catch(() => []),
@@ -262,8 +266,23 @@ export default async function LeaderProfilePage({
   ];
   const birthPlaceDisplay = candidate.birth_place ?? "Kiritilmagan";
 
+  const galleryByUrl = new Map(candidate.media
+    .filter((item) => item.bucket === "candidate-gallery" && item.url)
+    .map((item) => [item.url, item] as const));
+  const achievementImages = candidate.achievements.flatMap((entry) => {
+    const image = entry.url && galleryByUrl.get(entry.url);
+    return image ? [{
+      id: entry.id,
+      url: image.url,
+      caption: entry.title,
+      date: entry.date_from ? formatDateUz(entry.date_from) : undefined,
+      description: entry.description,
+    }] : [];
+  });
+  const usedUrls = new Set(achievementImages.map((item) => item.url));
+  const hasAchievements = candidate.achievements.length > 0 || certificates.length > 0;
   const timelineEntries: TimelineEntry[] = [
-    ...candidate.achievements.map((a) => ({
+    ...candidate.achievements.filter((a) => !usedUrls.has(a.url)).map((a) => ({
       id: `ach-${a.id}`,
       date: a.date_from,
       title: a.title,
@@ -278,8 +297,7 @@ export default async function LeaderProfilePage({
       tone: "violet" as const,
     })),
   ]
-    .filter((e) => e.date)
-    .sort((a, b) => (a.date! < b.date! ? 1 : -1));
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 
   const hasBiography = hasStructuredSections || candidate.articles.length > 0 || bioFacts.length > 0 || candidate.languages.length > 0;
   const tocItems: { id: string; label: string }[] = [
@@ -291,6 +309,7 @@ export default async function LeaderProfilePage({
       : hasBiography
         ? [{ id: "biografiya", label: "Biografiya" }]
         : []),
+    ...(hasAchievements ? [{ id: "faoliyat-yutuqlar", label: "Faoliyat va yutuqlar" }] : []),
     ...(candidate.memberArticles.length > 0 ? [{ id: "maqolalari", label: "Maqolalari" }] : []),
     ...(ownWorks.length > 0 ? [{ id: "ijodiy-ishlari", label: "Ijodiy işlari" }] : []),
     ...(readBooks.length > 0 ? [{ id: "oqigan-kitoblari", label: "Öqigan kitoblari" }] : []),
@@ -300,11 +319,9 @@ export default async function LeaderProfilePage({
     ...(candidate.education.length > 0 || candidate.workExperience.length > 0
       ? [{ id: "talim-faoliyat", label: "Ta'lim va iş tajribasi" }]
       : []),
-    ...(timelineEntries.length > 0 ? [{ id: "faoliyat-yutuqlar", label: "Faoliyat va yutuqlar" }] : []),
     ...(candidate.quotes.length > 0 ? [{ id: "iqtiboslar", label: "Iqtiboslar" }] : []),
     ...(podcasts.length > 0 ? [{ id: "podcastlar", label: "Podcastlar" }] : []),
     ...(journalArticles.length > 0 ? [{ id: "jurnal", label: "Jurnal materiallari" }] : []),
-    ...(candidate.media.length > 0 ? [{ id: "galereya", label: "Rasmlar galereyasi" }] : []),
   ];
 
   const personJsonLd = {
@@ -465,9 +482,10 @@ export default async function LeaderProfilePage({
         </div>
       </section>
 
+      <AchievementProvider key={candidate.id}>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[13rem_1fr_20rem]">
         {/* ---------------------------------------------------------------- TOC */}
-        <CandidateToc items={tocItems} />
+        <ProfileContents items={tocItems} />
 
         {/* ---------------------------------------------------------------- MAIN COLUMN */}
         <div className="min-w-0 space-y-12">
@@ -546,6 +564,10 @@ export default async function LeaderProfilePage({
             NOMZODNING O'Z MAQOLALARI — biografiyadan keyin, chunki bu ham
             uning o'zi yozgan matn. Muallif kabinetda yashirgani chiqmaydi.
           */}
+          {hasAchievements && (
+            <AchievementSection images={[...certificates.map(({ item }) => item), ...achievementImages]} entries={timelineEntries} />
+          )}
+
           <ProfileMemberArticles articles={candidate.memberArticles} />
 
           <div id="ijodiy-ishlari" className="scroll-mt-20">
@@ -617,21 +639,6 @@ export default async function LeaderProfilePage({
             </section>
           )}
 
-          <section id="faoliyat-yutuqlar" className="scroll-mt-20">
-            <h2 className="font-display text-xl font-bold text-navy">Faoliyat va yutuqlar</h2>
-            {timelineEntries.length === 0 ? (
-              <EmptyState
-                className="mt-4"
-                title="Hozirça tasdiqlangan yutuq yoki faoliyat yöq"
-                description="Nomzod oylik yangilaniş orqali ma'lumot yuborganidan va tahririyat tasdiqlaganidan söng bu yerda körinadi."
-              />
-            ) : (
-              <div className="mt-6">
-                <Timeline entries={timelineEntries} />
-              </div>
-            )}
-          </section>
-
           {candidate.quotes.length > 0 && (
             <section id="iqtiboslar" className="scroll-mt-20">
               <h2 className="font-display text-xl font-bold text-navy">Iqtiboslar</h2>
@@ -688,18 +695,6 @@ export default async function LeaderProfilePage({
             </section>
           )}
 
-          {candidate.media.length > 0 && (
-            <section id="galereya" className="scroll-mt-20">
-              <h2 className="font-display text-xl font-bold text-navy">Rasmlar galereyasi</h2>
-              <div className="mt-4">
-                <MediaGallery
-                  items={candidate.media
-                    .filter((m) => m.url)
-                    .map((m) => ({ id: m.id, url: m.url, caption: m.caption }))}
-                />
-              </div>
-            </section>
-          )}
         </div>
 
         {/* ---------------------------------------------------------------- SIDEBAR */}
@@ -732,6 +727,8 @@ export default async function LeaderProfilePage({
           )}
         </aside>
       </div>
+
+      </AchievementProvider>
 
       {similar.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
