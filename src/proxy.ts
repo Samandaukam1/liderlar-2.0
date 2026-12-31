@@ -1,6 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isBotUserAgent } from "@/lib/analytics/bot-detection";
+import { SITE_URL } from "@/lib/constants";
+import { HOST_PROBE_PATH, isInternalTenantPath, isMainHost, mainSiteRedirect, normalizeHost, ownHostPath } from "@/lib/encyclopedia/hosts";
+import { resolveHost } from "@/lib/encyclopedia/host-resolver";
 
 // Next.js 16 renamed `middleware.ts` to `proxy.ts` (the exported function is
 // now named `proxy`, not `middleware`) — see AGENTS.md and
@@ -13,7 +16,37 @@ import { isBotUserAgent } from "@/lib/analytics/bot-detection";
 /** `/api/profile-view` bilan bir xil nom. */
 const VIEWER_COOKIE = "liderlar_viewer_id";
 
+const plain = (text: string, status: number, headers: Record<string, string> = {}) =>
+  new NextResponse(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...headers } });
+
+/**
+ * TASHKILOT DOMENI. Bu yo'lda sessiya ham, cookie ham YO'Q: kirish va
+ * kabinet faqat liderlar.uz da. Domen bazada faol bo'lmasa sahifa ochilmaydi —
+ * loyihaga ulab qo'yilgan begona domen Liderlar.uz nusxasini ko'rsatmaydi.
+ */
+async function tenantResponse(request: NextRequest, host: string | null): Promise<NextResponse> {
+  const tenant = host ? await resolveHost(host) : null;
+  if (tenant === undefined) return plain("Sayt vaqtincha javob bermayapti. Birozdan keyin qayta urinib ko‘ring.", 503, { "retry-after": "30" });
+  if (!tenant) return plain("Bu domenda faol sayt yo‘q.", 404);
+  const { pathname, search } = request.nextUrl;
+  if (tenant.redirectTo) return NextResponse.redirect(`https://${tenant.redirectTo}${pathname}${search}`, 308);
+  const toMain = mainSiteRedirect(pathname, tenant.slug);
+  if (toMain) return NextResponse.redirect(new URL(toMain, SITE_URL), 307);
+  const url = request.nextUrl.clone();
+  url.pathname = ownHostPath(tenant.slug, pathname);
+  return NextResponse.rewrite(url);
+}
+
 export async function proxy(request: NextRequest) {
+  const host = normalizeHost(request.headers.get("host"));
+  const path = request.nextUrl.pathname;
+  // Admin panel domen shu loyihaga ulanganini va SSL ishlashini shu javobdan biladi.
+  if (path === HOST_PROBE_PATH) return NextResponse.json({ app: "liderlar-web", host }, { headers: { "cache-control": "no-store" } });
+  if (!isMainHost(host, new URL(SITE_URL).hostname)) return tenantResponse(request, host);
+  if (isInternalTenantPath(path)) return plain("Sahifa topilmadi", 404);
+  // Tashkilot sahifalari sessiyaga bog'liq emas: Auth va tashrif cookie'si kerak emas.
+  if (path.startsWith("/e/") || path.startsWith("/ensiklopediya-korinish/")) return NextResponse.next();
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

@@ -1,4 +1,6 @@
 import { getSiteBranding } from "@/lib/branding";
+import { SITE_URL } from "@/lib/constants";
+import { isMainHost, normalizeHost } from "@/lib/encyclopedia/hosts";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,6 +22,11 @@ export const dynamic = "force-dynamic";
  * tizimlari ham `Content-Type` ga qaraydi, kengaytmaga emas.
  */
 export async function GET(request: Request): Promise<Response> {
+  // Tashkilot domenida Liderlar.uz belgisi emas, tashkilotniki (`/ikonka`).
+  if (!isMainHost(normalizeHost(request.headers.get("host")), new URL(SITE_URL).hostname)) {
+    return new Response(null, { status: 307, headers: { location: "/ikonka", "cache-control": "public, max-age=3600" } });
+  }
+
   const branding = await getSiteBranding();
 
   // 32px — qidiruv natijalari va brauzer yorlig'i uchun ishlatiladigan

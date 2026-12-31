@@ -3,6 +3,7 @@ import { buildIconsMetadata, getSiteBranding } from "@/lib/branding";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { SiteHeader, MobileTopBar } from "@/components/layout/site-header";
 import { isFeatureEnabled } from "@/lib/vip/entitlement-service";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -109,13 +110,19 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-ice text-ink">
         <ToastProvider>
-          <SiteHeader onlineEnabled={onlineEnabled} />
-          <MobileTopBar />
-          <main className="flex-1 pb-24 lg:pb-0">{children}</main>
-          <SiteFooter />
-          <MobileNav />
-          <AIFloatingButton initialSettings={aiAssistantSettings} />
-          <CornerVideoPlayer initialSettings={cornerVideoSettings} />
+          <SiteChrome
+            header={<><SiteHeader onlineEnabled={onlineEnabled} /><MobileTopBar /></>}
+            footer={
+              <>
+                <SiteFooter />
+                <MobileNav />
+                <AIFloatingButton initialSettings={aiAssistantSettings} />
+                <CornerVideoPlayer initialSettings={cornerVideoSettings} />
+              </>
+            }
+          >
+            {children}
+          </SiteChrome>
         </ToastProvider>
       </body>
     </html>

@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/constants";
 import { getPublishedLegacyPostsForSitemap } from "@/lib/data/legacy-posts";
 import { loadPublicActivitySlugs } from "@/lib/mehr/public-stats";
 import { isMehrPublicEnabled } from "@/lib/mehr/flags";
+import { getDirectory } from "@/lib/encyclopedia/member-data";
 
 /**
  * Sitemap jonli ma'lumot o'qiydi, shuning uchun u build paytida MUZLAB
@@ -74,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const admin = createAdminClient();
 
-    const [candidates, journals, podcasts, articles, legacyPosts, mehrActivities, onlineArticles] =
+    const [candidates, journals, podcasts, articles, legacyPosts, mehrActivities, onlineArticles, encyclopedias] =
       await Promise.all([
       admin.from("candidates").select("slug, updated_at").eq("status", "published").limit(5000),
       admin.from("journals").select("issue_number").eq("status", "published").limit(1000),
@@ -97,9 +98,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       (await isFeatureEnabled("liderlar_online.enabled").catch(() => false))
         ? getOnlineSlugs()
         : Promise.resolve([]),
+      // Yiqilsa ham qolgan sitemap to'liq chiqadi.
+      getDirectory("", 1, 60).then((d) => d.rows).catch(() => []),
     ]);
 
     const dynamicEntries: MetadataRoute.Sitemap = [
+      // O'z domeni bor tashkilotning kanonik manzili — o'sha domen, u yerda sitemap'i ham o'ziniki.
+      ...encyclopedias.filter((e) => !e.host).map((e) => ({
+        url: `${SITE_URL}/e/${e.slug}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.6,
+      })),
       ...onlineArticles.map((a) => ({
         url: `${SITE_URL}/liderlar-online/${a.slug}`,
         lastModified: new Date(a.publishedAt),

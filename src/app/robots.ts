@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/kabinet", "/api", "/yangilash"],
+        disallow: ["/kabinet", "/api", "/yangilash", "/azolik", "/ensiklopediya-korinish"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
