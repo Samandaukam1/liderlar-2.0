@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AuthSwitchLink } from "@/components/forms/auth-switch-link";
 import { LoginForm } from "@/components/forms/login-form";
 
 export const metadata: Metadata = {
@@ -23,9 +23,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-ink-soft">
           Hisobingiz yöqmi?{" "}
-          <Link href="/royxatdan-otish" className="font-semibold text-liderlar-blue">
-            Röyxatdan öting
-          </Link>
+          <AuthSwitchLink href="/royxatdan-otish">Röyxatdan öting</AuthSwitchLink>
         </p>
       </div>
     </div>

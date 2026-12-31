@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AuthSwitchLink } from "@/components/forms/auth-switch-link";
 import { SignupForm } from "@/components/forms/signup-form";
 
 export const metadata: Metadata = {
@@ -23,9 +23,7 @@ export default function SignupPage() {
 
         <p className="mt-6 text-center text-sm text-ink-soft">
           Hisobingiz bormi?{" "}
-          <Link href="/kirish" className="font-semibold text-liderlar-blue">
-            Kiriş
-          </Link>
+          <AuthSwitchLink href="/kirish">Kiriş</AuthSwitchLink>
         </p>
       </div>
     </div>

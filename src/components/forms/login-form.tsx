@@ -8,20 +8,7 @@ import { signIn } from "@/app/kirish/actions";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
-
-/**
- * Kirishdan keyingi manzil — FAQAT shu saytning ichki yo'li.
- *
- * `?next=https://boshqa-sayt` yoki `//boshqa-sayt` qabul qilinsa, kirish
- * sahifasi fishing havolasiga aylanardi: odam haqiqiy saytda parol
- * yozib, begona sahifaga tushardi.
- */
-function safeNext(value: string | null): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) {
-    return "/kabinet";
-  }
-  return value;
-}
+import { safeNext } from "@/lib/auth/safe-next";
 
 export function LoginForm() {
   const router = useRouter();

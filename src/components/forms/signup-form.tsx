@@ -10,6 +10,7 @@ import { signUp } from "@/app/royxatdan-otish/actions";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
+import { safeNext } from "@/lib/auth/safe-next";
 
 export function SignupForm() {
   const router = useRouter();
@@ -30,7 +31,7 @@ export function SignupForm() {
     if (result.needsEmailConfirmation) {
       setEmailSent(true);
     } else {
-      router.push("/kabinet");
+      router.push(safeNext(new URLSearchParams(window.location.search).get("next")));
       router.refresh();
     }
   }

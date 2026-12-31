@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LogOut, Sparkles, Bell, FileClock, PenLine, Newspaper, Palette, ChevronRight } from "lucide-react";
+import { LogOut, Sparkles, Bell, FileClock, PenLine, Newspaper, Palette, ChevronRight, Landmark } from "lucide-react";
 import { getSessionUser } from "@/lib/auth/session";
 import { loadCabinet } from "@/lib/kabinet/cabinet-data";
 import { StatusBadge } from "@/components/ui/badge";
@@ -91,6 +91,13 @@ export default async function KabinetPage() {
         <VipCard vip={data.vip} history={data.vipHistory} />
         <ChallengeCard challenge={data.challenge} />
       </div>
+
+      <ActionCard
+        href="/kabinet/ensiklopediyalar"
+        icon={<Landmark className="h-5 w-5" aria-hidden />}
+        title="Mening ensiklopediyalarim"
+        text="A'zoliklaringiz, arizalaringiz va yangi taşkilotga qöşiliş"
+      />
 
       <PromoCodePanel
         summary={data.referral}
