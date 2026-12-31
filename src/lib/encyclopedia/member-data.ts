@@ -3,6 +3,7 @@ import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
+import { safeAssetUrl } from "./theme";
 
 /** KABINET: a'zoliklar. Bazadagi funksiya faqat `auth.uid()` ga tegishli qatorlarni qaytaradi. */
 
@@ -17,7 +18,8 @@ export interface MyOverview { memberships: MyMembership[]; applications: MyAppli
 export const getMyOverview = cache(async (): Promise<MyOverview> => {
   const { data, error } = await (await createClient()).rpc("encyclopedia_my_overview");
   if (error) throw new Error(error.message);
-  return data as MyOverview;
+  const overview = data as MyOverview;
+  return { ...overview, memberships: overview.memberships.map((m) => ({ ...m, encyclopedia: { ...m.encyclopedia, logo_url: safeAssetUrl(m.encyclopedia.logo_url) } })) };
 });
 
 export interface DirectoryItem { slug: string; name: string; short_name: string | null; type_name: string; region: string | null; logo_url: string | null; host: string | null; accepts_applications: boolean; total: number }
@@ -25,7 +27,7 @@ export const DIRECTORY_SIZE = 12;
 export async function getDirectory(query: string, page: number, size = DIRECTORY_SIZE): Promise<{ rows: DirectoryItem[]; total: number }> {
   const { data, error } = await createPublicClient().rpc("encyclopedia_directory", { p_query: query || null, p_limit: size, p_offset: (page - 1) * size });
   if (error) throw new Error(error.message);
-  const rows = (data ?? []) as DirectoryItem[];
+  const rows = ((data ?? []) as DirectoryItem[]).map((row) => ({ ...row, logo_url: safeAssetUrl(row.logo_url) }));
   return { rows, total: Number(rows[0]?.total ?? 0) };
 }
 

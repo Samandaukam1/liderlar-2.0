@@ -77,7 +77,7 @@ test("bosh harflar va tegishlilik qatori", () => {
 
 test("kirishdan keyingi manzil saytdan tashqariga chiqmaydi", () => {
   assert.equal(safeNext("/azolik/tdyu"), "/azolik/tdyu");
-  for (const bad of ["https://evil.uz", "//evil.uz", "/\\evil.uz", null]) assert.equal(safeNext(bad), "/kabinet");
+  for (const bad of ["https://evil.uz", "//evil.uz", "/\\evil.uz", "/\t/evil.uz", "/\n/evil.uz", "/x\\y", null]) assert.equal(safeNext(bad), "/kabinet");
 });
 
 test("ketma-ket ariza sekinlashtiriladi", () => {
