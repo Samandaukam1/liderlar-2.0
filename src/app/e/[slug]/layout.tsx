@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { RevealRuntime } from "@/components/encyclopedia/reveal";
 import { SiteFooter, SiteHeader } from "@/components/encyclopedia/site-shell";
-import { ENC_FONT_CLASS } from "@/lib/encyclopedia/fonts";
 import type { SitePage } from "@/lib/encyclopedia/page-types";
 import { siteMetadata } from "@/lib/encyclopedia/seo";
 import { loadSite } from "@/lib/encyclopedia/site-data";
 import { pageBackgroundCss, themeAttributes, themeColors, themeStyleSheet } from "@/lib/encyclopedia/theme";
+import "@/components/encyclopedia/fonts.css";
 import "@/components/encyclopedia/tenant.css";
 
 /*
@@ -29,7 +29,7 @@ export default async function TenantLayout({ children, params }: SitePage & { ch
   const { enc, base } = await loadSite(params);
   const { config } = enc;
   return (
-    <div className={`enc ${ENC_FONT_CLASS}`} {...themeAttributes(config)}>
+    <div className="enc" {...themeAttributes(config)}>
       {/* Matn faqat `normalizeTheme` o'tkazgan kalit, son va #rrggbb ranglardan tuziladi. */}
       <style dangerouslySetInnerHTML={{ __html: `${themeStyleSheet(config)}\n${pageBackgroundCss(config)}` }} />
       <a href="#asosiy" className="e-skip">Asosiy qismga o‘tish</a>

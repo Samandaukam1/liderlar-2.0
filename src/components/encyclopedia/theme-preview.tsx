@@ -14,7 +14,7 @@ import { SiteFooter, SiteHeader } from "./site-shell";
  * noma'lum kalit, CSS yoki begona rasm manzili bu yerdan o'tmaydi. Sahifa
  * maxfiy ma'lumot qaytarib yubormaydi, faqat "tayyorman" deydi.
  */
-export function ThemePreview({ enc, data, fontClass }: { enc: Encyclopedia; data: HomeData; fontClass: string }) {
+export function ThemePreview({ enc, data }: { enc: Encyclopedia; data: HomeData }) {
   const [config, setConfig] = useState<ThemeConfig>(enc.config);
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -34,7 +34,7 @@ export function ThemePreview({ enc, data, fontClass }: { enc: Encyclopedia; data
   const base = "#";
   return (
     <div
-      className={`enc ${fontClass}`} {...themeAttributes(config)} key={replay}
+      className="enc" {...themeAttributes(config)} key={replay}
       onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) { e.preventDefault(); e.stopPropagation(); } }}
       onSubmitCapture={(e) => { e.preventDefault(); e.stopPropagation(); }}
     >

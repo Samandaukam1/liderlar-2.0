@@ -114,10 +114,13 @@ test("tenant.css faqat tashkilot sahifalariga ta’sir qiladi va hamma uslubni q
   for (const style of STYLE_IDS) assert.ok(css.includes(`[data-style="${style}"]`), style);
 });
 
-test("har shrift kaliti yuklanadi", () => {
-  const source = read("src/lib/encyclopedia/fonts.ts");
-  for (const key of FONT_KEYS) assert.ok(source.includes(`"--ef-${key}"`), key);
-  assert.equal(source.match(/preload: false/g)?.length, FONT_KEYS.length + 1 /* izoh */);
+test("har shrift repoda turadi, yig‘ish tashqi xizmatga bog‘liq emas", () => {
+  const css = read("src/components/encyclopedia/fonts.css");
+  assert.deepEqual([...css.matchAll(/--ef-([\w]+):/g)].map((m) => m[1]).sort(), [...FONT_KEYS].sort());
+  const urls = [...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]);
+  assert.ok(!/https?:/.test(css));
+  assert.deepEqual(urls.map((u) => u.replace("./fonts/", "")).sort(), readdirSync("src/components/encyclopedia/fonts").sort());
+  for (const family of css.matchAll(/--ef-\w+: "([^"]+)"/g)) assert.ok(css.includes(`font-family: "${family[1]}"; font-style`), family[1]);
 });
 
 test("tashkilot sahifasi HTML va CSS ni faqat ishonchli joydan oladi", () => {
