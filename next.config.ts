@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
       { source: "/ariza_qoldirish", destination: "/ariza", permanent: true },
     ];
   },
+  /** Akkaunt bilan ariza topshirish begona sayt ichidagi iframe'da ochilmasin (clickjacking). */
+  async headers() {
+    const value = "frame-ancestors 'none'";
+    return ["/azolik/:path*", "/kabinet/ensiklopediyalar"].map((source) => ({ source, headers: [{ key: "Content-Security-Policy", value }] }));
+  },
   /**
    * `/favicon.ico` — STATIK FAYL EMAS.
    *
