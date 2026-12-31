@@ -44,8 +44,10 @@ export default async function LeaderPage({ params }: MemberPage) {
           {facts.length > 0 && <dl className="e-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
         </aside>
         <div className="e-text">
-          <h1>{member.fullName}</h1>
-          {member.shortBio && <p className="e-lead">{member.shortBio}</p>}
+          <header>
+            <h1>{member.fullName}</h1>
+            {member.shortBio && <p className="e-lead">{member.shortBio}</p>}
+          </header>
           {m.bio && <section><h2>{site.enc.shortName ?? site.enc.name} haqida va faoliyati</h2><Paragraphs text={m.bio} /></section>}
           {highlights.length > 0 && <section><h2>Yutuqlari</h2><ul className="e-list">{highlights.map((text) => <li key={text}>{text}</li>)}</ul></section>}
           {member.sections.map((s, i) => <section key={i}><h2>{s.title}</h2><Paragraphs text={s.content} /></section>)}

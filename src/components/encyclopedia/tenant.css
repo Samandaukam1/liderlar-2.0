@@ -348,7 +348,7 @@ a.e-row:hover { background: color-mix(in srgb, var(--e-primary) 6%, transparent)
 
 .e-form { display: grid; max-width: 42rem; gap: 1.15rem; padding: clamp(1.3rem, 4vw, 2.4rem); }
 .e-form .e-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
-.e-field { display: grid; gap: 0.4rem; }
+.e-field { display: grid; align-content: start; gap: 0.4rem; }
 .e-field > span { font-weight: 600; }
 .enc .e-field :is(input, textarea) { width: 100%; min-height: 48px; padding: 0.65rem 0.95rem; border: var(--e-input-border); border-radius: min(var(--e-r-input), 24px); background: var(--e-input-bg); color: var(--e-text); font: inherit; }
 .e-field textarea { min-height: 7rem !important; resize: vertical; }
@@ -363,7 +363,8 @@ a.e-row:hover { background: color-mix(in srgb, var(--e-primary) 6%, transparent)
 .e-side p { color: var(--e-muted); }
 .e-cert { max-width: 42rem; margin-top: 1.8rem; padding: clamp(1.4rem, 4vw, 2.4rem); border-top: 4px solid var(--e-success); }
 .e-cert[data-status="revoked"] { border-top-color: var(--e-error); }
-.e-cert h2 { margin-bottom: 1.1rem; font-size: 1.6rem; }
+.e-cert h2 { margin-bottom: 0.4rem; font-size: 1.6rem; }
+.e-cert .e-facts { margin-top: 1.2rem; }
 .e-cert .e-state { margin-bottom: 0.6rem; color: var(--e-success); font-weight: 600; }
 .e-cert[data-status="revoked"] .e-state { color: var(--e-error); }
 .e-skeleton { display: grid; gap: 1.2rem; }
@@ -518,7 +519,10 @@ a.e-row:hover { background: color-mix(in srgb, var(--e-primary) 6%, transparent)
 }
 @media (max-width: 900px) {
   .e-hero[data-layout="split"] .e-hero-in, .e-about[data-layout="split"] .e-about-in, .e-profile, .e-two { grid-template-columns: minmax(0, 1fr); }
-  .e-profile aside { position: static; }
+  .e-profile :is(aside, .e-text) { display: contents; }
+  .e-profile > * > * { order: 3; min-width: 0; }
+  .e-profile aside > .e-portrait { order: 1; }
+  .e-profile .e-text > header { order: 2; }
   .e-profile aside > .e-portrait { max-width: 18rem; width: 100%; }
   .e-members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .e-articles, .e-articles[data-layout="feature"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }

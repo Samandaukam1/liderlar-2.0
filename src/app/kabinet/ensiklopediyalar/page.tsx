@@ -40,7 +40,7 @@ function Membership({ m }: { m: MyMembership }) {
         <OrgLogo name={org.short_name ?? org.name} url={org.logo_url} size={64} />
         <div className="min-w-0 flex-1"><h2 className="font-display text-xl font-bold text-navy sm:text-2xl">{org.name}</h2><div className="mt-1 flex flex-wrap items-center gap-2"><Status status={m.status} />{org.status !== "active" && <span className="text-xs text-ink-soft">Taşkilot sayti vaqtinça yopiq</span>}</div></div>
       </div>
-      {facts.length > 0 && <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">{facts.map(([label, value]) => <div key={label} className="flex justify-between gap-4 border-t border-brand-soft py-2.5 text-sm"><dt className="text-ink-soft">{label}</dt><dd className="text-right font-semibold text-navy">{value}</dd></div>)}</dl>}
+      {facts.length > 0 && <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">{facts.map(([label, value]) => <div key={label} className="flex justify-between gap-4 border-t border-border-soft py-2.5 text-sm"><dt className="text-ink-soft">{label}</dt><dd className="text-right font-semibold text-navy">{value}</dd></div>)}</dl>}
       {m.org_bio && <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-ink">{m.org_bio}</p>}
       {(m.achievements ?? []).length > 0 && <ul className="mt-4 space-y-1.5 text-sm text-ink">{m.achievements!.map((a) => <li key={a} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-liderlar-blue" aria-hidden />{a}</li>)}</ul>}
       {!m.is_published && m.status === "approved" && <p className="mt-4 text-sm text-ink-soft">Sahifangiz hali e&apos;lon qilinmagan. Taşkilot administratori e&apos;lon qilgaç havola şu yerda çiqadi.</p>}
